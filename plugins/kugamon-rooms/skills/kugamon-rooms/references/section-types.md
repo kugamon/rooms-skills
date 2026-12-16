@@ -1,0 +1,124 @@
+# Section Types
+
+Reference for the `kugamon-rooms` skill (SKILL.md, Sections and Items; Workflows 2, 4 and 5). Package versions are listed only in SKILL.md (Package Detection → Package versions): an org may lack the `Timeline` or `Steps` value.
+
+A Section's Type (`kuga_room__Type__c`) decides how it is drawn and which Items it holds. Manage Room's Add Section menu offers Welcome, Timeline, Steps, YouTube, Link, File, Catalog, Buttons, Table and Text; YouTube, Link and File are all saved as type `Single`.
+
+## Rules for every type
+
+- **Section**: `kuga_room__Room__c`, `Name` (the heading, up to 80 characters), `kuga_room__Type__c` and `kuga_room__SortOrder__c` are required. Optional: `kuga_room__NamePosition__c` (`Left` by default), `kuga_room__BackgroundColor__c`, `kuga_room__AddtoNavigationMenu__c` (checked by default), `kuga_room__Hide__c`.
+- **Item**: `kuga_room__RoomSection__c` and `kuga_room__SortOrder__c` are required. An Item can't be moved to another Section after it is saved.
+- **Welcome, Text and Single hold one Item.** Give that Item the Section's Name as its Title, as Manage Room does when no title is entered: activity titles use it.
+- **Sort Order** numbers from 1 within the Room (Sections) and within the Section (Items).
+- **What Manage Room refuses to save,** don't save through the API either: a Welcome or Text Section without text, a File without a file, a Link or YouTube without a URL.
+- After saving, read the Room's Sections and Items back (`queries.md`, Building) and ask the user to check the Preview tab in Manage Room.
+
+## Welcome
+
+The Room's greeting: the welcome text beside a card for the Room's owner (name, title, phone and email, from the owner's User record).
+
+| Record | Fields |
+|---|---|
+| Section | Type `Welcome` |
+| One Item | Description (rich text, up to 5,000 characters); Title = the Section's Name |
+
+To change the contact details on the card, change the owner's User record or the Room's owner.
+
+```json
+{ "kuga_room__Room__c": "<Room Id>", "Name": "Welcome", "kuga_room__Type__c": "Welcome", "kuga_room__SortOrder__c": 1 }
+{ "kuga_room__RoomSection__c": "<Section Id>", "kuga_room__SortOrder__c": 1, "kuga_room__Title__c": "Welcome",
+  "kuga_room__Description__c": "<p>Thank you for meeting with us. Everything for your evaluation is in this Room.</p>" }
+```
+
+## Text
+
+Free rich text.
+
+| Record | Fields |
+|---|---|
+| Section | Type `Text` |
+| One Item | Description (rich text, up to 5,000 characters); Title = the Section's Name |
+
+## Single: YouTube, Link and File
+
+One video, web page, booking page or document, full width.
+
+| Builder menu name | The one Item has | The buyer sees |
+|---|---|---|
+| YouTube | Item URL containing "yout" (for example a `youtube.com` or `youtu.be` link) | An embedded YouTube player |
+| Link | Item URL (a Calendly URL shows the booking page) | The page inside a frame. A site that doesn't allow framing shows an empty box: use Buttons or Catalog for it |
+| File | Content Document ID, and no Item URL; Downloadable as wanted | A preview of the file (under 25 MB, common document and image types), with Download when Downloadable |
+
+The Section's Type is `Single` in all three; the Item's URL decides what is shown (Item URL Type: `YouTube`, `Calendly` or `Link`; no URL means a file). Title = the Section's Name.
+
+```json
+{ "kuga_room__Room__c": "<Room Id>", "Name": "Proposal", "kuga_room__Type__c": "Single", "kuga_room__SortOrder__c": 2 }
+{ "kuga_room__RoomSection__c": "<Section Id>", "kuga_room__SortOrder__c": 1, "kuga_room__Title__c": "Proposal",
+  "kuga_room__ContentDocumentID__c": "<ContentDocument Id>", "kuga_room__Downloadable__c": false }
+```
+
+## Catalog
+
+Several resources as tiles.
+
+| Record | Fields |
+|---|---|
+| Section | Type `Catalog` |
+| Items | Each: Title, and either an Item URL (YouTube or web link) or a Content Document ID (a file); Downloadable for files; Hide |
+
+Links open in a new window. Files open in a preview, with Download when Downloadable.
+
+## Buttons
+
+A row of buttons, each opening a link in a new window. Good for meeting links and sites that can't be framed.
+
+| Record | Fields |
+|---|---|
+| Section | Type `Buttons` |
+| Items | Each: Title (the button's label) and Item URL; Hide |
+
+```json
+{ "kuga_room__RoomSection__c": "<Section Id>", "kuga_room__SortOrder__c": 1,
+  "kuga_room__Title__c": "Book a meeting", "kuga_room__ItemURL__c": "https://calendly.com/<your-link>" }
+```
+
+## Table
+
+A list of files with their type, preview, and Download for Downloadable Items.
+
+| Record | Fields |
+|---|---|
+| Section | Type `Table` |
+| Items | Each: Title and Content Document ID; Downloadable; Hide |
+
+## Steps (mutual action plan)
+
+The steps both sides agree to, each with its status and date.
+
+| Record | Fields |
+|---|---|
+| Section | Type `Steps` |
+| Items | One per step: Title, Description, Date (date and time), Status (`Not Started`, `In Progress`, `Completed`); optionally a Content Document ID (with Downloadable) or an Item URL for that step; Hide |
+
+A step whose Date has passed and isn't Completed is marked past due. Buyers see the status but can't change it.
+
+```json
+{ "kuga_room__RoomSection__c": "<Section Id>", "kuga_room__SortOrder__c": 3,
+  "kuga_room__Title__c": "Security review", "kuga_room__Description__c": "<p>Your IT team reviews our security pack.</p>",
+  "kuga_room__Date__c": "2027-01-15T17:00:00.000Z", "kuga_room__Status__c": "Not Started" }
+```
+
+## Timeline
+
+A deal's or project's milestones on a dated timeline.
+
+| Record | Fields |
+|---|---|
+| Section | Type `Timeline` |
+| Items | One per milestone: Title, Description, Date (date and time), Status; Hide |
+
+Keep the statuses in the pattern Manage Room uses: milestones before the current one `Completed`, the current one `In Progress`, later ones `Not Started`. A milestone whose Date has passed and isn't Completed is marked past due.
+
+## Copying a Section
+
+Manage Room's **Clone** on a Section creates "\<name> Clone" (cut to 80 characters) at the same position, with copies of its Items. Through the API, insert the new Section and copy each Item's fields yourself (SKILL.md, Workflow 5).
