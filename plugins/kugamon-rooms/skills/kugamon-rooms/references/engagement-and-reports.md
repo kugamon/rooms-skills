@@ -73,7 +73,7 @@ The package installs the report folder **Kugamon Rooms Reports**, shared with al
 | Last Visited Date by Room Participants | Participants by the day of their last visit |
 | Room Activities Count by Participant | Activities by day and participant |
 | Room Activities Count by Room Item | Activities by Room and Item |
-| Room Activities by Room Section by Time | A Section's activities by type |
+| Room Activities by Room Section by Time | A Section's activities by type, under the day the Section was created (not the day of each activity) |
 | Room Activity Types by Participant (donut) | Activities by type and participant |
 | Room Activity Types by Participant (stacked) | Activities by participant and type |
 | Room Activity Types by Time | Activities by day and type |

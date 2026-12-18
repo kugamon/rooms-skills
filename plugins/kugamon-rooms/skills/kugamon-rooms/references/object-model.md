@@ -55,7 +55,7 @@ A file Item's public link is a standard `ContentDistribution` whose `RelatedReco
 |---|---|
 | A Room | Its Sections, Items, Participants and Activities are deleted with it |
 | A Room Section | Its Items are deleted with it. Activities that pointed at it or its Items stay on the Room, with that link cleared. Later Sections move up by one |
-| A Room Item | Activities that pointed at it stay, with that link cleared. Later Items in the Section move up by one |
+| A Room Item | Its file's public link (Content Delivery) is deleted with it. Activities that pointed at it stay, with that link cleared. Later Items in the Section move up by one |
 | A Room Participant | Its Activities are deleted with it |
 | A Contact | Kugamon Rooms deletes the Contact's Room Participants first, and with them their Activities, in every Room |
 | An Account or Opportunity | Refused while Rooms point to it. Delete the Rooms or move them to another record first |

@@ -4,6 +4,14 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.1.1] — 2026-12-18
+
+### Fixed
+
+- `SKILL.md`, Participants and Contacts: the participant's own Name is set when the participant is created and isn't updated afterwards; Participant Name and Email are the formulas that follow the Contact or User.
+- `SKILL.md`, Files, and `references/object-model.md`: deleting a Room Item also deletes its file's public link.
+- `references/engagement-and-reports.md`: Room Activities by Room Section by Time groups a Section's activities under the day the Section was created.
+
 ## [0.1.0] — 2026-12-16
 
 ### Added

@@ -1,7 +1,7 @@
 ---
 name: kugamon-rooms
 description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room as a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
-version: '0.1.0'
+version: '0.1.1'
 status: Beta
 ---
 
@@ -187,6 +187,7 @@ Files in a Room are Salesforce Files. A Room Item holds a file's **ContentDocume
 - **Public link.** Buyers aren't Salesforce users, so each file Item gets a public link: a Content Delivery (`ContentDistribution`) named "Room Item" and the Item number (for example "Room Item RI-0000012"), created when the Item is saved with a file. It always shows the file's latest version, and allows download only when the Item is **Downloadable**. Changing the Item's file or Downloadable updates it.
 - **Check it after an API save.** Query the Item's Content Delivery (`references/queries.md`, Files). Creating one needs content deliveries turned on in the org and allowed for the user who saves the Item.
 - **Adding a new file through the API**: insert a `ContentVersion` with `FirstPublishLocationId` set to the Room's Id (as Manage Room does), read its `ContentDocumentId`, and put that on the Item.
+- **Deleting an Item deletes its public link.** The link belongs to the Item, so Salesforce deletes it with the Item.
 - **One file can be used by several Items**, in one Room or many.
 - **Preview.** A file has a preview in the Room when it is under 25 MB and its extension is one of txt, doc, docx, xls, xlsx, ppt, pptx, rtf, pdf, jpg, jpeg, bmp, gif or png. Other files show "No Preview Available" and can still be downloaded when Downloadable.
 - **View-only.** Downloadable unchecked removes the Download button and the public link's download option; the file is still shown in full in the preview.
@@ -195,7 +196,7 @@ Files in a Room are Salesforce Files. A Room Item holds a file's **ContentDocume
 
 ## Participants and Contacts
 
-A **Room Participant** is one person's presence in one Room, linked to a **Contact** or a **User** ("User or Contact is Required."). Its **Type** is `Contact`, `Internal User`, or `Portal / Community User` (a User with a Contact). Name and Email on the participant are formulas that read the User when there is one, otherwise the Contact.
+A **Room Participant** is one person's presence in one Room, linked to a **Contact** or a **User** ("User or Contact is Required."). Its **Type** is `Contact`, `Internal User`, or `Portal / Community User` (a User with a Contact). Participant Name and Email on the participant are formulas that read the User when there is one, otherwise the Contact. The participant's own Name is the person's name as it was when the participant was created; it isn't updated if the Contact or User is renamed, so show Participant Name.
 
 **How a visitor becomes a participant.** When someone signs in to a Room with an email address, Kugamon Rooms uses the first of these that exists:
 
