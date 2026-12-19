@@ -98,9 +98,17 @@ The steps both sides agree to, each with its status and date.
 | Record | Fields |
 |---|---|
 | Section | Type `Steps` |
-| Items | One per step: Title, Description, Date (date and time), Status (`Not Started`, `In Progress`, `Completed`); optionally a Content Document ID (with Downloadable) or an Item URL for that step; Hide |
+| Items | One per step: Title, Description, Date (date and time), Status (`Not Started`, `In Progress`, `Completed`); optionally a Content Document ID (with Downloadable) or an Item URL for that step; Hide. From the next package version, also Stage (text, 80) and Owned By (`Seller`, `Buyer`, `Both`) |
 
 A step whose Date has passed and isn't Completed is marked past due. Buyers see the status but can't change it.
+
+From the next package version:
+
+- **Stage** groups the steps under a heading for each stage; a heading shows above a step whose Stage differs from the step before it, so keep a stage's steps together in Sort Order. **Owned By** shows on the step as a company name: the seller's organization for `Seller`, the Room's Account (or "Your team") for `Buyer`, "Both teams" for `Both`.
+- Buyers see the status as Not started, In progress or Done; a past-due step shows "late" after its date.
+- The Section's heading shows the plan's progress as a percentage and a bar: a Completed step counts as one, In Progress as half. The first Steps Section buyers can see also gives the top of the Room the plan's progress and the next step.
+- In Manage Room, a new step starts Not Started, and the first step in a Section starts In Progress. Through the API, set Status yourself.
+- Leave out Stage and Owned By in an org that hasn't installed that version: the fields don't exist there and the save fails.
 
 ```json
 { "kuga_room__RoomSection__c": "<Section Id>", "kuga_room__SortOrder__c": 3,
@@ -117,7 +125,7 @@ A deal's or project's milestones on a dated timeline.
 | Section | Type `Timeline` |
 | Items | One per milestone: Title, Description, Date (date and time), Status; Hide |
 
-Keep the statuses in the pattern Manage Room uses: milestones before the current one `Completed`, the current one `In Progress`, later ones `Not Started`. A milestone whose Date has passed and isn't Completed is marked past due.
+Keep the statuses in the pattern Manage Room uses: milestones before the current one `Completed`, the current one `In Progress`, later ones `Not Started`. A milestone whose Date has passed and isn't Completed is marked past due. From the next package version, buyers see each milestone as Done, Current or Not started, and in Manage Room a milestone's settings have **Make this the current milestone** (and **Mark complete** once the last one is current).
 
 ## Copying a Section
 

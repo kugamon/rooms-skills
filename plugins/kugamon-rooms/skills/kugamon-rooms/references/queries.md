@@ -139,6 +139,8 @@ WHERE kuga_room__RoomSection__r.kuga_room__Type__c = 'Steps'
 ORDER BY kuga_room__Date__c
 ```
 
+From the next package version, add `kuga_room__Stage__c` and `kuga_room__OwnedBy__c` to read a step's stage and owner. In an org without that version, a query that names them fails.
+
 ## Files
 
 ```sql

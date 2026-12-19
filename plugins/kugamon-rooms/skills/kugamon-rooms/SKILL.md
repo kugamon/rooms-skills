@@ -1,7 +1,7 @@
 ---
 name: kugamon-rooms
 description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room as a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
-version: '0.1.1'
+version: '0.2.0'
 status: Beta
 ---
 
@@ -33,7 +33,7 @@ Kugamon Rooms is a Salesforce managed package (namespace `kuga_room`) for deal r
 | File | Read it for |
 |---|---|
 | `references/object-model.md` | The five objects and the setting, how they relate, relationship names for subqueries, what deleting each record does |
-| `references/fields.md` | Field-by-field reference with API names, types, picklist values and help text: Room, Room Section, Room Item, Room Participant, Room Activity, Account |
+| `references/fields.md` | Field-by-field reference with API names, types, picklist values and what each field does: Room, Room Section, Room Item, Room Participant, Room Activity, Account |
 | `references/section-types.md` | Every Section type: what it shows, which Items it takes and which Item fields each uses, with record examples for building through the API |
 | `references/queries.md` | Ready-to-run SOQL for every workflow |
 | `references/engagement-and-reports.md` | Activity types and their titles, participant counts and dates, the Kugamon Rooms Reports folder, report types and record-page charts |
@@ -66,14 +66,17 @@ FROM InstalledSubscriberPackage
 | `kuga_room` 0.4+ | The **Timeline** Section type |
 | `kuga_room` 0.5+ | Announcements on the Room Configuration tab, which add a new Section type's picklist value in an org upgraded from an earlier version |
 | `kuga_room` 0.6+ | The **Steps** Section type (mutual action plans) |
+| Next version (not released yet) | **Stage** and **Owned By** on Steps Items; a rebuilt buyer's page (sign-in by an emailed link and **Continue**, 10 days signed in on a browser, the plan and next step at the top, a Section menu, an Updated date, the Room's Status checked when the link opens); a rebuilt Manage Room (an outline, a settings panel, **Publish**, Preview at Desktop or Phone width); **Room Settings** and the **Room Guide** on the Room Configuration tab; new Help Text on every Kugamon Rooms field |
 
 If the installed version includes Timeline or Steps but the Section Type picklist doesn't, an admin opens the **Room Configuration** tab and deploys the announcement for it (Setup and Room Configuration). This table is the only place the skill lists versions.
+
+**"From the next package version."** Text marked this way describes the Next version row: it is built and in Kugamon's development org, but not yet in a version customers can install. Until an org installs that version, it works as the rest of the text says.
 
 ---
 
 ## Rules for Every Room
 
-1. **Treat the Key, the Passcode and the Room URL as private.** The Key (`kuga_room__Key__c`) is part of every Room URL and the Passcode (`kuga_room__Passcode__c`) lets visitors in. Give the Room URL or Passcode only to the user who asks for it, never put either in a record, note, chat or document the user didn't ask for, and leave both out of summaries. The Key's help text says not to display it on page layouts.
+1. **Treat the Key, the Passcode and the Room URL as private.** The Key (`kuga_room__Key__c`) is part of every Room URL and the Passcode (`kuga_room__Passcode__c`) lets visitors in. Give the Room URL or Passcode only to the user who asks for it, never put either in a record, note, chat or document the user didn't ask for, and leave both out of summaries. Keep the Key off page layouts.
 2. **Put in a Room only what every buyer with the link may see.** Hide (on Sections and Items) is for preparing content before buyers should see it.
 3. **Never create, edit or delete Room Participants or Room Activities by hand,** unless the user asks to remove a Room's history. They are the record of what visitors did: anything you write changes the participant counts, the reports and what the rep believes the buyer did.
 4. **A Published Room is live.** Confirm with the user before you change, hide, move or delete Sections or Items in a Room whose Status is `Published`, and before you set a Room to `Published`.
@@ -135,19 +138,25 @@ Full relationship map and delete behaviour: `references/object-model.md`. Every 
 | `Link Expired` | Expiration Date before today, and Status `Draft` or `Published` |
 | `Link Not Available` | Every other case: Draft or Archived without a past Expiration Date, or Archived and expired |
 
-**Expiration Date** (`kuga_room__ExpirationDate__c`), help text: "Date the Room Link expires. Applies to Published Status only. If BLANK, Room Link does not expire." After that date the Room URL shows `Link Expired` and a visitor who opens the link sees "This Room has Expired. Please contact Room Owner."
+**Expiration Date** (`kuga_room__ExpirationDate__c`) is the last day the Room's link opens the Room; blank means the link doesn't expire. After that date the Room URL shows `Link Expired` and a visitor who opens the link sees "This Room has Expired. Please contact Room Owner."
 
 **Account and Opportunity.** With an Opportunity set, the Account is always the Opportunity's Account: a different Account written on the Room is replaced on save. This is by design. To move a Room to another Account, change or clear its Opportunity.
 
 **Owner.** The Room's owner is the seller's contact person in the Room: the **Welcome** Section shows the owner's name, title, phone and email from their User record. The owner also owns the Contacts that Kugamon Rooms creates for new visitors (Participants and Contacts).
 
-**Passcode.** With **Require Passcode** (`kuga_room__RequirePasscode__c`) checked, visitors must enter the Room's Passcode to come in. Kugamon Rooms generates an 8-character Passcode when it is blank; the rep can change it (up to 8 characters). Unchecking Require Passcode clears it. Send the passcode to the buyer separately from the link. Without Require Passcode, visitors sign in with their name and email and receive a sign-in email (Emails).
+**Passcode.** With **Require Passcode** (`kuga_room__RequirePasscode__c`) checked, visitors must enter the Room's Passcode to come in. Kugamon Rooms generates an 8-character Passcode when it is blank; the rep can change it (up to 8 characters). Unchecking Require Passcode clears it. Send the passcode to the buyer separately from the link. Without Require Passcode, visitors sign in with their name and email and receive a sign-in email (Emails). From the next package version, every visitor signs in with the emailed link; on a passcode Room the sign-in form also asks for the Passcode and checks it before the email is sent ("Invalid Passcode." under the field).
 
-**Disable Sharing** (`kuga_room__DisableSharing__c`), help text: "Prevents External Visitors from Sharing Room Access." With it checked, visitors aren't offered **Share** in the Room.
+**Disable Sharing** (`kuga_room__DisableSharing__c`): with it checked, visitors aren't offered **Share** in the Room, so they can't invite colleagues from it.
 
-**Branding.** Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color (Hex) and Background Color (Hex) override the Room Settings defaults; a blank one is refilled from Room Settings on every save. Account Logo URL is the buyer's logo: a new Room takes it from the Account's Account Logo URL, and a change of Account replaces it. In Manage Room the rep changes these from the Room's header (Organization Logo, Account Logo, Palette Details, Banner Details), and can save an Account Logo back to the Account as its default. Logo and banner files: `.jpg`, `.jpeg` or `.png`.
+**Status on the buyer's page.** From the next package version, a link opens the Room only while its Status is `Published`: the link of a Draft or Archived Room shows "This Room is not available. Please contact the Room owner." A past Expiration Date shows "This Room has expired. Please contact the Room owner." Until then, a past Expiration Date is what ends a link that was sent (Workflow 7).
+
+**Branding.** Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color (Hex) and Background Color (Hex) override the Room Settings defaults; a blank one is refilled from Room Settings on every save. Account Logo URL is the buyer's logo: a new Room takes it from the Account's Account Logo URL, and a change of Account replaces it. In Manage Room the rep changes these from the Room's header (Organization Logo, Account Logo, Palette Details, Banner Details), and can save an Account Logo back to the Account as its default. Logo and banner files: `.jpg`, `.jpeg` or `.png`. From the next package version, these are under **Room look** in Manage Room's Edit tab (Colors, Banner and Logos, opened also by clicking the banner or a logo on the page), with **Revert to default** and **Save as the Account's default logo**.
 
 **Manage Room.** The **Manage Room** button on the Room opens the builder: the **Edit** tab, where clicking a Section or Item opens its editor, and the **Preview** tab, which shows the Room exactly as a buyer will see it. Nothing a rep does in Edit or Preview is recorded as activity.
+
+From the next package version, Edit shows the Room as buyers will see it between an outline of its Sections (on the left) and a settings panel (on the right): clicking any part of the Room, or its line in the outline, opens it in the panel, and the panel's Save saves it. Each Section and Item has Settings, Clone, Hide from buyers, Move up, Move down and Delete; Sections also have Add to or Remove from the Section menu. Preview shows the Room at **Desktop** or **Phone** width, and a Draft Room has **Publish** in Manage Room's bar.
+
+**The buyer's page, from the next package version.** After signing in, the top of the Room shows the banner, the Room Name, the Room's owner as the buyer's contact (with Message, and Book time when the Room has a Calendly Link Section), and "Updated" with the date of the last change to the Room or to a Section or Item buyers can see. When the Room has a Steps Section buyers can see, the first one also gives the top of the Room the plan's progress and the next step with its due date. The **Section menu** lists the Sections that have Add to Navigation Menu checked. **Share** sits at the top right beside the buyer's initials, which open Profile and Sign out.
 
 ---
 
@@ -160,7 +169,7 @@ A Room is a list of **Sections** in Sort Order. Each Section has a **Type** that
 | `Welcome` | Welcome | One Item: the text, in Description | The welcome text and the Room owner's card (name, title, phone, email) |
 | `Text` | Text | One Item: the text, in Description | Rich text |
 | `Single` | YouTube, Link or File | One Item: a YouTube URL, a web URL, or a file | An embedded YouTube player; a web page in a frame (a Calendly URL shows the booking page); or a file preview with Download when the Item is Downloadable |
-| `Catalog` | Catalog | Items: each a YouTube URL, a web URL or a file | Tiles that open the video, link or file; links open in a new window |
+| `Catalog` | Catalog | Items: each a YouTube URL, a web URL or a file | Tiles that open the video, link or file; links open in a new window. From the next package version, a video's tile shows the video's picture, and long text is cut short with Show more |
 | `Buttons` | Buttons | Items: each a web URL | A row of buttons, each opening its link in a new window |
 | `Table` | Table | Items: each a file | A list of files with preview, and Download for Downloadable Items |
 | `Steps` | Steps | Items: one per step, with Title, Description, Date and Status, and optionally a file or link | A mutual action plan: steps with status and date; past-due steps are marked |
@@ -168,13 +177,13 @@ A Room is a list of **Sections** in Sort Order. Each Section has a **Type** that
 
 **Section fields**: Name (the heading, 80 characters), Name Position (`Left`, `Center`, `Right`), Background Color (Hex), **Add to Navigation Menu** (listed in the Room's menu; default checked), **Hide** ("Hides Section from External Visitors."), Type, Sort Order.
 
-**Item fields**: Title (255), Description (rich text, 5,000 characters), Item URL, Content Document ID (the file), Downloadable, Hide, Date (date and time), Status (`Not Started`, `In Progress`, `Completed`) and Sort Order. **Item URL Type** is a formula for Single, Catalog and Buttons Items: `Calendly` when the URL contains "calendly", `YouTube` when it contains "yout", otherwise `Link` when there is a URL. A Single Item with no URL is shown as a file.
+**Item fields**: Title (255), Description (rich text, 5,000 characters), Item URL, Content Document ID (the file), Downloadable, Hide, Date (date and time), Status (`Not Started`, `In Progress`, `Completed`) and Sort Order. From the next package version, a Steps Item also has **Stage** (`kuga_room__Stage__c`, text up to 80 characters, such as Evaluate or Pilot: buyers see the steps grouped under a heading for each stage) and **Owned By** (`kuga_room__OwnedBy__c`: `Seller`, `Buyer` or `Both`, shown to buyers as a company name: the seller's organization name, the Room's Account name or "Your team" without an Account, and "Both teams"). **Item URL Type** is a formula for Single, Catalog and Buttons Items: `Calendly` when the URL contains "calendly", `YouTube` when it contains "yout", otherwise `Link` when there is a URL. A Single Item with no URL is shown as a file.
 
 - **Build them the way Manage Room does.** Manage Room won't save a Welcome or Text Section without text, a File without a file, or a Link or YouTube without a URL. Through the API nothing checks this: follow the same rules.
 - **Sort Order** is required on Sections and Items and holds 3 digits, so up to 999 positions. Number from 1, without gaps or repeats.
 - **Hide** keeps a Section off the buyer's page, or an Item out of a Buttons, Catalog, Table, Steps or Timeline Section. Reps still see hidden content in Edit.
 - **A web page in a frame.** A Link in a Single Section is shown inside the Room. A site that doesn't allow framing shows an empty box: put such links in a Buttons or Catalog Section, which open them in a new window.
-- **Steps and Timeline status.** In Manage Room's Edit tab, clicking a step moves it Not Started → In Progress → Completed → Not Started; clicking a milestone makes every earlier milestone Completed, that one In Progress and every later one Not Started. Buyers see the status but can't change it. Through the API, set each Item's Status yourself, keeping the same pattern on a Timeline.
+- **Steps and Timeline status.** In Manage Room's Edit tab, clicking a step moves it Not Started → In Progress → Completed → Not Started; clicking a milestone makes every earlier milestone Completed, that one In Progress and every later one Not Started. Buyers see the status but can't change it. Through the API, set each Item's Status yourself, keeping the same pattern on a Timeline. From the next package version, a Step's settings also have a Status choice, a milestone's settings have **Make this the current milestone**, and the Steps Section's heading shows the plan's progress as a percentage (a Completed step counts as one, In Progress as half).
 
 Type-by-type fields and record examples: `references/section-types.md`.
 
@@ -196,7 +205,7 @@ Files in a Room are Salesforce Files. A Room Item holds a file's **ContentDocume
 
 ## Participants and Contacts
 
-A **Room Participant** is one person's presence in one Room, linked to a **Contact** or a **User** ("User or Contact is Required."). Its **Type** is `Contact`, `Internal User`, or `Portal / Community User` (a User with a Contact). Participant Name and Email on the participant are formulas that read the User when there is one, otherwise the Contact. The participant's own Name is the person's name as it was when the participant was created; it isn't updated if the Contact or User is renamed, so show Participant Name.
+A **Room Participant** is one person's presence in one Room, linked to a **Contact** or a **User** ("User or Contact is Required."). Its **Type** is `Contact`, `Internal User`, or `Portal / Community User` (a User with a Contact). Participant Name and Email on the participant are formulas that read the User when there is one, otherwise the Contact. The participant's own Name is the person's name as it was when the participant was created; it isn't updated if the Contact or User is renamed, so show Participant Name. From the next package version, Name is set again from the User or Contact each time the participant is saved, so a rename reaches it at the participant's next save; Participant Name stays the field that is always current.
 
 **How a visitor becomes a participant.** When someone signs in to a Room with an email address, Kugamon Rooms uses the first of these that exists:
 
@@ -208,7 +217,7 @@ A **Room Participant** is one person's presence in one Room, linked to a **Conta
 
 The name shown in the Room and in activity titles is the CRM record's name, not what the visitor typed. When a rep shares a Room from Manage Room's Preview, a participant is created for the rep's own User if there isn't one.
 
-**Profile.** A visitor with a Contact can open **Profile** in the Room and change their First Name, Last Name, Title, Phone and Mobile: saving writes those five fields on the Contact (blank values included), emails the Contact with the Room's owner in CC, and saves a **Profile Update** activity listing each "Previous" and "New" value. Internal users can't change their profile from the Room.
+**Profile.** A visitor with a Contact can open **Profile** in the Room and change their First Name, Last Name, Title, Phone and Mobile: saving writes those five fields on the Contact (blank values included), emails the Contact with the Room's owner in CC, and saves a **Profile Update** activity listing each "Previous" and "New" value. Internal users can't change their profile from the Room (from the next package version, Profile shows read-only for them: "Signed in as a Salesforce user? Profile is read-only; update your details in Salesforce.").
 
 **Deleting a Contact deletes its Room Participants**, and with them their Room Activities. See Workflow 8 before deleting or merging Contacts.
 
@@ -240,7 +249,7 @@ Kugamon Rooms sends three emails, each counted against the org's daily limit on 
 
 | Email | Subject | Sent to | When |
 |---|---|---|---|
-| Sign-in link | "Your Room Entry Link" | The address the visitor typed | A visitor signs in to a Room by email. The link in it expires in 15 minutes |
+| Sign-in link | "Your Room Entry Link" | The address the visitor typed | A visitor signs in to a Room by email. The link in it expires in 15 minutes. From the next package version, the link works once, signs the visitor in when they click **Continue** on the Room, and keeps them signed in on that browser for 10 days (Sign out ends it) |
 | Room invitation | `<name> (<email>) has shared a Room from <org name> with you` | The invitees, all in BCC, with the sharer as reply-to | Someone shares the Room |
 | Profile update | `<first> <last> (<email>) has made Profile changes` | The Contact, with the Room's owner in CC | A visitor saves their profile |
 
@@ -261,6 +270,7 @@ An admin sets up Kugamon Rooms once per org. The **Room Configuration** tab walk
 - **Room Settings** (`kuga_room__RoomSetting__c`) is a protected custom setting. In a customer org it can't be read or changed through the API, only on the Room Configuration tab. To tell whether the Site URL is set, read the Room URL of a Published, unexpired Room: `Link Not Configured…` means it isn't.
 - **New orgs show Kugamon's logo and banner** until an admin sets their own in steps 3 and 5.
 - **Upgrades.** When the Section Type picklist lacks Timeline or Steps, the Room Configuration tab shows "Release Update(s) required. Click Announcements to view latest updates." An admin opens Announcements and deploys the update.
+- **Room Settings and the Room Guide.** From the next package version, the Room Configuration tab holds **Room Settings**, in parts (Site, Email address, Logo and website, Palette, Banner, Privacy policy, Updates), each showing Done, Half done, To do or Optional and each with its own Save, and the **Room Guide**, the in-app guide for reps and admins. People with **Kugamon Rooms User** see the Room Guide; Room Settings needs **Kugamon Rooms Admin**. Upgrades are then under Room Settings › Updates, and the notice reads "Release Update(s) required. Click Updates to view latest updates."
 - **Apps.** "Kugamon Rooms" in Lightning Experience and in Salesforce Classic; both are supported. Tabs: **Rooms** and **Room Configuration**.
 
 ---
@@ -288,7 +298,7 @@ Kugamon Rooms and Kugamon Quote to Cash (`kugo2p`) are separate packages; neithe
 ## Workflow 3: Publish a Room and Send Its Link
 
 1. **Confirm the Room is ready** with the user (Rules for Every Room, rule 4).
-2. **Set Status to `Published`.** Read back the Room URL:
+2. **Set Status to `Published`** (from the next package version, a rep can also click **Publish** in Manage Room's bar and confirm). Read back the Room URL:
    - a link: done. Give it to the user;
    - `Link Not Configured…`: an admin sets the Site URL on Room Configuration (step 1);
    - `Link Expired`: clear or move the Expiration Date.
@@ -300,6 +310,7 @@ Kugamon Rooms and Kugamon Quote to Cash (`kugo2p`) are separate packages; neithe
 - **Steps** (mutual action plan): one Item per step, with Title, Description, Date and Status, and optionally a file or a link for that step. Order the Items by date.
 - **Timeline**: one Item per milestone, with Title, Description, Date and Status. At most one milestone should be `In Progress`; those before it `Completed`, those after `Not Started`.
 - **Past due.** A step or milestone whose Date has passed and isn't Completed is marked past due in the Room. Find them with the Steps and Timeline query in `references/queries.md`.
+- **Stage and Owned By** (from the next package version). Give each step a Stage to group the plan under headings: a heading shows above a step whose Stage differs from the step before it, so keep the steps of one stage together in Sort Order. Set Owned By to say who does each step. The first Steps Section buyers can see feeds the plan's progress and the next step at the top of the Room.
 - **Updating progress.** Change Status (and Date) on the Items. Buyers can't change status; the rep does it in Manage Room or you do it through the API.
 
 ## Workflow 5: Copy a Room as a Template
@@ -310,7 +321,7 @@ Kugamon Rooms and Kugamon Quote to Cash (`kugo2p`) are separate packages; neithe
 
 1. Read the template's Sections and Items (`references/queries.md`, Building), including each Item's Description.
 2. Insert the Sections on the new Room with the same Name, Type, Sort Order, Name Position, Background Color, Hide and Add to Navigation Menu. The new Room is empty, so they can go in one call.
-3. Insert each Section's Items with the same Title, Description, Item URL, Content Document ID, Downloadable, Hide, Date, Status and Sort Order. File Items get their own public links.
+3. Insert each Section's Items with the same Title, Description, Item URL, Content Document ID, Downloadable, Hide, Date, Status and Sort Order (from the next package version, also Stage and Owned By on Steps Items). File Items get their own public links.
 4. Read the new Room back and compare Section and Item counts with the template.
 
 ## Workflow 6: Read Engagement
@@ -328,7 +339,7 @@ Visit counts every sign-in and return visit, so a high count can be one person c
 1. Confirm with the user.
 2. Set the **Expiration Date** to a past date, such as yesterday.
 3. Set **Status** to `Archived`.
-4. Read back the Room URL: it shows `Link Not Available`. A visitor who opens a link sent before sees "This Room has Expired. Please contact Room Owner."
+4. Read back the Room URL: it shows `Link Not Available`. A visitor who opens a link sent before sees "This Room has Expired. Please contact Room Owner." (from the next package version, Archived alone stops the link, and the visitor sees "This Room is not available. Please contact the Room owner.")
 
 The Room's Sections, Items, Participants and Activities stay, so engagement can still be reported. To reopen the Room, set Status back to `Published` and clear or move the Expiration Date.
 
@@ -349,6 +360,8 @@ The full list, with every message, is in `references/troubleshooting.md`. The on
 - **"I changed the Account and it changed back."** The Room has an Opportunity; the Account always follows it. Change or clear the Opportunity.
 - **Room URL shows `Link Not Available`.** The Room isn't Published (or is Archived). **`Link Expired`**: the Expiration Date is past. **`Link Not Configured…`**: Room Settings has no Site URL (Room Configuration, step 1).
 - **The buyer sees "This Room Link is Invalid. Please Request a New Room Link."** The link was cut when it was pasted, or it isn't this Room's current link. Copy the Room URL from the Room record again.
+- **The buyer sees "This Room is not available. Please contact the Room owner."** (from the next package version) The Room isn't Published. Publish it (Workflow 3).
+- **The buyer sees "This sign-in link has expired or has already been used. Please sign in again."** (from the next package version) The emailed link is more than 15 minutes old or was used already. The buyer signs in again for a new link.
 - **Timeline or Steps is missing from Manage Room's Add Section menu after an upgrade.** An admin deploys the announcement on the Room Configuration tab.
 - **A Link Section shows an empty box.** The site doesn't allow framing; use a Buttons or Catalog Section.
 - **A branding field won't stay blank.** Blank branding fields are refilled from Room Settings on every save. Expected.
