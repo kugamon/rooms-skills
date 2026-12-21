@@ -4,6 +4,15 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.3.1] — 2026-12-21
+
+### Changed
+
+Coming in the next Kugamon Rooms package version, marked "from the next package version" and added to the "Next version (not released yet)" row in SKILL.md's Package versions table.
+
+- `SKILL.md`, Emails: the sign-in email's subject becomes "Your sign-in link for" and the Room's name; it shows the Room's logo, name and a Sign in button in the Room's Theme Color, carries a plain-text version, and comes from the org's no-reply address. Replies go to the Room's owner, as before.
+- `references/troubleshooting.md`: the sign-in email row names the new subject.
+
 ## [0.3.0] — 2026-12-21
 
 ### Added
