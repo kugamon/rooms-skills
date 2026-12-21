@@ -1,7 +1,7 @@
 ---
 name: kugamon-rooms
-description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room as a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
-version: '0.2.0'
+description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room or start one from a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
+version: '0.3.0'
 status: Beta
 ---
 
@@ -24,7 +24,7 @@ Kugamon Rooms is a Salesforce managed package (namespace `kuga_room`) for deal r
 
 **How Kugamon Rooms is built** · Object Model Overview · The Room · Sections and Items · Files · Participants and Contacts · Activity and Reports · Emails · Setup and Room Configuration · Kugamon Quote to Cash
 
-**Workflows** · 1: Create a Room · 2: Build a Room · 3: Publish a Room and Send Its Link · 4: Mutual Action Plans and Timelines · 5: Copy a Room as a Template · 6: Read Engagement · 7: End Access to a Room · 8: Before You Delete or Merge Contacts
+**Workflows** · 1: Create a Room · 2: Build a Room · 3: Publish a Room and Send Its Link · 4: Mutual Action Plans and Timelines · 5: Copy a Room or Start One from a Template · 6: Read Engagement · 7: End Access to a Room · 8: Before You Delete or Merge Contacts
 
 **Troubleshooting** · Common Issues
 
@@ -66,7 +66,7 @@ FROM InstalledSubscriberPackage
 | `kuga_room` 0.4+ | The **Timeline** Section type |
 | `kuga_room` 0.5+ | Announcements on the Room Configuration tab, which add a new Section type's picklist value in an org upgraded from an earlier version |
 | `kuga_room` 0.6+ | The **Steps** Section type (mutual action plans) |
-| Next version (not released yet) | **Stage** and **Owned By** on Steps Items; a rebuilt buyer's page (sign-in by an emailed link and **Continue**, 10 days signed in on a browser, the plan and next step at the top, a Section menu, an Updated date, the Room's Status checked when the link opens); a rebuilt Manage Room (an outline, a settings panel, **Publish**, Preview at Desktop or Phone width); **Room Settings** and the **Room Guide** on the Room Configuration tab; new Help Text on every Kugamon Rooms field |
+| Next version (not released yet) | **Stage** and **Owned By** on Steps Items; a rebuilt buyer's page (sign-in by an emailed link and **Continue**, 10 days signed in on a browser, the plan and next step at the top, a Section menu, an Updated date, the Room's Status checked when the link opens); a rebuilt Manage Room (an outline, a settings panel, **Publish**, Preview at Desktop or Phone width); **Room Settings** and the **Room Guide** on the Room Configuration tab; new Help Text on every Kugamon Rooms field; **Room templates** (the **Template** checkbox, **Published Date**, **Days After Publish** on Steps and Timeline Items, the **Room Templates** list view, **Generate New Room from this Template** and **Use Template**); a **Create Room** window on New; merge fields such as {Buyer first name} in Welcome and Text Sections |
 
 If the installed version includes Timeline or Steps but the Section Type picklist doesn't, an admin opens the **Room Configuration** tab and deploys the announcement for it (Setup and Room Configuration). This table is the only place the skill lists versions.
 
@@ -80,7 +80,7 @@ If the installed version includes Timeline or Steps but the Section Type picklis
 2. **Put in a Room only what every buyer with the link may see.** Hide (on Sections and Items) is for preparing content before buyers should see it.
 3. **Never create, edit or delete Room Participants or Room Activities by hand,** unless the user asks to remove a Room's history. They are the record of what visitors did: anything you write changes the participant counts, the reports and what the rep believes the buyer did.
 4. **A Published Room is live.** Confirm with the user before you change, hide, move or delete Sections or Items in a Room whose Status is `Published`, and before you set a Room to `Published`.
-5. **Don't write fields that Kugamon Rooms manages.** Key, Room URL, Room Section Count, Opportunity Stage, Item URL Type, Content Document, and every formula and count on Room Participant and Room Activity are set by Kugamon Rooms or calculated.
+5. **Don't write fields that Kugamon Rooms manages.** Key, Room URL, Room Section Count, Opportunity Stage, Item URL Type, Content Document, and every formula and count on Room Participant and Room Activity are set by Kugamon Rooms or calculated. From the next package version, so are the Room's Published Date and the Date of an Item that has Days After Publish.
 6. **Respect the Account and Opportunity.** A Room's Account follows its Opportunity (The Room). An Account or Opportunity that has Rooms can't be deleted until its Rooms are deleted or moved to another Account or Opportunity.
 
 ---
@@ -89,17 +89,17 @@ If the installed version includes Timeline or Steps but the Section Type picklis
 
 | What you do | What Kugamon Rooms does |
 |---|---|
-| Insert a Room | Generates a new 20-character Key (a Key you supply is replaced). Status defaults to `Draft`. With an Opportunity, sets the Account to the Opportunity's Account. Fills a blank Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color and Background Color from Room Settings, and a blank Account Logo URL from the Account's Account Logo URL. With Require Passcode checked and Passcode blank, generates an 8-character Passcode. |
-| Update a Room | When the Opportunity or the Account changes and an Opportunity is set, the Account is set to the Opportunity's Account again. The five branding fields are refilled from Room Settings whenever they are blank, so they can't be left blank. A change of Account replaces the Account Logo URL with the new Account's logo. Unchecking Require Passcode clears the Passcode. |
+| Insert a Room | Generates a new 20-character Key (a Key you supply is replaced). Status defaults to `Draft`. With an Opportunity, sets the Account to the Opportunity's Account. Fills a blank Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color and Background Color from Room Settings, and a blank Account Logo URL from the Account's Account Logo URL. With Require Passcode checked and Passcode blank, generates an 8-character Passcode. From the next package version, a Room inserted as `Published` gets today as its Published Date. |
+| Update a Room | When the Opportunity or the Account changes and an Opportunity is set, the Account is set to the Opportunity's Account again. The five branding fields are refilled from Room Settings whenever they are blank, so they can't be left blank. A change of Account replaces the Account Logo URL with the new Account's logo. Unchecking Require Passcode clears the Passcode. From the next package version, the first time Status becomes `Published` the Published Date is set to today and every Item with Days After Publish gets its Date; Archiving and Publishing again keeps the Published Date and the dates. A Room with Template checked can't be saved with a Status other than `Draft`. |
 | Insert a Room Section | Required: Room (`kuga_room__Room__c`), Name, Type and Sort Order. Name Position defaults to `Left`, Add to Navigation Menu to checked. Sections already in the Room at that Sort Order or after it move down by one. |
 | Change a Section's Sort Order | Sections at the new Sort Order or after it move down by one; the old position is left empty. Read the Room's Sections back and renumber them if you need a clean 1, 2, 3 order. |
 | Delete a Room Section | Its Items are deleted with it, and the Sections after it move up by one. Activities that pointed at the Section or its Items stay on the Room, without that link. |
-| Insert a Room Item | Required: Room Section (`kuga_room__RoomSection__c`) and Sort Order. Items already in the Section at that Sort Order or after it move down by one, as for Sections. With a file (`kuga_room__ContentDocumentID__c`), Kugamon Rooms creates the file's public link for buyers (Files). |
+| Insert a Room Item | Required: Room Section (`kuga_room__RoomSection__c`) and Sort Order. Items already in the Section at that Sort Order or after it move down by one, as for Sections. With a file (`kuga_room__ContentDocumentID__c`), Kugamon Rooms creates the file's public link for buyers (Files). From the next package version, an Item with Days After Publish gets its Date on every insert and update: the Room's Published Date plus those days, or blank while the Room has never been Published. A Date you write on such an Item is replaced. |
 | Change an Item's file or Downloadable | The file's public link is created, or its download setting updated to match Downloadable. |
 | Save several Sections (or several Items) in one call | Only the first save in a transaction moves the neighbours. Set every Sort Order yourself, and read the order back afterwards (`references/queries.md`, Building). |
 | Insert or update Room Participants or Room Activities | Don't (Rules for Every Room). |
 
-Validation rules apply on every route. Theme Color and Background Color on a Room, and Background Color on a Section, must be `#` followed by 3 or 6 hexadecimal digits (`#404965`, `#FFF`), or blank. A Room Participant needs a User or a Contact. Status (`Draft`, `Published`, `Archived`), Section Type, Name Position, Item Status and Activity Type are restricted picklists.
+Validation rules apply on every route. Theme Color and Background Color on a Room, and Background Color on a Section, must be `#` followed by 3 or 6 hexadecimal digits (`#404965`, `#FFF`), or blank. A Room Participant needs a User or a Contact. Status (`Draft`, `Published`, `Archived`), Section Type, Name Position, Item Status and Activity Type are restricted picklists. From the next package version, a template must stay a Draft ("Set Status to Draft: a template must stay a Draft because buyers never open it. To Publish this Room, clear Template first.") and Days After Publish must be from 0 to 365.
 
 Kugamon Rooms has no API action of its own (no global Apex and no invocable actions): everything an agent does is done through these five objects. Signing in, sharing a Room by email and updating a profile happen only on the buyer's page and in Manage Room.
 
@@ -129,6 +129,10 @@ Full relationship map and delete behaviour: `references/object-model.md`. Every 
 
 **Room Name** (`kuga_room__RoomName__c`, 255 characters) is the name the buyer sees. The record name (`Name`) is the Room Number. **Status** is required: `Draft` (the default), `Published` or `Archived`, shown as a path on the Room record page.
 
+**Create Room.** From the next package version, **New** on the Rooms tab, or on an Account's or an Opportunity's Rooms list, opens the **Create Room** window on a computer. It has three steps: **Room Source** (an Opportunity, an Account or a Contact, found by name: a Room from an Opportunity is for the Opportunity and its Account; a Contact is added to the Room as its first participant and the Room is for the Contact's Account), **General Information** (Room Name, suggested from the source until the rep types one, and Room Owner) and **Room Template** (optional: Blank Room or a template). **Create Room** makes the Room as a Draft and opens Manage Room on it. On a phone, New opens Salesforce's own New Room form. Through the API, insert the Room yourself (Workflow 1).
+
+**Templates.** From the next package version, a Room with **Template** (`kuga_room__IsTemplate__c`) checked is a template that reps start new Rooms from. A template must stay a Draft, so buyers never open it, and the Rooms tab's **Room Templates** list view lists every template. A Room made from a template starts as a Draft, isn't a template, has a blank Published Date and gets its own Key, and its own Passcode when it requires one. **Published Date** (`kuga_room__PublishedDate__c`) is the day the Room was first Published; Kugamon Rooms sets it, and the Steps and Timeline Items with **Days After Publish** take their dates from it (Workflow 4). How to start a Room from a template: Workflow 5.
+
 **Room URL** (`kuga_room__RoomURL__c`) is a formula. It is the buyer's link only when the Room is Published and not expired:
 
 | Room URL shows | When |
@@ -150,11 +154,13 @@ Full relationship map and delete behaviour: `references/object-model.md`. Every 
 
 **Status on the buyer's page.** From the next package version, a link opens the Room only while its Status is `Published`: the link of a Draft or Archived Room shows "This Room is not available. Please contact the Room owner." A past Expiration Date shows "This Room has expired. Please contact the Room owner." Until then, a past Expiration Date is what ends a link that was sent (Workflow 7).
 
-**Branding.** Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color (Hex) and Background Color (Hex) override the Room Settings defaults; a blank one is refilled from Room Settings on every save. Account Logo URL is the buyer's logo: a new Room takes it from the Account's Account Logo URL, and a change of Account replaces it. In Manage Room the rep changes these from the Room's header (Organization Logo, Account Logo, Palette Details, Banner Details), and can save an Account Logo back to the Account as its default. Logo and banner files: `.jpg`, `.jpeg` or `.png`. From the next package version, these are under **Room look** in Manage Room's Edit tab (Colors, Banner and Logos, opened also by clicking the banner or a logo on the page), with **Revert to default** and **Save as the Account's default logo**.
+**Branding.** Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color (Hex) and Background Color (Hex) override the Room Settings defaults; a blank one is refilled from Room Settings on every save. Account Logo URL is the buyer's logo: a new Room takes it from the Account's Account Logo URL, and a change of Account replaces it. In Manage Room the rep changes these from the Room's header (Organization Logo, Account Logo, Palette Details, Banner Details), and can save an Account Logo back to the Account as its default. Logo and banner files: `.jpg`, `.jpeg` or `.png`. From the next package version, these are under **Room Look** in Manage Room's Edit tab (Colors, Banner and Logos, opened also by clicking the banner or a logo on the page), with **Revert to default** and **Save as the Account's default logo**.
 
 **Manage Room.** The **Manage Room** button on the Room opens the builder: the **Edit** tab, where clicking a Section or Item opens its editor, and the **Preview** tab, which shows the Room exactly as a buyer will see it. Nothing a rep does in Edit or Preview is recorded as activity.
 
-From the next package version, Edit shows the Room as buyers will see it between an outline of its Sections (on the left) and a settings panel (on the right): clicking any part of the Room, or its line in the outline, opens it in the panel, and the panel's Save saves it. Each Section and Item has Settings, Clone, Hide from buyers, Move up, Move down and Delete; Sections also have Add to or Remove from the Section menu. Preview shows the Room at **Desktop** or **Phone** width, and a Draft Room has **Publish** in Manage Room's bar.
+From the next package version, Edit shows the Room as buyers will see it between an outline of its Sections (on the left) and a settings panel (on the right): clicking any part of the Room, or its line in the outline, opens it in the panel, and the panel's Save saves it. Each Section and Item has Settings, Clone, Hide from buyers, Move up, Move down and Delete; Sections also have Add to or Remove from the Section menu. Preview shows the Room at **Desktop** or **Phone** width, and a Draft Room has **Publish** in Manage Room's bar. Nothing in the panel is saved until its **Save**; with changes not saved, picking another part of the Room, adding or moving something, or **Close** first asks **Discard Changes** (Keep editing or Discard).
+
+Also from the next package version: a template's Manage Room has a **Template** pill, a notice that the Room is a template, no Publish, and **Generate New Room from this Template**; and while a Room has no Sections (hidden ones count), its Edit tab shows a **Room Template** card with **Use Template** when another template exists (Workflow 5).
 
 **The buyer's page, from the next package version.** After signing in, the top of the Room shows the banner, the Room Name, the Room's owner as the buyer's contact (with Message, and Book time when the Room has a Calendly Link Section), and "Updated" with the date of the last change to the Room or to a Section or Item buyers can see. When the Room has a Steps Section buyers can see, the first one also gives the top of the Room the plan's progress and the next step with its due date. The **Section menu** lists the Sections that have Add to Navigation Menu checked. **Share** sits at the top right beside the buyer's initials, which open Profile and Sign out.
 
@@ -175,13 +181,14 @@ A Room is a list of **Sections** in Sort Order. Each Section has a **Type** that
 | `Steps` | Steps | Items: one per step, with Title, Description, Date and Status, and optionally a file or link | A mutual action plan: steps with status and date; past-due steps are marked |
 | `Timeline` | Timeline | Items: one per milestone, with Title, Description, Date and Status | A dated timeline with each milestone's status |
 
-**Section fields**: Name (the heading, 80 characters), Name Position (`Left`, `Center`, `Right`), Background Color (Hex), **Add to Navigation Menu** (listed in the Room's menu; default checked), **Hide** ("Hides Section from External Visitors."), Type, Sort Order.
+**Section fields**: Name (the heading, 80 characters), Name Position (`Left`, `Center`, `Right`), Background Color (Hex), **Add to Navigation Menu** (listed in the Room's menu; default checked), **Hide** ("Hides Section from External Visitors."), Type, Sort Order. From the next package version, a Background Color too dark for the text shows on the buyer's page as a lighter shade of the same color; the saved color doesn't change.
 
-**Item fields**: Title (255), Description (rich text, 5,000 characters), Item URL, Content Document ID (the file), Downloadable, Hide, Date (date and time), Status (`Not Started`, `In Progress`, `Completed`) and Sort Order. From the next package version, a Steps Item also has **Stage** (`kuga_room__Stage__c`, text up to 80 characters, such as Evaluate or Pilot: buyers see the steps grouped under a heading for each stage) and **Owned By** (`kuga_room__OwnedBy__c`: `Seller`, `Buyer` or `Both`, shown to buyers as a company name: the seller's organization name, the Room's Account name or "Your team" without an Account, and "Both teams"). **Item URL Type** is a formula for Single, Catalog and Buttons Items: `Calendly` when the URL contains "calendly", `YouTube` when it contains "yout", otherwise `Link` when there is a URL. A Single Item with no URL is shown as a file.
+**Item fields**: Title (255), Description (rich text, 5,000 characters), Item URL, Content Document ID (the file), Downloadable, Hide, Date (date and time), Status (`Not Started`, `In Progress`, `Completed`) and Sort Order. From the next package version, a Steps Item also has **Stage** (`kuga_room__Stage__c`, text up to 80 characters, such as Evaluate or Pilot: buyers see the steps grouped under a heading for each stage) and **Owned By** (`kuga_room__OwnedBy__c`: `Seller`, `Buyer` or `Both`, shown to buyers as a company name: the seller's organization name, the Room's Account name or "Your team" without an Account, and "Both teams"). From the next package version, a Steps or Timeline Item also has **Days After Publish** (`kuga_room__DaysAfterPublish__c`, 0 to 365): its Date is the Room's Published Date plus that many days, blank until the Room is first Published. **Item URL Type** is a formula for Single, Catalog and Buttons Items: `Calendly` when the URL contains "calendly", `YouTube` when it contains "yout", otherwise `Link` when there is a URL. A Single Item with no URL is shown as a file.
 
 - **Build them the way Manage Room does.** Manage Room won't save a Welcome or Text Section without text, a File without a file, or a Link or YouTube without a URL. Through the API nothing checks this: follow the same rules.
 - **Sort Order** is required on Sections and Items and holds 3 digits, so up to 999 positions. Number from 1, without gaps or repeats.
 - **Hide** keeps a Section off the buyer's page, or an Item out of a Buttons, Catalog, Table, Steps or Timeline Section. Reps still see hidden content in Edit.
+- **Merge fields** (from the next package version). In a Welcome or Text Section's text, the tags {Buyer first name}, {Account}, {Room name} and {Room owner} are filled in on the buyer's page with the signed-in buyer's first name, the Room's Account name, the Room's name and the owner's full name. A tag can be typed in any mix of capitals, but must not be split by formatting (part of it bold): then it shows as written. Manage Room shows {Buyer first name} as written. Tags suit templates: one Welcome greets every buyer (`references/section-types.md`).
 - **A web page in a frame.** A Link in a Single Section is shown inside the Room. A site that doesn't allow framing shows an empty box: put such links in a Buttons or Catalog Section, which open them in a new window.
 - **Steps and Timeline status.** In Manage Room's Edit tab, clicking a step moves it Not Started → In Progress → Completed → Not Started; clicking a milestone makes every earlier milestone Completed, that one In Progress and every later one Not Started. Buyers see the status but can't change it. Through the API, set each Item's Status yourself, keeping the same pattern on a Timeline. From the next package version, a Step's settings also have a Status choice, a milestone's settings have **Make this the current milestone**, and the Steps Section's heading shows the plan's progress as a percentage (a Completed step counts as one, In Progress as half).
 
@@ -287,6 +294,8 @@ Kugamon Rooms and Kugamon Quote to Cash (`kugo2p`) are separate packages; neithe
 2. **Insert the Room** with Room Name, the Opportunity (the Account fills in from it) or the Account, and Status `Draft`. Add an Expiration Date, Require Passcode or Disable Sharing only if the user asks. Leave Key, Passcode and the branding fields blank unless the user gives values: Kugamon Rooms fills them.
 3. **Read it back**: Room Number, Account, Status and Room URL (`Link Not Available` is expected for a Draft). Give the user the Room Number and the record link, not the Room URL.
 
+To start the Room from a template, see Workflow 5. A user who creates Rooms in Salesforce (from the next package version) uses the Create Room window (The Room); through the API, the steps above are the whole of it.
+
 ## Workflow 2: Build a Room
 
 1. **Read what's there**: the Room's Sections and Items in Sort Order (`references/queries.md`, Building). Check the Section Type picklist (Package Detection).
@@ -298,7 +307,7 @@ Kugamon Rooms and Kugamon Quote to Cash (`kugo2p`) are separate packages; neithe
 ## Workflow 3: Publish a Room and Send Its Link
 
 1. **Confirm the Room is ready** with the user (Rules for Every Room, rule 4).
-2. **Set Status to `Published`** (from the next package version, a rep can also click **Publish** in Manage Room's bar and confirm). Read back the Room URL:
+2. **Set Status to `Published`** (from the next package version, a rep can also click **Publish** in Manage Room's bar and confirm in the **Publish Room** window; a template can't be Published, so clear Template first if the Room is no longer a template). Read back the Room URL:
    - a link: done. Give it to the user;
    - `Link Not Configured…`: an admin sets the Site URL on Room Configuration (step 1);
    - `Link Expired`: clear or move the Expiration Date.
@@ -311,9 +320,10 @@ Kugamon Rooms and Kugamon Quote to Cash (`kugo2p`) are separate packages; neithe
 - **Timeline**: one Item per milestone, with Title, Description, Date and Status. At most one milestone should be `In Progress`; those before it `Completed`, those after `Not Started`.
 - **Past due.** A step or milestone whose Date has passed and isn't Completed is marked past due in the Room. Find them with the Steps and Timeline query in `references/queries.md`.
 - **Stage and Owned By** (from the next package version). Give each step a Stage to group the plan under headings: a heading shows above a step whose Stage differs from the step before it, so keep the steps of one stage together in Sort Order. Set Owned By to say who does each step. The first Steps Section buyers can see feeds the plan's progress and the next step at the top of the Room.
+- **Days After Publish** (from the next package version). Instead of a Date, give a step or milestone the number of days after the Room's first Publish it is due (0 to 365). Kugamon Rooms sets the Date; until the Room is Published it is blank, and Manage Room shows "5 days after Publish". Use it in templates, so each new Room's plan lands on real dates. To pick a date yourself, clear Days After Publish, then set the Date.
 - **Updating progress.** Change Status (and Date) on the Items. Buyers can't change status; the rep does it in Manage Room or you do it through the API.
 
-## Workflow 5: Copy a Room as a Template
+## Workflow 5: Copy a Room or Start One from a Template
 
 **In Salesforce**, a rep uses the standard **Clone** on the template Room: Kugamon Rooms copies the Room's branding and every Section and Item onto the new Room. The Account Logo is copied only when the clone keeps the same Account. The new Room gets its own Key; Participants and Activities are never copied. Afterwards, change the Room Name, Opportunity, Account and Status, and check that the new Room's Room Section Count matches the template's. If the template requires a passcode, check the new Room's Passcode: to have a new one generated, clear it and save with Require Passcode checked.
 
@@ -321,8 +331,16 @@ Kugamon Rooms and Kugamon Quote to Cash (`kugo2p`) are separate packages; neithe
 
 1. Read the template's Sections and Items (`references/queries.md`, Building), including each Item's Description.
 2. Insert the Sections on the new Room with the same Name, Type, Sort Order, Name Position, Background Color, Hide and Add to Navigation Menu. The new Room is empty, so they can go in one call.
-3. Insert each Section's Items with the same Title, Description, Item URL, Content Document ID, Downloadable, Hide, Date, Status and Sort Order (from the next package version, also Stage and Owned By on Steps Items). File Items get their own public links.
+3. Insert each Section's Items with the same Title, Description, Item URL, Content Document ID, Downloadable, Hide, Date, Status and Sort Order (from the next package version, also Stage, Owned By and Days After Publish). File Items get their own public links.
 4. Read the new Room back and compare Section and Item counts with the template.
+
+**Templates** (from the next package version). A team builds a Room once, checks **Template** on it and keeps it a Draft; the **Room Templates** list view on the Rooms tab lists the templates (`references/queries.md`, Rooms). On its Steps and Timeline Items, set Days After Publish rather than dates (Workflow 4). A rep then starts a Room from it in one of three ways:
+
+- **Generate New Room from this Template** in the template's Manage Room: the rep names the Room and may pick its Opportunity or Account, and Manage Room opens on the new Room, a Draft.
+- **The Create Room window's Room Template step** (The Room): the new Room gets the template's look, Sections and Items.
+- **Use Template** on the **Room Template** card of a Room that has no Sections: the template's look (banner, colors, organization logo and website, and the Account logo only when both Rooms have the same Account), Sections and Items are copied into this Room, which keeps its name, Status, Account, Opportunity, owner, link and passcode.
+
+The template itself never changes. Clone on a template's record also works, and the copy starts as a Draft and isn't a template. Through the API, copy a template as above, but leave Template unchecked, Status `Draft` and Published Date blank on the new Room, and copy Days After Publish instead of the Dates. The Dates are set when the new Room is Published.
 
 ## Workflow 6: Read Engagement
 
@@ -362,6 +380,8 @@ The full list, with every message, is in `references/troubleshooting.md`. The on
 - **The buyer sees "This Room Link is Invalid. Please Request a New Room Link."** The link was cut when it was pasted, or it isn't this Room's current link. Copy the Room URL from the Room record again.
 - **The buyer sees "This Room is not available. Please contact the Room owner."** (from the next package version) The Room isn't Published. Publish it (Workflow 3).
 - **The buyer sees "This sign-in link has expired or has already been used. Please sign in again."** (from the next package version) The emailed link is more than 15 minutes old or was used already. The buyer signs in again for a new link.
+- **"Set Status to Draft: a template must stay a Draft because buyers never open it. To Publish this Room, clear Template first."** (from the next package version) The Room has Template checked. Keep the template a Draft and start a new Room from it (Workflow 5), or clear Template to Publish this Room itself.
+- **A step or milestone has no date.** (from the next package version) It has Days After Publish and the Room hasn't been Published yet. Expected: the Date is set on the first Publish.
 - **Timeline or Steps is missing from Manage Room's Add Section menu after an upgrade.** An admin deploys the announcement on the Room Configuration tab.
 - **A Link Section shows an empty box.** The site doesn't allow framing; use a Buttons or Catalog Section.
 - **A branding field won't stay blank.** Blank branding fields are refilled from Room Settings on every save. Expected.

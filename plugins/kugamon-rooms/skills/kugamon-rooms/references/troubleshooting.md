@@ -43,6 +43,14 @@ Rows marked **(next version)** are what Kugamon Rooms shows from the next packag
 | "Sharing is disabled in Edit mode but allowed in Preview mode." (up to the current version; from the next, Share, Profile and Sign out are simply off in Edit) | Share was clicked in Edit | Switch to Preview |
 | "Unable to Upload File. No File Storage Available." (next version: "Unable to upload the file. No file storage is available.") | The org's file storage is full | Free storage, or link an existing file |
 | `Error updating Content Distribution for Room Item "<title>"` (next version: `The file's public link was not tied to Item "<title>".`) | The file's public link couldn't be created or updated | Save the Item again, then check its public link (`queries.md`, Files) |
+| **(next version)** "Set Status to Draft: a template must stay a Draft because buyers never open it. To Publish this Room, clear Template first." | The Room has Template checked, and its Status was set to `Published` or `Archived` | Keep the template a Draft and start a new Room from it (SKILL.md, Workflow 5); to Publish this Room itself, clear Template first |
+| **(next version)** Publish isn't in Manage Room's bar | The Room is already Published, or it is a template | Expected. A Published Room's changes show to buyers once saved; a template stays a Draft |
+| **(next version)** "Days After Publish must be from 0 to 365." | Days After Publish on a step or milestone is out of range | Enter 0 to 365, or clear it and pick a Date |
+| **(next version)** A step or milestone has no date | It has Days After Publish, and the Room hasn't been Published yet | Expected: the Date is set on the first Publish. Clear Days After Publish to pick a date yourself |
+| **(next version)** A tag such as {Account} shows on the buyer's page as typed | It's misspelled, or only part of it is bold or otherwise formatted | Delete it and add it again with **Insert field**. In Manage Room, {Buyer first name} always shows as typed |
+| **(next version)** A tag such as {Account} is blank for buyers | The Room has no Account, or the buyer signed in without a first name | Set the Room's Opportunity or Account; a missing first name is left out on purpose |
+| **(next version)** A Section's color looks lighter on the buyer's page | The color is too dark for the text, so the page shows a lighter shade | Expected; the saved color doesn't change |
+| **(next version)** A YouTube video doesn't play, or a Catalog video card shows a dark box | The video is private or removed, the address isn't a video's (a channel's, for example), the owner doesn't allow it on other sites, or the viewer's network blocks YouTube | Open the address on YouTube to check it; if its owner doesn't allow it, put the link in a Buttons Section |
 | Steps or Timeline is missing from Add Section after an upgrade | The org's Section Type picklist lacks the value | An admin deploys the announcement on Room Configuration (see Setup below) |
 | A Link Section shows an empty box (next version: a "refused to connect" message, with **Open in new tab** beside it) | The linked site doesn't allow being shown inside other pages | Use a Buttons or Catalog Section, which open the link in a new window |
 | Sections or Items out of order after a script or data load | Only the first Sort Order change in a transaction moves the neighbours | Renumber Sort Order and read it back; save one Section or Item per call (SKILL.md, Workflow 2) |
@@ -51,7 +59,21 @@ Rows marked **(next version)** are what Kugamon Rooms shows from the next packag
 | "Hexadecimal Color code must satisfy the following conditions: …", or in Manage Room "Enter a color such as #0E7C66." (next version) | Theme Color or Background Color isn't `#` plus 3 or 6 hex digits | Correct the color, such as `#404965` |
 | "User or Contact is Required." | A Room Participant was saved without a User or Contact | Don't create participants by hand (rule 3) |
 
-Manage Room confirms each change with a message such as `Section "<name>" has been created.`, `Room Item "<title>" has been moved up.` or "Room Item status has been updated." A message that starts with "Error" means part of the change failed: read the record back before trying again. From the next package version the confirmations read like `Section "<name>" added.`, `Item "<title>" moved up.` or "Status updated.", and a failure says "The change was not saved.", "It was not deleted." or "It was not cloned." with the reason.
+Manage Room confirms each change with a message such as `Section "<name>" has been created.`, `Room Item "<title>" has been moved up.` or "Room Item status has been updated." A message that starts with "Error" means part of the change failed: read the record back before trying again. From the next package version the confirmations read like `Section "<name>" added.`, `Item "<title>" moved up.` or "Status updated.", and a failure says "The change was not saved.", "It was not deleted." or "It was not cloned." with the reason. With changes not saved in its settings panel, Manage Room asks **Discard Changes** (Keep editing or Discard) before it opens something else or closes.
+
+## Creating Rooms and using templates (next version)
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| New opens Salesforce's own New Room form, not the Create Room window | The user is on a phone | Expected; use a computer, or fill in the form (only Status is required) |
+| A template isn't in Create Room's list or the Use Template window | Template isn't checked on it, the user can't see that Room, or it changed after the window loaded | Check Template on the Room, ask its owner to share it, or reload the page |
+| "Ask your Salesforce admin for permission to create Room Participants: a Contact is added to the Room as its first participant." | The Room Source is a Contact, and the user can't create Room Participants | An admin gives create access to Room Participants, or create the Room from the Contact's Account |
+| "Choose a Contact that has an Account: the Room is made for the customer's Account." | The Contact has no Account | Choose another Contact, or give this one an Account |
+| "Choose another Opportunity, or ask your Salesforce admin for access: you can't see this one." (or Account, or Contact) | The record was deleted, or it's no longer shared with the user | Choose another record, or ask for access |
+| "Choose an active user as the Room Owner: only an active user can open the Room and get its alerts." | The Room Owner chosen isn't an active user | Choose an active user |
+| Manage Room doesn't show the Room Template card | The Room has a Section, even a hidden one, or there is no other template | Expected; add Sections one by one, or make a new Room from a template |
+| "Add Sections one by one, or make a new Room from the template: this Room already has Sections, and a template fills only an empty Room." | A Section was added to the Room, perhaps by someone else, after Manage Room opened | As the message says |
+| `Template "<name>" used: <n> Sections added.` | Use Template filled the empty Room | Expected. Check the copied Sections, then Publish when ready |
 
 ## Participants, activity and data
 

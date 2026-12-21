@@ -4,6 +4,21 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.3.0] — 2026-12-21
+
+### Added
+
+More behavior coming in the next Kugamon Rooms package version, marked "from the next package version" and added to the "Next version (not released yet)" row in SKILL.md's Package versions table.
+
+- `SKILL.md`, `references/fields.md`, `references/section-types.md`, `references/queries.md`: **Room templates**: the **Template** checkbox (a template stays a Draft), the **Published Date** set on the first Publish, **Days After Publish** on Steps and Timeline Items (their Date follows the Published Date), the **Room Templates** list view, and the three ways a rep starts from a template (Generate New Room from this Template, the Create Room window's Room Template step, Use Template in an empty Room). Workflow 5 covers templates, and a query lists them.
+- `SKILL.md`: the **Create Room** window that New opens on a computer (Room Source, General Information, Room Template); merge fields ({Buyer first name}, {Account}, {Room name}, {Room owner}) in Welcome and Text Sections; a Section color too dark for the text shown as a lighter shade; Discard Changes before unsaved changes are lost in Manage Room.
+- `references/troubleshooting.md`: the new messages and symptoms for templates, Days After Publish, merge fields, the Create Room window, Use Template and YouTube videos.
+
+### Changed
+
+- `SKILL.md`, Writing Rooms Records Through the API: what saving a Room or an Item does to the Published Date and to Days After Publish dates, and the two new validation rules.
+- `SKILL.md`: Room Look, Publish Room and the other plain labels Manage Room uses from the next package version.
+
 ## [0.2.0] — 2026-12-19
 
 ### Added

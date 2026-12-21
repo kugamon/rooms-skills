@@ -68,6 +68,25 @@ ORDER BY kuga_room__Opportunity__r.CloseDate
 ```
 
 ```sql
+-- Room templates (next package version: Template and Published Date don't exist in an org without it)
+SELECT Id, Name, kuga_room__RoomName__c, kuga_room__Status__c, kuga_room__RoomSectionCount__c,
+       Owner.Name, LastModifiedDate
+FROM kuga_room__Room__c
+WHERE kuga_room__IsTemplate__c = true
+ORDER BY kuga_room__RoomName__c
+```
+
+```sql
+-- Rooms first Published in the last 30 days (next package version; a Room Published before that
+-- version gets its Published Date, as the day it is next saved, so it can show up here too)
+SELECT Id, Name, kuga_room__RoomName__c, kuga_room__PublishedDate__c, Owner.Name,
+       kuga_room__Account__r.Name
+FROM kuga_room__Room__c
+WHERE kuga_room__PublishedDate__c = LAST_N_DAYS:30
+ORDER BY kuga_room__PublishedDate__c DESC
+```
+
+```sql
 -- Is a Room's link ready? (read the Room URL text: SKILL.md, The Room; don't pass the link on unless asked)
 SELECT Name, kuga_room__Status__c, kuga_room__ExpirationDate__c, kuga_room__RoomURL__c
 FROM kuga_room__Room__c
@@ -139,7 +158,7 @@ WHERE kuga_room__RoomSection__r.kuga_room__Type__c = 'Steps'
 ORDER BY kuga_room__Date__c
 ```
 
-From the next package version, add `kuga_room__Stage__c` and `kuga_room__OwnedBy__c` to read a step's stage and owner. In an org without that version, a query that names them fails.
+From the next package version, add `kuga_room__Stage__c`, `kuga_room__OwnedBy__c` and `kuga_room__DaysAfterPublish__c` to read a step's stage, owner and days after Publish. In an org without that version, a query that names them fails.
 
 ## Files
 
