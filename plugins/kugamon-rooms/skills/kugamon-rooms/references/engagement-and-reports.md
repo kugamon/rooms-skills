@@ -64,6 +64,20 @@ When summarizing for a user:
 - Leave out Keys, Passcodes, Room URLs and Share descriptions (SKILL.md, rule 1). Treat visitors' names, emails, IP addresses and browsers as personal data: use them for the user's question, don't copy them into notes or documents the user didn't ask for.
 - Say when engagement includes Internal User participants, or leave them out.
 
+## Notifications to the Room's owner
+
+Kugamon Rooms tells the Room's owner about buyers through the custom notification type **Room Activity Notification** (the bell on desktop, and the Salesforce mobile app). Clicking one opens the Room. Notifications aren't records: they can't be read with SOQL, and the Room Activities above are what to count. A notification goes only to the Room's current owner. A buyer alert is never sent about the owner's own actions, and a failure to send one never stops the buyer's action.
+
+| When | Title | How often |
+|---|---|---|
+| A visitor signs in to the Room for the first time | `<name> has signed in Room Number <Room Number>` | Once per participant. From the next package version this includes a Contact added in Create Room who signs in for the first time |
+| **(next version)** A buyer opens or downloads an Item: a file, a link or a video | `<name> opened "<Item title>" in Room <Room Number>` | The first View or Download of that Item by that participant |
+| **(next version)** A buyer shares the Room | `<name> shared Room <Room Number>` | Every share; the body says with how many people |
+
+The body of each adds the visitor's email and, when the Room has an Account, ` for <Account>`.
+
+**Where they appear.** Where notifications appear, for everyone, is set in Setup › Notification Delivery Settings for Room Activity Notification.
+
 ## Reports
 
 The package installs the report folder **Kugamon Rooms Reports**, shared with all internal users, with 11 reports:

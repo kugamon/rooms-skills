@@ -8,7 +8,7 @@
       "name": "kugamon-rooms",
       "source": "./plugins/kugamon-rooms",
       "description": "Agentic deal rooms for Salesforce orgs running Kugamon Rooms: create Rooms on Accounts and Opportunities, build them from Sections and Items (files, links, videos, mutual action plans, timelines), publish and share them, copy a Room or start one from a template, and read buyer engagement and the Kugamon Rooms reports.",
-      "version": "0.3.2",
+      "version": "0.4.0",
       "author": {
         "name": "Kugamon"
       },

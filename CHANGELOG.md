@@ -4,6 +4,15 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.4.0] — 2026-12-21
+
+### Added
+
+- `references/engagement-and-reports.md`: a Notifications to the Room's owner section: the first-sign-in notification, which every package version sends, and, from the next package version, the buyer alerts when a buyer first opens or downloads an Item and when a buyer shares the Room, with titles and how often each comes.
+- `SKILL.md`: a short paragraph in Activity and Reports, a Notifications line in Setup and Room Configuration (Room Activity Notification, Notification Delivery Settings), a Common Issues entry, buyer alerts in the Package versions table's Next version row, and the owner's alerts in the description.
+- `references/troubleshooting.md`: two rows for an owner who got no notification.
+- `README.md`: the owner's notifications under How to read engagement.
+
 ## [0.3.2] — 2026-12-21
 
 ### Changed

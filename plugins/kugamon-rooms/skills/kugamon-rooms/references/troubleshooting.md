@@ -82,6 +82,8 @@ Manage Room confirms each change with a message such as `Section "<name>" has be
 |---|---|---|
 | Unknown Contacts appear on an Account | Visitors signed in with email addresses that weren't in Salesforce, so Kugamon Rooms created Contacts (Description "Contact created from viewing the Room…") | Expected. Review them; check Room history before deleting or merging (Workflow 8) |
 | A Room's history is gone | A Contact was deleted (its participants and activities go with it), or the Room was deleted | An admin can look for the deleted records in the Recycle Bin. Next time, check first (Workflow 8) |
+| The Room's owner got no "has signed in" notification | The visitor had signed in to this Room before, or Room Activity Notification is turned off in Setup › Notification Delivery Settings | Expected for a returning visitor; otherwise check the delivery settings (`engagement-and-reports.md`, Notifications) |
+| **(next version)** The Room's owner got no "opened" alert | The buyer had opened that Item before, or the visitor is the Room's owner | Expected; the Room Activities still record every view and download |
 | A participant's counts look high | Every sign-in and every return visit is a Visit | Expected. Use Last Visited Date for current interest (`engagement-and-reports.md`) |
 | A colleague appears as a participant | The email used to sign in belongs to an active User in the org | Expected when a colleague checks the Room. Leave Internal User participants out of buyer engagement |
 | An activity names an old Section or Item title | Titles are saved text | Read Room Item Title, or the Section's current Name |
