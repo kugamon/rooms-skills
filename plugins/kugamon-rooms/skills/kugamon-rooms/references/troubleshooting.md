@@ -21,6 +21,7 @@ Rows marked **(next version)** are what Kugamon Rooms shows from the next packag
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | The sign-in email ("Your Room Entry Link"; from the next version "Your sign-in link for" and the Room's name) doesn't arrive | Email deliverability is off or limited, spam filtering, the org's daily email limit, or the Site guest user's email setup | An admin checks Setup → Deliverability, the email logs, and the guest user's email address (Setup and Room Configuration, item 3). Ask the visitor to check spam |
+| **(next version)** A Room invitation or profile email shows the organization's name or no-reply address as the sender | These emails come from the org's no-reply address from the next version, like the sign-in email | Expected. The sharer's name is in the subject and the heading, and replies go to the sharer (profile emails: to the Room's owner) |
 | "Sign In link expired. Please try again." (up to the current version) | The link is more than 15 minutes old | The visitor opens the Room's link again and signs in for a new email |
 | **(next version)** "This sign-in link has expired or has already been used. Please sign in again." | The emailed link is more than 15 minutes old, or was used already: it works once | The visitor signs in again for a new link |
 | **(next version)** The Room says "Welcome back" and waits | The visitor opened the emailed link; it signs them in only when they click **Continue** | Click Continue. They then stay signed in on that browser for 10 days |

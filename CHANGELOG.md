@@ -4,6 +4,15 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.3.2] — 2026-12-21
+
+### Changed
+
+Coming in the next Kugamon Rooms package version, marked "from the next package version" and added to the "Next version (not released yet)" row in SKILL.md's Package versions table.
+
+- `SKILL.md`, Emails: the Room invitation shows the Room's logo and name, the sharer's note, an Open the Room button in the Room's Theme Color and, on a passcode Room, the Passcode; the profile update email lists the changes in a Field, Before and Now table. Both carry a plain-text version and come from the org's no-reply address. Subjects are unchanged; replies go to the sharer and to the Room's owner, as before.
+- `references/troubleshooting.md`: a row for invitees who see the organization's name as the sender.
+
 ## [0.3.1] — 2026-12-21
 
 ### Changed

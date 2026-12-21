@@ -1,7 +1,7 @@
 ---
 name: kugamon-rooms
 description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room or start one from a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
-version: '0.3.1'
+version: '0.3.2'
 status: Beta
 ---
 
@@ -66,7 +66,7 @@ FROM InstalledSubscriberPackage
 | `kuga_room` 0.4+ | The **Timeline** Section type |
 | `kuga_room` 0.5+ | Announcements on the Room Configuration tab, which add a new Section type's picklist value in an org upgraded from an earlier version |
 | `kuga_room` 0.6+ | The **Steps** Section type (mutual action plans) |
-| Next version (not released yet) | **Stage** and **Owned By** on Steps Items; a rebuilt buyer's page (sign-in by an emailed link and **Continue**, 10 days signed in on a browser, the plan and next step at the top, a Section menu, an Updated date, the Room's Status checked when the link opens); a rebuilt Manage Room (an outline, a settings panel, **Publish**, Preview at Desktop or Phone width); **Room Settings** and the **Room Guide** on the Room Configuration tab; new Help Text on every Kugamon Rooms field; **Room templates** (the **Template** checkbox, **Published Date**, **Days After Publish** on Steps and Timeline Items, the **Room Templates** list view, **Generate New Room from this Template** and **Use Template**); a **Create Room** window on New; merge fields such as {Buyer first name} in Welcome and Text Sections; a sign-in email that shows the Room's logo, name and Theme Color and comes from the org's no-reply address |
+| Next version (not released yet) | **Stage** and **Owned By** on Steps Items; a rebuilt buyer's page (sign-in by an emailed link and **Continue**, 10 days signed in on a browser, the plan and next step at the top, a Section menu, an Updated date, the Room's Status checked when the link opens); a rebuilt Manage Room (an outline, a settings panel, **Publish**, Preview at Desktop or Phone width); **Room Settings** and the **Room Guide** on the Room Configuration tab; new Help Text on every Kugamon Rooms field; **Room templates** (the **Template** checkbox, **Published Date**, **Days After Publish** on Steps and Timeline Items, the **Room Templates** list view, **Generate New Room from this Template** and **Use Template**); a **Create Room** window on New; merge fields such as {Buyer first name} in Welcome and Text Sections; sign-in, Room invitation and profile update emails that show the Room's logo, name and Theme Color and come from the org's no-reply address |
 
 If the installed version includes Timeline or Steps but the Section Type picklist doesn't, an admin opens the **Room Configuration** tab and deploys the announcement for it (Setup and Room Configuration). This table is the only place the skill lists versions.
 
@@ -257,8 +257,8 @@ Kugamon Rooms sends three emails, each counted against the org's daily limit on 
 | Email | Subject | Sent to | When |
 |---|---|---|---|
 | Sign-in link | "Your Room Entry Link"; from the next package version, `Your sign-in link for <Room name>` | The address the visitor typed | A visitor signs in to a Room by email. The link in it expires in 15 minutes. Replies go to the Room's owner. From the next package version, the link works once, signs the visitor in when they click **Continue** on the Room, and keeps them signed in on that browser for 10 days (Sign out ends it). From the next package version, the email also shows the Room's logo (linked to its Organization Website URL), its name and a **Sign in** button in its Theme Color, carries a plain-text version, and comes from the org's no-reply address (Setup and Room Configuration, item 3), or under the organization's name when the org has none |
-| Room invitation | `<name> (<email>) has shared a Room from <org name> with you` | The invitees, all in BCC, with the sharer as reply-to | Someone shares the Room |
-| Profile update | `<first> <last> (<email>) has made Profile changes` | The Contact, with the Room's owner in CC | A visitor saves their profile |
+| Room invitation | `<name> (<email>) has shared a Room from <org name> with you` | The invitees, all in BCC, with the sharer as reply-to | Someone shares the Room. From the next package version, the email shows the Room's logo and name, the sharer's note, an **Open the Room** button in the Room's Theme Color and, on a passcode Room, the Passcode; it carries a plain-text version and comes from the org's no-reply address (or under the organization's name when the org has none). Replies still go to the sharer |
+| Profile update | `<first> <last> (<email>) has made Profile changes` | The Contact, with the Room's owner in CC | A visitor saves their profile. From the next package version, the email shows the Room's logo and name and lists the changes in a Field, Before and Now table, carries a plain-text version, and comes from the org's no-reply address (or under the organization's name). Replies go to the Room's owner |
 
 When a visitor doesn't receive an email, check the org's email deliverability setting (it must allow all email), the email logs and spam filtering, and the Site's guest user email setup (Setup and Room Configuration).
 
