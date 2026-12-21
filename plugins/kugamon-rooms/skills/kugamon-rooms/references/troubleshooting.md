@@ -2,7 +2,7 @@
 
 Reference for the `kugamon-rooms` skill: symptom, likely cause and fix, with the exact messages Kugamon Rooms shows. Look the symptom up here, check the record with `queries.md`, and fix through the record (SKILL.md, Writing Rooms Records Through the API). Keep the Key, Passcode and Room URL private while you work (SKILL.md, rule 1).
 
-Rows marked **(next version)** are what Kugamon Rooms shows from the next package version (SKILL.md, Package versions). Several messages change wording in that version; each row says which.
+Rows describe the current package version. Where a message or place reads differently in an earlier package version (SKILL.md, Package versions), the row gives the earlier one too.
 
 ## The Room's link
 
@@ -11,58 +11,58 @@ Rows marked **(next version)** are what Kugamon Rooms shows from the next packag
 | Room URL shows `Link Not Available` | The Room isn't Published, or is Archived | Set Status to `Published` when the Room is ready (SKILL.md, Workflow 3) |
 | Room URL shows `Link Expired` | The Expiration Date is past | Clear the date, or set a later one |
 | Room URL shows `Link Not Configured. Add Site URL to Room Settings.` | Room Settings has no Site URL | An admin sets it on the Room Configuration tab, step 1 |
-| The buyer sees "This Room Link is Invalid. Please Request a New Room Link." (next version: "This Room link is invalid. Please request a new Room link.") | The link was cut when it was pasted, or it isn't the Room's current link | Copy the Room URL from the Room record again and send it whole |
-| The buyer sees "This Room has Expired. Please contact Room Owner." (next version: "This Room has expired. Please contact the Room owner.") | The Expiration Date is past | Clear or move the date if the Room should stay open |
-| **(next version)** The buyer sees "This Room is not available. Please contact the Room owner." | The Room isn't Published: it is a Draft or Archived | Publish it in Manage Room, or set Status to `Published` (SKILL.md, Workflow 3) |
+| The buyer sees "This Room link is invalid. Please request a new Room link." (earlier package versions: "This Room Link is Invalid. Please Request a New Room Link.") | The link was cut when it was pasted, or it isn't the Room's current link | Copy the Room URL from the Room record again and send it whole |
+| The buyer sees "This Room has expired. Please contact the Room owner." (earlier package versions: "This Room has Expired. Please contact Room Owner.") | The Expiration Date is past | Clear or move the date if the Room should stay open |
+| The buyer sees "This Room is not available. Please contact the Room owner." | The Room isn't Published: it is a Draft or Archived | Publish it in Manage Room, or set Status to `Published` (SKILL.md, Workflow 3) |
 | The page says "Failed to load … lightning component." | The Site guest user lacks the **Kugamon Rooms Site Guest User** permission set, or the Site doesn't include the `kuga_room__Site` page | An admin checks the Site and the guest user (SKILL.md, Setup and Room Configuration) |
 
 ## Signing in
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| The sign-in email ("Your Room Entry Link"; from the next version "Your sign-in link for" and the Room's name) doesn't arrive | Email deliverability is off or limited, spam filtering, the org's daily email limit, or the Site guest user's email setup | An admin checks Setup → Deliverability, the email logs, and the guest user's email address (Setup and Room Configuration, item 3). Ask the visitor to check spam |
-| **(next version)** A Room invitation or profile email shows the organization's name or no-reply address as the sender | These emails come from the org's no-reply address from the next version, like the sign-in email | Expected. The sharer's name is in the subject and the heading, and replies go to the sharer (profile emails: to the Room's owner) |
-| "Sign In link expired. Please try again." (up to the current version) | The link is more than 15 minutes old | The visitor opens the Room's link again and signs in for a new email |
-| **(next version)** "This sign-in link has expired or has already been used. Please sign in again." | The emailed link is more than 15 minutes old, or was used already: it works once | The visitor signs in again for a new link |
-| **(next version)** The Room says "Welcome back" and waits | The visitor opened the emailed link; it signs them in only when they click **Continue** | Click Continue. They then stay signed in on that browser for 10 days |
-| **(next version)** "Your sign-in has ended. Please sign in to the Room again." | The visitor's sign-in on this browser is no longer valid, for example after 10 days | Sign in again |
-| "An error occurred during Registration. Please try again." (up to the current version) | The sign-in couldn't create or find the visitor's participant | Try again; if it repeats, an admin sets a debug log on the Site guest user and retries |
+| The sign-in email ("Your sign-in link for" and the Room's name; earlier package versions: "Your Room Entry Link") doesn't arrive | Email deliverability is off or limited, spam filtering, the org's daily email limit, or the Site guest user's email setup | An admin checks Setup → Deliverability, the email logs, and the guest user's email address (Setup and Room Configuration, item 3). Ask the visitor to check spam |
+| A Room invitation or profile email shows the organization's name or no-reply address as the sender | These emails come from the org's no-reply address, like the sign-in email | Expected. The sharer's name is in the subject and the heading, and replies go to the sharer (profile emails: to the Room's owner) |
+| "Sign In link expired. Please try again." (earlier package versions) | The link is more than 15 minutes old | The visitor opens the Room's link again and signs in for a new email |
+| "This sign-in link has expired or has already been used. Please sign in again." | The emailed link is more than 15 minutes old, or was used already: it works once | The visitor signs in again for a new link |
+| The Room says "Welcome back" and waits | The visitor opened the emailed link; it signs them in only when they click **Continue** | Click Continue. They then stay signed in on that browser for 10 days |
+| "Your sign-in has ended. Please sign in to the Room again." | The visitor's sign-in on this browser is no longer valid, for example after 10 days | Sign in again |
+| "An error occurred during Registration. Please try again." (earlier package versions) | The sign-in couldn't create or find the visitor's participant | Try again; if it repeats, an admin sets a debug log on the Site guest user and retries |
 | The visitor can't get past the sign-in form and no message shows | A server error stopped the sign-in | An admin sets a debug log on the Site guest user and retries |
-| "Invalid Passcode." | The passcode typed doesn't match the Room's. From the next version it shows under the Passcode field, and no sign-in email is sent until the passcode is right | Give the visitor the current passcode (only to the user who asks: rule 1) |
-| A Profile panel says "Profile updates disabled for Internal Users. Please update your Personal Information in Salesforce or contact your Administrator." (next version: "Signed in as a Salesforce user? Profile is read-only; update your details in Salesforce.") | The visitor is signed in as an internal User | Expected: internal users change their details in Salesforce |
-| **(next version)** "Sharing is disabled for this Room." | The Room has Disable Sharing checked (the page normally hides Share then; the Room changed while it was open) | Expected. Uncheck Disable Sharing if buyers should share |
-| **(next version)** "Please sign in to the Room before sharing it." | The visitor isn't signed in on this browser | Sign in again, then share |
-| **(next version)** "This file is not available right now." | The Room couldn't open the file's preview | Reload the Room; if it repeats, check the Item's file and its public link (`queries.md`, Files) |
+| "Invalid Passcode." | The passcode typed doesn't match the Room's. It shows under the Passcode field, and no sign-in email is sent until the passcode is right | Give the visitor the current passcode (only to the user who asks: rule 1) |
+| A Profile panel says "Signed in as a Salesforce user? Profile is read-only; update your details in Salesforce." (earlier package versions: "Profile updates disabled for Internal Users. Please update your Personal Information in Salesforce or contact your Administrator.") | The visitor is signed in as an internal User | Expected: internal users change their details in Salesforce |
+| "Sharing is disabled for this Room." | The Room has Disable Sharing checked (the page normally hides Share then; the Room changed while it was open) | Expected. Uncheck Disable Sharing if buyers should share |
+| "Please sign in to the Room before sharing it." | The visitor isn't signed in on this browser | Sign in again, then share |
+| "This file is not available right now." | The Room couldn't open the file's preview | Reload the Room; if it repeats, check the Item's file and its public link (`queries.md`, Files) |
 
 ## Building in Manage Room
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Manage Room says "Failed to load … lightning component." | The user lacks **Kugamon Rooms User**, or the browser blocked the page's scripts | Assign the permission set; reload |
-| Manage Room says "You are in Edit Mode. Click an Item to Configure." (up to the current version) | The Edit tab is open | Expected |
+| Manage Room says "You are in Edit Mode. Click an Item to Configure." (earlier package versions) | The Edit tab is open | Expected |
 | "Sharing is available when Room Status is Published." | Share was clicked in Preview on a Room that isn't Published | Publish the Room first (Workflow 3) |
-| "Sharing is disabled in Edit mode but allowed in Preview mode." (up to the current version; from the next, Share, Profile and Sign out are simply off in Edit) | Share was clicked in Edit | Switch to Preview |
-| "Unable to Upload File. No File Storage Available." (next version: "Unable to upload the file. No file storage is available.") | The org's file storage is full | Free storage, or link an existing file |
-| `Error updating Content Distribution for Room Item "<title>"` (next version: `The file's public link was not tied to Item "<title>".`) | The file's public link couldn't be created or updated | Save the Item again, then check its public link (`queries.md`, Files) |
-| **(next version)** "Set Status to Draft: a template must stay a Draft because buyers never open it. To Publish this Room, clear Template first." | The Room has Template checked, and its Status was set to `Published` or `Archived` | Keep the template a Draft and start a new Room from it (SKILL.md, Workflow 5); to Publish this Room itself, clear Template first |
-| **(next version)** Publish isn't in Manage Room's bar | The Room is already Published, or it is a template | Expected. A Published Room's changes show to buyers once saved; a template stays a Draft |
-| **(next version)** "Days After Publish must be from 0 to 365." | Days After Publish on a step or milestone is out of range | Enter 0 to 365, or clear it and pick a Date |
-| **(next version)** A step or milestone has no date | It has Days After Publish, and the Room hasn't been Published yet | Expected: the Date is set on the first Publish. Clear Days After Publish to pick a date yourself |
-| **(next version)** A tag such as {Account} shows on the buyer's page as typed | It's misspelled, or only part of it is bold or otherwise formatted | Delete it and add it again with **Insert field**. In Manage Room, {Buyer first name} always shows as typed |
-| **(next version)** A tag such as {Account} is blank for buyers | The Room has no Account, or the buyer signed in without a first name | Set the Room's Opportunity or Account; a missing first name is left out on purpose |
-| **(next version)** A Section's color looks lighter on the buyer's page | The color is too dark for the text, so the page shows a lighter shade | Expected; the saved color doesn't change |
-| **(next version)** A YouTube video doesn't play, or a Catalog video card shows a dark box | The video is private or removed, the address isn't a video's (a channel's, for example), the owner doesn't allow it on other sites, or the viewer's network blocks YouTube | Open the address on YouTube to check it; if its owner doesn't allow it, put the link in a Buttons Section |
+| "Sharing is disabled in Edit mode but allowed in Preview mode." (earlier package versions; now Share, Profile and Sign out are simply off in Edit) | Share was clicked in Edit | Switch to Preview |
+| "Unable to upload the file. No file storage is available." (earlier package versions: "Unable to Upload File. No File Storage Available.") | The org's file storage is full | Free storage, or link an existing file |
+| `The file's public link was not tied to Item "<title>".` (earlier package versions: `Error updating Content Distribution for Room Item "<title>"`) | The file's public link couldn't be created or updated | Save the Item again, then check its public link (`queries.md`, Files) |
+| "Set Status to Draft: a template must stay a Draft because buyers never open it. To Publish this Room, clear Template first." | The Room has Template checked, and its Status was set to `Published` or `Archived` | Keep the template a Draft and start a new Room from it (SKILL.md, Workflow 5); to Publish this Room itself, clear Template first |
+| Publish isn't in Manage Room's bar | The Room is already Published, or it is a template | Expected. A Published Room's changes show to buyers once saved; a template stays a Draft |
+| "Days After Publish must be from 0 to 365." | Days After Publish on a step or milestone is out of range | Enter 0 to 365, or clear it and pick a Date |
+| A step or milestone has no date | It has Days After Publish, and the Room hasn't been Published yet | Expected: the Date is set on the first Publish. Clear Days After Publish to pick a date yourself |
+| A tag such as {Account} shows on the buyer's page as typed | It's misspelled, or only part of it is bold or otherwise formatted | Delete it and add it again with **Insert field**. In Manage Room, {Buyer first name} always shows as typed |
+| A tag such as {Account} is blank for buyers | The Room has no Account, or the buyer signed in without a first name | Set the Room's Opportunity or Account; a missing first name is left out on purpose |
+| A Section's color looks lighter on the buyer's page | The color is too dark for the text, so the page shows a lighter shade | Expected; the saved color doesn't change |
+| A YouTube video doesn't play, or a Catalog video card shows a dark box | The video is private or removed, the address isn't a video's (a channel's, for example), the owner doesn't allow it on other sites, or the viewer's network blocks YouTube | Open the address on YouTube to check it; if its owner doesn't allow it, put the link in a Buttons Section |
 | Steps or Timeline is missing from Add Section after an upgrade | The org's Section Type picklist lacks the value | An admin deploys the announcement on Room Configuration (see Setup below) |
-| A Link Section shows an empty box (next version: a "refused to connect" message, with **Open in new tab** beside it) | The linked site doesn't allow being shown inside other pages | Use a Buttons or Catalog Section, which open the link in a new window |
+| A Link Section shows a "refused to connect" message, with **Open in new tab** beside it (earlier package versions: an empty box) | The linked site doesn't allow being shown inside other pages | Use a Buttons or Catalog Section, which open the link in a new window |
 | Sections or Items out of order after a script or data load | Only the first Sort Order change in a transaction moves the neighbours | Renumber Sort Order and read it back; save one Section or Item per call (SKILL.md, Workflow 2) |
 | The Account keeps changing back | The Room has an Opportunity, and the Account follows it | Change the Opportunity, or clear it |
 | A branding field won't stay blank | Blank branding fields are refilled from Room Settings on every save | Expected |
-| "Hexadecimal Color code must satisfy the following conditions: …", or in Manage Room "Enter a color such as #0E7C66." (next version) | Theme Color or Background Color isn't `#` plus 3 or 6 hex digits | Correct the color, such as `#404965` |
+| "Hexadecimal Color code must satisfy the following conditions: …", or in Manage Room "Enter a color such as #0E7C66." | Theme Color or Background Color isn't `#` plus 3 or 6 hex digits | Correct the color, such as `#404965` |
 | "User or Contact is Required." | A Room Participant was saved without a User or Contact | Don't create participants by hand (rule 3) |
 
-Manage Room confirms each change with a message such as `Section "<name>" has been created.`, `Room Item "<title>" has been moved up.` or "Room Item status has been updated." A message that starts with "Error" means part of the change failed: read the record back before trying again. From the next package version the confirmations read like `Section "<name>" added.`, `Item "<title>" moved up.` or "Status updated.", and a failure says "The change was not saved.", "It was not deleted." or "It was not cloned." with the reason. With changes not saved in its settings panel, Manage Room asks **Discard Changes** (Keep editing or Discard) before it opens something else or closes.
+Manage Room confirms each change with a message such as `Section "<name>" added.`, `Item "<title>" moved up.` or "Status updated.", and a failure says "The change was not saved.", "It was not deleted." or "It was not cloned." with the reason. In earlier package versions the confirmations read like `Section "<name>" has been created.`, `Room Item "<title>" has been moved up.` or "Room Item status has been updated.", and a message that starts with "Error" means part of the change failed: read the record back before trying again. With changes not saved in its settings panel, Manage Room asks **Discard Changes** (Keep editing or Discard) before it opens something else or closes.
 
-## Creating Rooms and using templates (next version)
+## Creating Rooms and using templates
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
@@ -83,7 +83,7 @@ Manage Room confirms each change with a message such as `Section "<name>" has be
 | Unknown Contacts appear on an Account | Visitors signed in with email addresses that weren't in Salesforce, so Kugamon Rooms created Contacts (Description "Contact created from viewing the Room…") | Expected. Review them; check Room history before deleting or merging (Workflow 8) |
 | A Room's history is gone | A Contact was deleted (its participants and activities go with it), or the Room was deleted | An admin can look for the deleted records in the Recycle Bin. Next time, check first (Workflow 8) |
 | The Room's owner got no "has signed in" notification | The visitor had signed in to this Room before, or Room Activity Notification is turned off in Setup › Notification Delivery Settings | Expected for a returning visitor; otherwise check the delivery settings (`engagement-and-reports.md`, Notifications) |
-| **(next version)** The Room's owner got no "opened" alert | The buyer had opened that Item before, or the visitor is the Room's owner | Expected; the Room Activities still record every view and download |
+| The Room's owner got no "opened" alert | The buyer had opened that Item before, or the visitor is the Room's owner | Expected; the Room Activities still record every view and download |
 | A participant's counts look high | Every sign-in and every return visit is a Visit | Expected. Use Last Visited Date for current interest (`engagement-and-reports.md`) |
 | A colleague appears as a participant | The email used to sign in belongs to an active User in the org | Expected when a colleague checks the Room. Leave Internal User participants out of buyer engagement |
 | An activity names an old Section or Item title | Titles are saved text | Read Room Item Title, or the Section's current Name |
@@ -93,12 +93,12 @@ Manage Room confirms each change with a message such as `Section "<name>" has be
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Step 2 on Room Configuration never shows as done (next version: Room Settings › Email address never shows Done) | No organization-wide email address that is verified, allowed for All Profiles, and has Purpose "Default No-Reply Address" | Add and verify one (check with `queries.md`, Setup and package) |
-| New Rooms show the Kugamon logo and banner | Room Settings still has the package defaults | Room Configuration, steps 3 and 5 |
-| "Release Update(s) required. Click Announcements to view latest updates." (next version: "… Click Updates …") | The Section Type picklist lacks Timeline or Steps after an upgrade | Open Announcements (next version: Room Settings › Updates) and deploy each update; "Post Install deployment has started successfully." confirms the request |
+| Room Settings › Email address never shows Done (earlier package versions: step 2 on Room Configuration never shows as done) | No organization-wide email address that is verified, allowed for All Profiles, and has Purpose "Default No-Reply Address" | Add and verify one (check with `queries.md`, Setup and package) |
+| New Rooms show the Kugamon logo and banner | Room Settings still has the package defaults | Room Settings › Logo and website and Banner (earlier package versions: Room Configuration, steps 3 and 5) |
+| "Release Update(s) required. Click Updates to view latest updates." (earlier package versions: "… Click Announcements …") | The Section Type picklist lacks Timeline or Steps after an upgrade | Open Room Settings › Updates (earlier package versions: Announcements) and deploy each update; "Post Install deployment has started successfully." confirms the request |
 | "Error deploying Room Configuration" | The update couldn't be deployed | Check the admin has **Kugamon Rooms Admin**, then look at the debug log |
 | "Error saving Room Configuration" or "Error loading Room Configuration" | The settings couldn't be saved or read | Check the admin has **Kugamon Rooms Admin**; try again |
 | "Room Configuration saved successfully." | A step was saved | Expected |
 | Reps can't open Manage Room | Missing **Kugamon Rooms User** | Assign it |
 | An admin can't see the Room Configuration tab | Missing **Kugamon Rooms Admin** | Assign it |
-| **(next version)** Room Configuration shows only the Room Guide | The person doesn't have **Kugamon Rooms Admin**, which Room Settings needs | Assign it to admins |
+| Room Configuration shows only the Room Guide | The person doesn't have **Kugamon Rooms Admin**, which Room Settings needs | Assign it to admins |

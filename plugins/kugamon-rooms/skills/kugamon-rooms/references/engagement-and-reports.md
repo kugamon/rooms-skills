@@ -70,9 +70,9 @@ Kugamon Rooms tells the Room's owner about buyers through the custom notificatio
 
 | When | Title | How often |
 |---|---|---|
-| A visitor signs in to the Room for the first time | `<name> has signed in Room Number <Room Number>` | Once per participant. From the next package version this includes a Contact added in Create Room who signs in for the first time |
-| **(next version)** A buyer opens or downloads an Item: a file, a link or a video | `<name> opened "<Item title>" in Room <Room Number>` | The first View or Download of that Item by that participant |
-| **(next version)** A buyer shares the Room | `<name> shared Room <Room Number>` | Every share; the body says with how many people |
+| A visitor signs in to the Room for the first time | `<name> has signed in Room Number <Room Number>` | Once per participant. This includes a Contact added in Create Room who signs in for the first time |
+| A buyer opens or downloads an Item: a file, a link or a video | `<name> opened "<Item title>" in Room <Room Number>` | The first View or Download of that Item by that participant |
+| A buyer shares the Room | `<name> shared Room <Room Number>` | Every share; the body says with how many people |
 
 The body of each adds the visitor's email and, when the Room has an Account, ` for <Account>`.
 

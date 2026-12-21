@@ -68,7 +68,7 @@ ORDER BY kuga_room__Opportunity__r.CloseDate
 ```
 
 ```sql
--- Room templates (next package version: Template and Published Date don't exist in an org without it)
+-- Room templates (Template and Published Date don't exist in an org on an earlier package version)
 SELECT Id, Name, kuga_room__RoomName__c, kuga_room__Status__c, kuga_room__RoomSectionCount__c,
        Owner.Name, LastModifiedDate
 FROM kuga_room__Room__c
@@ -77,8 +77,8 @@ ORDER BY kuga_room__RoomName__c
 ```
 
 ```sql
--- Rooms first Published in the last 30 days (next package version; a Room Published before that
--- version gets its Published Date, as the day it is next saved, so it can show up here too)
+-- Rooms first Published in the last 30 days (a Room Published before the org upgraded gets its
+-- Published Date, as the day it is next saved, so it can show up here too)
 SELECT Id, Name, kuga_room__RoomName__c, kuga_room__PublishedDate__c, Owner.Name,
        kuga_room__Account__r.Name
 FROM kuga_room__Room__c
@@ -158,7 +158,7 @@ WHERE kuga_room__RoomSection__r.kuga_room__Type__c = 'Steps'
 ORDER BY kuga_room__Date__c
 ```
 
-From the next package version, add `kuga_room__Stage__c`, `kuga_room__OwnedBy__c` and `kuga_room__DaysAfterPublish__c` to read a step's stage, owner and days after Publish. In an org without that version, a query that names them fails.
+Add `kuga_room__Stage__c`, `kuga_room__OwnedBy__c` and `kuga_room__DaysAfterPublish__c` to read a step's stage, owner and days after Publish. In an org on an earlier package version, a query that names them fails.
 
 ## Files
 

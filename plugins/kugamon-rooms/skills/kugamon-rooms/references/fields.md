@@ -1,6 +1,6 @@
 # Field Reference
 
-Reference for the `kugamon-rooms` skill. Package versions are listed only in SKILL.md (Package Detection → Package versions). Before writing to an object, describe it (or run `get_object_fields`) to confirm what the org has. "Read-only" means a formula or count: never write it. The notes say what each field does; from the next package version every Kugamon Rooms field also has new Help Text and a Description saying it in plain words, which a describe returns.
+Reference for the `kugamon-rooms` skill. Package versions are listed only in SKILL.md (Package Detection → Package versions). Before writing to an object, describe it (or run `get_object_fields`) to confirm what the org has. "Read-only" means a formula or count: never write it. The notes say what each field does; every Kugamon Rooms field also has a Description saying it in plain words. Its Help Text, which a describe returns, says it in plain words too where the org installed the current package new; an upgrade keeps the Help Text the fields already had (SKILL.md, Package versions).
 
 ## Room (`kuga_room__Room__c`)
 
@@ -26,8 +26,8 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Theme Color (Hex) | `kuga_room__ThemeColor__c` | Text(7) | `#` + 3 or 6 hex digits. Blank → Room Settings' default (`#404965` unless changed) |
 | Background Color (Hex) | `kuga_room__BackgroundColor__c` | Text(7) | `#` + 3 or 6 hex digits. Blank → Room Settings' default (`#F4F6F9` unless changed) |
 | Room Section Count | `kuga_room__RoomSectionCount__c` | Count of Sections | Read-only |
-| Template | `kuga_room__IsTemplate__c` | Checkbox, default unchecked, history tracked | From the next package version. The Room is a template that reps start new Rooms from (SKILL.md, Workflow 5). A template must stay a Draft. The Room Templates list view lists them. A Room made from a template has it unchecked |
-| Published Date | `kuga_room__PublishedDate__c` | Date | From the next package version. Set by Kugamon Rooms to the day the Status first becomes `Published`; kept when the Room is Archived and Published again; blank on a Room made by Clone or from a template. A Room Published before that version gets it (as today) the next time it is saved. Items with Days After Publish take their Date from it. Don't write it |
+| Template | `kuga_room__IsTemplate__c` | Checkbox, default unchecked, history tracked | The Room is a template that reps start new Rooms from (SKILL.md, Workflow 5). A template must stay a Draft. The Room Templates list view lists them. A Room made from a template has it unchecked |
+| Published Date | `kuga_room__PublishedDate__c` | Date | Set by Kugamon Rooms to the day the Status first becomes `Published`; kept when the Room is Archived and Published again; blank on a Room made by Clone or from a template. A Room Published before the org upgraded gets it (as today) the next time it is saved. Items with Days After Publish take their Date from it. Don't write it |
 
 ## Room Section (`kuga_room__RoomSection__c`)
 
@@ -39,7 +39,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Sort Order | `kuga_room__SortOrder__c` | Number(3, 0), required | Position in the Room, from 1 |
 | Name Position | `kuga_room__NamePosition__c` | Picklist, restricted | `Left` (default), `Center`, `Right` |
 | Background Color (Hex) | `kuga_room__BackgroundColor__c` | Text(7) | `#` + 3 or 6 hex digits, or blank |
-| Add to Navigation Menu | `kuga_room__AddtoNavigationMenu__c` | Checkbox, default checked | Listed in the Room's navigation menu (the Section menu, from the next package version) |
+| Add to Navigation Menu | `kuga_room__AddtoNavigationMenu__c` | Checkbox, default checked | Listed in the Room's navigation menu (the Section menu) |
 | Hide | `kuga_room__Hide__c` | Checkbox | Buyers don't see the Section |
 | Room Name | `kuga_room__RoomName__c` | Formula (Text) | Read-only. Link to the Room |
 
@@ -58,11 +58,11 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Content Document | `kuga_room__ContentDocument__c` | Formula (Text) | Read-only. "View File" link to the file |
 | Downloadable | `kuga_room__Downloadable__c` | Checkbox | Download button for the Item's file, and download on its public link |
 | Hide | `kuga_room__Hide__c` | Checkbox | Buyers don't see the Item (Buttons, Catalog, Table, Steps and Timeline Sections) |
-| Date | `kuga_room__Date__c` | Date/Time | A step's or milestone's date. From the next package version, set by Kugamon Rooms when Days After Publish has a value |
+| Date | `kuga_room__Date__c` | Date/Time | A step's or milestone's date. Set by Kugamon Rooms when Days After Publish has a value |
 | Status | `kuga_room__Status__c` | Picklist, restricted | `Not Started`, `In Progress`, `Completed` (Steps and Timeline) |
-| Stage | `kuga_room__Stage__c` | Text(80) | From the next package version. Steps only: the stage the step belongs to, such as Evaluate or Pilot. Buyers see the steps grouped under a heading for each stage: a heading shows above a step whose Stage differs from the step before it. Blank: no heading |
-| Owned By | `kuga_room__OwnedBy__c` | Picklist, restricted | From the next package version. Steps only: who does the step. `Seller` shows the organization's name (Company Information), `Buyer` the Room's Account name ("Your team" when the Room has no Account), `Both` "Both teams". Blank: no owner shows |
-| Days After Publish | `kuga_room__DaysAfterPublish__c` | Number(3, 0) | From the next package version. Steps and Timeline Items: how many days after the Room's Published Date the Item is due, 0 to 365. When set, Kugamon Rooms sets Date to the Published Date plus these days on every save of the Item and when the Room is first Published; while the Room has never been Published, Date is blank. Blank: the Date is the one the rep picks |
+| Stage | `kuga_room__Stage__c` | Text(80) | Steps only: the stage the step belongs to, such as Evaluate or Pilot. Buyers see the steps grouped under a heading for each stage: a heading shows above a step whose Stage differs from the step before it. Blank: no heading |
+| Owned By | `kuga_room__OwnedBy__c` | Picklist, restricted | Steps only: who does the step. `Seller` shows the organization's name (Company Information), `Buyer` the Room's Account name ("Your team" when the Room has no Account), `Both` "Both teams". Blank: no owner shows |
+| Days After Publish | `kuga_room__DaysAfterPublish__c` | Number(3, 0) | Steps and Timeline Items: how many days after the Room's Published Date the Item is due, 0 to 365. When set, Kugamon Rooms sets Date to the Published Date plus these days on every save of the Item and when the Room is first Published; while the Room has never been Published, Date is blank. Blank: the Date is the one the rep picks |
 
 ## Room Participant (`kuga_room__RoomParticipant__c`)
 
@@ -70,7 +70,7 @@ Created by Kugamon Rooms when someone signs in or shares from Preview. Don't cre
 
 | Field | API name | Type | Notes |
 |---|---|---|---|
-| Room Participant Name | `Name` | Text(80) | The person's name when the participant was created (from the next package version, set again from the User or Contact on every save of the participant) |
+| Room Participant Name | `Name` | Text(80) | The person's name, set from the User or Contact on every save of the participant (in earlier package versions, only when the participant is created) |
 | Room Number | `kuga_room__Room__c` | Master-detail(Room) | |
 | Contact Name | `kuga_room__Contact__c` | Lookup(Contact) | Set for Contacts, and for portal or community Users with a Contact |
 | User Name | `kuga_room__User__c` | Lookup(User) | Set when the email matched an active User |
@@ -120,7 +120,7 @@ Created by Kugamon Rooms for each visitor action. Don't create or edit activitie
 | Room | Background Color or Theme Color isn't blank and isn't `#` followed by 3 or 6 hex digits (0–9, a–f, A–F) | "Hexadecimal Color code must satisfy the following conditions: (a) Start from ‘#’ symbol, (b) Followed by the letters from a-f, A-F and/or digits from 0-9, (c) Length of the hexadecimal color code should be either 6 or 3, excluding ‘#’ symbol" (a line break follows "conditions:") |
 | Room Section | Background Color, the same way | The same |
 | Room Participant | Neither User nor Contact | "User or Contact is Required." |
-| Room (next version) | Template is checked and Status isn't `Draft` | "Set Status to Draft: a template must stay a Draft because buyers never open it. To Publish this Room, clear Template first." |
-| Room Item (next version) | Days After Publish is below 0 or above 365 | "Days After Publish must be from 0 to 365." |
+| Room | Template is checked and Status isn't `Draft` | "Set Status to Draft: a template must stay a Draft because buyers never open it. To Publish this Room, clear Template first." |
+| Room Item | Days After Publish is below 0 or above 365 | "Days After Publish must be from 0 to 365." |
 
-Up to the current package version the color fields' help text speaks of 6 digits only; the rule accepts 3 or 6, and from the next package version the help text says so. From the next package version Manage Room also checks a color before saving and says "Enter a color such as #0E7C66."
+The rule accepts 3 or 6 digits, and the color fields' help text says so, except in an org that upgraded from an earlier package version: there it keeps the older help text, which speaks of 6 digits only. Manage Room also checks a color before saving and says "Enter a color such as #0E7C66."

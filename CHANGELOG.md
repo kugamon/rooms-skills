@@ -4,6 +4,16 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.5.0] — 2026-12-21
+
+Kugamon Rooms package version 0.7 is released. Everything the skill marked "from the next package version" is in it.
+
+### Changed
+- `SKILL.md`, Package versions: the "Next version (not released yet)" row is now the `kuga_room` 0.7+ row. Its Help Text entry now says an upgrade keeps the Help Text the fields already had (each field's Description is updated): a new install has the new Help Text.
+- Every file: the "from the next package version" notes are gone, and the text describes 0.7 and later. Where a message, label or place reads differently in an org on 0.6 or before, the text gives it as "earlier package versions", defined in Package versions.
+- `references/troubleshooting.md`: rows lead with the current wording; the Room Settings rows (Email address, Logo and website, Banner, Updates) lead, with the older Room Configuration steps beside them.
+- `SKILL.md`, Setup and Room Configuration: item 4 leads with Room Settings; upgrades are under Room Settings › Updates.
+
 ## [0.4.0] — 2026-12-21
 
 ### Added
