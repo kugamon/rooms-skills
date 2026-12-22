@@ -1,7 +1,7 @@
 ---
 name: kugamon-rooms
 description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room or start one from a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares, the alerts the Room's owner gets) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
-version: '0.5.3'
+version: '0.5.4'
 status: Beta
 ---
 
@@ -67,7 +67,7 @@ FROM InstalledSubscriberPackage
 | `kuga_room` 0.5+ | Announcements on the Room Configuration tab, which add a new Section type's picklist value in an org upgraded from an earlier version |
 | `kuga_room` 0.6+ | The **Steps** Section type (mutual action plans) |
 | `kuga_room` 0.7+ | **Stage** and **Owned By** on Steps Items; a rebuilt buyer's page (sign-in by an emailed link and **Continue**, 10 days signed in on a browser, the plan and next step at the top, a Section menu, an Updated date, the Room's Status checked when the link opens); a rebuilt Manage Room (an outline, a settings panel, **Publish**, Preview at Desktop or Phone width); **Room Settings** and the **Room Guide** on the Room Configuration tab; a new Description on every Kugamon Rooms field, and new Help Text in an org that installs it new (an upgrade keeps the Help Text the fields already had); **Room templates** (the **Template** checkbox, **Published Date**, **Days After Publish** on Steps and Timeline Items, the **Room Templates** list view, **Generate New Room from this Template** and **Use Template**); a **Create Room** window on New; merge fields such as {Buyer first name} in Welcome and Text Sections; sign-in, Room invitation and profile update emails that show the Room's logo, name and Theme Color and come from the org's no-reply address; **buyer alerts** to the Room's owner when a buyer comes back, opens an Item or shares the Room, with a **Buyer alerts** switch in Room Settings |
-| Next version (not released yet) | **All Templates** and **My Templates** views in the Use Template window; a **Copy as Template** button on the Room |
+| Next version (not released yet) | **All Templates** and **My Templates** views in the Use Template window; a **Copy as Template** button on the Room; dragging a Section to another place in Manage Room's outline |
 
 If the installed version includes Timeline or Steps but the Section Type picklist doesn't, an admin opens the **Room Configuration** tab and deploys the announcement for it (Setup and Room Configuration). This table is the only place the skill lists versions.
 
@@ -159,7 +159,7 @@ Full relationship map and delete behaviour: `references/object-model.md`. Every 
 
 **Manage Room.** The **Manage Room** button on the Room opens the builder: the **Edit** tab, where clicking a Section or Item opens its editor, and the **Preview** tab, which shows the Room exactly as a buyer will see it. Nothing a rep does in Edit or Preview is recorded as activity.
 
-Edit shows the Room as buyers will see it between an outline of its Sections (on the left) and a settings panel (on the right): clicking any part of the Room, or its line in the outline, opens it in the panel, and the panel's Save saves it. Each Section and Item has Settings, Clone, Hide from buyers, Move up, Move down and Delete; Sections also have Add to or Remove from the Section menu. Preview shows the Room at **Desktop** or **Phone** width, and a Draft Room has **Publish** in Manage Room's bar. Nothing in the panel is saved until its **Save**; with changes not saved, picking another part of the Room, adding or moving something, or **Close** first asks **Discard Changes** (Keep editing or Discard).
+Edit shows the Room as buyers will see it between an outline of its Sections (on the left) and a settings panel (on the right): clicking any part of the Room, or its line in the outline, opens it in the panel, and the panel's Save saves it. Each Section and Item has Settings, Clone, Hide from buyers, Move up, Move down and Delete; Sections also have Add to or Remove from the Section menu. From the next package version, a rep can also drag a Section to another place in the outline: a line shows where it will go, and letting go saves the new order at once and numbers the Room's Sections 1, 2, 3 and so on. On a Published Room, buyers get the new order. Preview shows the Room at **Desktop** or **Phone** width, and a Draft Room has **Publish** in Manage Room's bar. Nothing in the panel is saved until its **Save**; with changes not saved, picking another part of the Room, adding or moving something, or **Close** first asks **Discard Changes** (Keep editing or Discard).
 
 A template's Manage Room has a **Template** pill, a notice that the Room is a template, no Publish, and **Generate New Room from this Template**; and while a Room has no Sections (hidden ones count), its Edit tab shows a **Room Template** card with **Use Template** when another template exists (Workflow 5).
 

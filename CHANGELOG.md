@@ -4,6 +4,14 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.5.4] — 2026-12-22
+
+### Added
+
+From the next package version (not released yet).
+
+- `SKILL.md`: a rep can drag a Section to another place in Manage Room's outline, in the Next version row and in the description of Manage Room.
+
 ## [0.5.3] — 2026-12-22
 
 ### Added
