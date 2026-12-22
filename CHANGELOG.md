@@ -4,6 +4,17 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.5.8] — 2026-12-22
+
+### Added
+
+From the next package version (not released yet).
+
+- `SKILL.md`: a 15-minute pause after too many wrong Passcodes, with a notification to the Room's owner, and up to 10 people in one share by a buyer: in the Next version row, Passcode and Disable Sharing.
+- `references/troubleshooting.md`: three rows for the new messages.
+- `references/fields.md`: three fields Kugamon Rooms sets for the pause.
+- `references/engagement-and-reports.md`: the pause notification.
+
 ## [0.5.7] — 2026-12-22
 
 ### Added

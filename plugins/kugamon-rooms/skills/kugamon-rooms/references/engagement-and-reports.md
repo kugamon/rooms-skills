@@ -75,9 +75,11 @@ Kugamon Rooms tells the Room's owner about buyers through the custom notificatio
 | A buyer opens or downloads an Item: a file, a link or a video | `<name> opened "<Item title>" in Room <Room Number>` | The first View or Download of that Item by that participant |
 | A buyer shares the Room | `<name> shared Room <Room Number>` | Every share; the body says with how many people |
 
+From the next package version the owner is also notified when a Room stops accepting Passcodes for 15 minutes after too many wrong ones: `Passcode paused for 15 minutes on Room <Room Number>`.
+
 The body of each adds the visitor's email and, when the Room has an Account, ` for <Account>`. A first sign-in is always "has signed in", never "came back".
 
-**Turning them off.** **Buyer alerts** in Room Settings (Room Configuration tab, on by default, for the whole org) turns off the three buyer alerts; the first-sign-in notification stays.
+**Turning them off.** **Buyer alerts** in Room Settings (Room Configuration tab, on by default, for the whole org) turns off the three buyer alerts; the first-sign-in notification and the Passcode pause notification stay.
 
 **Where they appear.** Where notifications appear, for everyone, is set in Setup › Notification Delivery Settings for Room Activity Notification.
 
