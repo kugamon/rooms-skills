@@ -4,6 +4,19 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.6.0] — 2026-12-22
+
+### Changed
+
+Kugamon Rooms package version 0.8 is released. Everything the skill marked "from the next package version" is in it.
+
+- `SKILL.md`, Package versions: the "Next version (not released yet)" row is now the `kuga_room` 0.8+ row. What only that version has is marked "newest package version", so an org on 0.7 isn't told it has it.
+- Every file: the "from the next package version" notes are gone.
+
+### Added
+
+- `SKILL.md`, `references/troubleshooting.md`: an upgrade doesn't change page layouts, so after one an admin adds the **Copy as Template** button to the Room page layout.
+
 ## [0.5.8] — 2026-12-22
 
 ### Added
