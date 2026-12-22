@@ -1,7 +1,7 @@
 ---
 name: kugamon-rooms
 description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room or start one from a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares, the alerts the Room's owner gets) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
-version: '0.5.1'
+version: '0.5.2'
 status: Beta
 ---
 
@@ -67,10 +67,11 @@ FROM InstalledSubscriberPackage
 | `kuga_room` 0.5+ | Announcements on the Room Configuration tab, which add a new Section type's picklist value in an org upgraded from an earlier version |
 | `kuga_room` 0.6+ | The **Steps** Section type (mutual action plans) |
 | `kuga_room` 0.7+ | **Stage** and **Owned By** on Steps Items; a rebuilt buyer's page (sign-in by an emailed link and **Continue**, 10 days signed in on a browser, the plan and next step at the top, a Section menu, an Updated date, the Room's Status checked when the link opens); a rebuilt Manage Room (an outline, a settings panel, **Publish**, Preview at Desktop or Phone width); **Room Settings** and the **Room Guide** on the Room Configuration tab; a new Description on every Kugamon Rooms field, and new Help Text in an org that installs it new (an upgrade keeps the Help Text the fields already had); **Room templates** (the **Template** checkbox, **Published Date**, **Days After Publish** on Steps and Timeline Items, the **Room Templates** list view, **Generate New Room from this Template** and **Use Template**); a **Create Room** window on New; merge fields such as {Buyer first name} in Welcome and Text Sections; sign-in, Room invitation and profile update emails that show the Room's logo, name and Theme Color and come from the org's no-reply address; **buyer alerts** to the Room's owner when a buyer comes back, opens an Item or shares the Room, with a **Buyer alerts** switch in Room Settings |
+| Next version (not released yet) | **All Templates** and **My Templates** views in the Use Template window |
 
 If the installed version includes Timeline or Steps but the Section Type picklist doesn't, an admin opens the **Room Configuration** tab and deploys the announcement for it (Setup and Room Configuration). This table is the only place the skill lists versions.
 
-**"Earlier package versions."** The skill describes `kuga_room` 0.7 and later. Text marked "earlier package versions" gives what an org on 0.6 or before shows instead, and such an org has nothing in the 0.7+ row. Read the installed version before telling a user what they will see.
+**"Earlier package versions."** The skill describes `kuga_room` 0.7 and later. Text marked "earlier package versions" gives what an org on 0.6 or before shows instead, and such an org has nothing in the 0.7+ row. Read the installed version before telling a user what they will see. Text marked "from the next package version" describes what is in the Next version row: no released version has it yet.
 
 ---
 
@@ -341,7 +342,7 @@ To start the Room from a template, see Workflow 5. A user who creates Rooms in S
 
 - **Generate New Room from this Template** in the template's Manage Room: the rep names the Room and may pick its Opportunity or Account, and Manage Room opens on the new Room, a Draft.
 - **The Create Room window's Room Template step** (The Room): the new Room gets the template's look, Sections and Items.
-- **Use Template** on the **Room Template** card of a Room that has no Sections: the template's look (banner, colors, organization logo and website, and the Account logo only when both Rooms have the same Account), Sections and Items are copied into this Room, which keeps its name, Status, Account, Opportunity, owner, link and passcode.
+- **Use Template** on the **Room Template** card of a Room that has no Sections: the template's look (banner, colors, organization logo and website, and the Account logo only when both Rooms have the same Account), Sections and Items are copied into this Room, which keeps its name, Status, Account, Opportunity, owner, link and passcode. From the next package version, the Use Template window has two views: **All Templates**, every template the rep can see (the window opens on it), and **My Templates**, only the templates whose Owner is the rep. When the rep owns none, My Templates is greyed out, and pointing at it says why.
 
 The template itself never changes. Clone on a template's record also works, and the copy starts as a Draft and isn't a template. Through the API, copy a template as above, but leave Template unchecked, Status `Draft` and Published Date blank on the new Room, and copy Days After Publish instead of the Dates. The Dates are set when the new Room is Published.
 

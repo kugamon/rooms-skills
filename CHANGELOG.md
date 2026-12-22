@@ -4,6 +4,15 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.5.2] — 2026-12-22
+
+### Added
+
+From the next package version (not released yet).
+
+- `SKILL.md`: a "Next version (not released yet)" row in Package versions, and Workflow 5's Use Template: the window's **All Templates** and **My Templates** views (My Templates lists only templates the rep owns, and is greyed out when the rep owns none).
+- `references/troubleshooting.md`: a template missing from the Use Template window may be hidden by My Templates; a row for My Templates greyed out.
+
 ## [0.5.1] — 2026-12-22
 
 ### Added

@@ -67,7 +67,8 @@ Manage Room confirms each change with a message such as `Section "<name>" added.
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | New opens Salesforce's own New Room form, not the Create Room window | The user is on a phone | Expected; use a computer, or fill in the form (only Status is required) |
-| A template isn't in Create Room's list or the Use Template window | Template isn't checked on it, the user can't see that Room, or it changed after the window loaded | Check Template on the Room, ask its owner to share it, or reload the page |
+| A template isn't in Create Room's list or the Use Template window | Template isn't checked on it, the user can't see that Room, or it changed after the window loaded; from the next package version, also the window showing **My Templates**, which lists only templates the user owns | Check Template on the Room, ask its owner to share it, reload the page, or pick **All Templates** |
+| **My Templates** in the Use Template window is greyed out (from the next package version) | The user owns no template | Expected; use **All Templates**, or make the user the template's Owner |
 | "Ask your Salesforce admin for permission to create Room Participants: a Contact is added to the Room as its first participant." | The Room Source is a Contact, and the user can't create Room Participants | An admin gives create access to Room Participants, or create the Room from the Contact's Account |
 | "Choose a Contact that has an Account: the Room is made for the customer's Account." | The Contact has no Account | Choose another Contact, or give this one an Account |
 | "Choose another Opportunity, or ask your Salesforce admin for access: you can't see this one." (or Account, or Contact) | The record was deleted, or it's no longer shared with the user | Choose another record, or ask for access |
