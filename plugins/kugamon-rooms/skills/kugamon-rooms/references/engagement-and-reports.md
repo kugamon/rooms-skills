@@ -71,10 +71,13 @@ Kugamon Rooms tells the Room's owner about buyers through the custom notificatio
 | When | Title | How often |
 |---|---|---|
 | A visitor signs in to the Room for the first time | `<name> has signed in Room Number <Room Number>` | Once per participant. This includes a Contact added in Create Room who signs in for the first time |
+| A buyer comes back: signs in again, or opens the Room while still signed in on that browser | `<name> came back to Room <Room Number>` | Only when that participant has no other Visit in the 12 hours before it |
 | A buyer opens or downloads an Item: a file, a link or a video | `<name> opened "<Item title>" in Room <Room Number>` | The first View or Download of that Item by that participant |
 | A buyer shares the Room | `<name> shared Room <Room Number>` | Every share; the body says with how many people |
 
-The body of each adds the visitor's email and, when the Room has an Account, ` for <Account>`.
+The body of each adds the visitor's email and, when the Room has an Account, ` for <Account>`. A first sign-in is always "has signed in", never "came back".
+
+**Turning them off.** **Buyer alerts** in Room Settings (Room Configuration tab, on by default, for the whole org) turns off the three buyer alerts; the first-sign-in notification stays.
 
 **Where they appear.** Where notifications appear, for everyone, is set in Setup › Notification Delivery Settings for Room Activity Notification.
 

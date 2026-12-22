@@ -4,6 +4,16 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.5.1] — 2026-12-22
+
+### Added
+
+Both were in package 0.7 but left out of the skill until they were seen working.
+
+- `references/engagement-and-reports.md`, Notifications to the Room's owner: the "came back" buyer alert (a buyer returns with no visit in the 12 hours before) and the Room Settings switch **Buyer alerts**, which turns the buyer alerts off but keeps the first-sign-in notification.
+- `SKILL.md`: the same in the 0.7+ row, Activity and Reports, Setup and Room Configuration (the Buyer alerts part of Room Settings) and Common Issues.
+- `references/troubleshooting.md`: the no-alert row covers every buyer alert.
+
 ## [0.5.0] — 2026-12-21
 
 Kugamon Rooms package version 0.7 is released. Everything the skill marked "from the next package version" is in it.
