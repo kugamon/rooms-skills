@@ -4,6 +4,15 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.5.6] — 2026-12-22
+
+### Added
+
+From the next package version (not released yet).
+
+- `SKILL.md`: **Heading Font** and **Body Font** in the Room Style (System, Inter, Montserrat, Source Serif 4 or Open Sans), with org defaults in Room Settings: in the Next version row, Branding and the restricted picklists.
+- `references/fields.md`: the two font fields on Room.
+
 ## [0.5.5] — 2026-12-22
 
 ### Added
