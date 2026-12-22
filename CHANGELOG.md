@@ -4,6 +4,15 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.5.3] — 2026-12-22
+
+### Added
+
+From the next package version (not released yet).
+
+- `SKILL.md`: the **Copy as Template** button on a Room, in the Next version row and Workflow 5: what the template gets, what is left out of it, what to check afterwards, and how to do the same through the API.
+- `references/troubleshooting.md`: a row for the button missing from a Room's record.
+
 ## [0.5.2] — 2026-12-22
 
 ### Added
