@@ -6,7 +6,7 @@ A Claude Desktop / Cowork **plugin marketplace** that ships a single plugin (`ku
 
 This repo **does not install an MCP server**. It assumes you already have a Salesforce MCP server connected to an org with Kugamon Rooms. The plugin's job is to teach Claude the Kugamon Rooms object model, the Section types, the rules that keep a buyer's Room safe, and how to read buyer engagement, so it can build and run Rooms end to end.
 
-The plugin is in **beta** (version 0.5.4).
+The plugin is in **beta** (version 0.5.5).
 
 ## Why this plugin
 

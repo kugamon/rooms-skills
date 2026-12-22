@@ -4,6 +4,15 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.5.5] — 2026-12-22
+
+### Added
+
+From the next package version (not released yet).
+
+- `SKILL.md`: **Room Style** (Card Style, Corners, Spacing, Page Width) on each Room, with org defaults in Room Settings, and **Brand Colors** in Room Settings shown as swatches beside Manage Room's color fields: in the Next version row, Branding, the restricted picklists and the Room Settings parts.
+- `references/fields.md`: the four Room Style fields on Room.
+
 ## [0.5.4] — 2026-12-22
 
 ### Added

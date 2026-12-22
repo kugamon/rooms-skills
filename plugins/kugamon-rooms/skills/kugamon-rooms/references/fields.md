@@ -25,6 +25,10 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Banner Image URL | `kuga_room__BannerImageURL__c` | URL | Blank → Room Settings' default, on every save |
 | Theme Color (Hex) | `kuga_room__ThemeColor__c` | Text(7) | `#` + 3 or 6 hex digits. Blank → Room Settings' default (`#404965` unless changed) |
 | Background Color (Hex) | `kuga_room__BackgroundColor__c` | Text(7) | `#` + 3 or 6 hex digits. Blank → Room Settings' default (`#F4F6F9` unless changed) |
+| Card Style | `kuga_room__CardStyle__c` | Picklist (restricted): `Outline`, `Shadow`, `Flat` | From the next package version. How the Room's cards are drawn. Blank → Room Settings' Room Style default when the Room is shown (not filled in on save), else `Outline` |
+| Corners | `kuga_room__Corners__c` | Picklist (restricted): `Square`, `Soft`, `Rounded` | From the next package version. How round the cards' corners are. Blank → the Room Settings default, else `Soft` |
+| Spacing | `kuga_room__Spacing__c` | Picklist (restricted): `Compact`, `Standard`, `Roomy` | From the next package version. Space inside and between Sections on a computer. Blank → the Room Settings default, else `Standard` |
+| Page Width | `kuga_room__PageWidth__c` | Picklist (restricted): `Standard`, `Wide` | From the next package version. 960 px or 1200 px on a wide screen. Blank → the Room Settings default, else `Standard` |
 | Room Section Count | `kuga_room__RoomSectionCount__c` | Count of Sections | Read-only |
 | Template | `kuga_room__IsTemplate__c` | Checkbox, default unchecked, history tracked | The Room is a template that reps start new Rooms from (SKILL.md, Workflow 5). A template must stay a Draft. The Room Templates list view lists them. A Room made from a template has it unchecked |
 | Published Date | `kuga_room__PublishedDate__c` | Date | Set by Kugamon Rooms to the day the Status first becomes `Published`; kept when the Room is Archived and Published again; blank on a Room made by Clone or from a template. A Room Published before the org upgraded gets it (as today) the next time it is saved. Items with Days After Publish take their Date from it. Don't write it |
