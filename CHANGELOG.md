@@ -4,6 +4,15 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.5.7] — 2026-12-22
+
+### Added
+
+From the next package version (not released yet).
+
+- `SKILL.md`: **Banner Height** in the Room Style (Short 140 px, Standard 200 px, Tall 300 px; smaller on a phone), with an org default in Room Settings: in the Next version row, Branding and the restricted picklists.
+- `references/fields.md`: the Banner Height field on Room.
+
 ## [0.5.6] — 2026-12-22
 
 ### Added
