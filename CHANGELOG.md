@@ -4,6 +4,15 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.6.2] — 2026-12-23
+
+### Changed
+
+From the next package version (not released yet).
+
+- `SKILL.md`, Package versions: the app's own screens and logo are red instead of blue, and the logo moves in Room Configuration, Create Room and Copy as Template. Saved colors don't change.
+- `references/fields.md`, `references/object-model.md`: the default Theme Color of a new org becomes `#D9373A` (`#404965` until then).
+
 ## [0.6.1] — 2026-12-23
 
 ### Changed

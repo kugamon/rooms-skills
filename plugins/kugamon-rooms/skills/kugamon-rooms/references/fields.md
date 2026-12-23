@@ -24,7 +24,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Organization Website URL | `kuga_room__OrganizationWebsiteURL__c` | URL | Blank → Room Settings' default, on every save |
 | Account Logo URL | `kuga_room__AccountLogoURL__c` | URL | From the Account's Account Logo URL on insert (when blank) and when the Account changes |
 | Banner Image URL | `kuga_room__BannerImageURL__c` | URL | Blank → Room Settings' default, on every save |
-| Theme Color (Hex) | `kuga_room__ThemeColor__c` | Text(7) | `#` + 3 or 6 hex digits. Blank → Room Settings' default (`#404965` unless changed) |
+| Theme Color (Hex) | `kuga_room__ThemeColor__c` | Text(7) | `#` + 3 or 6 hex digits. Blank → Room Settings' default (`#404965` unless changed; from the next package version a new org starts with `#D9373A`) |
 | Background Color (Hex) | `kuga_room__BackgroundColor__c` | Text(7) | `#` + 3 or 6 hex digits. Blank → Room Settings' default (`#F4F6F9` unless changed) |
 | Card Style | `kuga_room__CardStyle__c` | Picklist (restricted): `Outline`, `Shadow`, `Flat` | Newest package version. How the Room's cards are drawn. Blank → Room Settings' Room Style default when the Room is shown (not filled in on save), else `Outline` |
 | Corners | `kuga_room__Corners__c` | Picklist (restricted): `Square`, `Soft`, `Rounded` | Newest package version. How round the cards' corners are. Blank → the Room Settings default, else `Soft` |

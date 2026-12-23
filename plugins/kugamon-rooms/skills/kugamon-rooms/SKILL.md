@@ -1,7 +1,7 @@
 ---
 name: kugamon-rooms
 description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room or start one from a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares, the alerts the Room's owner gets) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
-version: '0.6.1'
+version: '0.6.2'
 status: Beta
 ---
 
@@ -68,7 +68,7 @@ FROM InstalledSubscriberPackage
 | `kuga_room` 0.6+ | The **Steps** Section type (mutual action plans) |
 | `kuga_room` 0.7+ | **Stage** and **Owned By** on Steps Items; a rebuilt buyer's page (sign-in by an emailed link and **Continue**, 10 days signed in on a browser, the plan and next step at the top, a Section menu, an Updated date, the Room's Status checked when the link opens); a rebuilt Manage Room (an outline, a settings panel, **Publish**, Preview at Desktop or Phone width); **Room Settings** and the **Room Guide** on the Room Configuration tab; a new Description on every Kugamon Rooms field, and new Help Text in an org that installs it new (an upgrade keeps the Help Text the fields already had); **Room templates** (the **Template** checkbox, **Published Date**, **Days After Publish** on Steps and Timeline Items, the **Room Templates** list view, **Generate New Room from this Template** and **Use Template**); a **Create Room** window on New; merge fields such as {Buyer first name} in Welcome and Text Sections; sign-in, Room invitation and profile update emails that show the Room's logo, name and Theme Color and come from the org's no-reply address; **buyer alerts** to the Room's owner when a buyer comes back, opens an Item or shares the Room, with a **Buyer alerts** switch in Room Settings |
 | `kuga_room` 0.8+ | **All Templates** and **My Templates** views in the Use Template window; a **Copy as Template** button on the Room; dragging a Section to another place in Manage Room's outline; **Room Style** (Card Style, Corners, Spacing, Page Width, Banner Height, Heading Font and Body Font) on each Room with org defaults in Room Settings; **Brand Colors** in Room Settings, offered as swatches beside every color field in Manage Room; a 15-minute pause after too many wrong Passcodes; a buyer shares with up to 10 people at a time |
-| Next version (not released yet) | The template lists in Create Room and Manage Room are loaded again each time they open; clearer messages when a Room can't be made from a template |
+| Next version (not released yet) | The template lists in Create Room and Manage Room are loaded again each time they open; clearer messages when a Room can't be made from a template; the app's own screens (Room Configuration, Create Room, Copy as Template) and logo in red instead of blue, with the logo moving in all three; a new org's default Theme Color is red (`#D9373A`). Colors saved on a Room or in Room Settings don't change |
 
 If the installed version includes Timeline or Steps but the Section Type picklist doesn't, an admin opens the **Room Configuration** tab and deploys the announcement for it (Setup and Room Configuration). This table is the only place the skill lists versions.
 

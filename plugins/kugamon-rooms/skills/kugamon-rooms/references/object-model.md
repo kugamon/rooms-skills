@@ -12,7 +12,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | `kuga_room__RoomParticipant__c` | Room Participant | Text ("Room Participant Name", 80) | Controlled by the Room | "Kugamon - Related object to Room to capture Internal User and Contact visitors to the Room" |
 | `kuga_room__RoomActivity__c` | Room Activity | Auto-number `RA-{0000000000}` ("Room Activity Number") | Controlled by the Room | "Kugamon - Related object to Room to capture Room visits, downloads, and other behaviors from External Visitors" |
 
-**Settings.** `kuga_room__RoomSetting__c` (Room Settings) is a protected hierarchy custom setting holding the org's defaults: Site URL, Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color (default `#404965`), Background Color (default `#F4F6F9`) and Privacy Policy URL. Only the org-wide values are used. In a customer org it is changed only on the Room Configuration tab, not through the API.
+**Settings.** `kuga_room__RoomSetting__c` (Room Settings) is a protected hierarchy custom setting holding the org's defaults: Site URL, Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color (default `#404965`; `#D9373A` in a new org from the next package version), Background Color (default `#F4F6F9`) and Privacy Policy URL. Only the org-wide values are used. In a customer org it is changed only on the Room Configuration tab, not through the API.
 
 **On Account.** One field: Account Logo URL (`kuga_room__AccountLogoURL__c`), "Default Account Logo to support Room functionality." A new Room on the Account takes it as the Room's Account Logo URL.
 
