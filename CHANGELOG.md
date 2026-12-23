@@ -4,6 +4,16 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.6.1] — 2026-12-23
+
+### Changed
+
+From the next package version (not released yet), unless noted.
+
+- `SKILL.md`, Package versions: a "Next version (not released yet)" row: template lists loaded again each time they open, and clearer messages when a Room can't be made from a template.
+- `references/troubleshooting.md`: two rows for those messages, with today's wording beside the new one, and what to do when a template isn't in the list.
+- `references/troubleshooting.md`: the **Copy as Template** row no longer says the button is still to come (it is in the newest package version).
+
 ## [0.6.0] — 2026-12-22
 
 ### Changed
