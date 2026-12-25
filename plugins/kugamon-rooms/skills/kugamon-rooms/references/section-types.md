@@ -112,12 +112,13 @@ The steps both sides agree to, each with its status and date.
 | Section | Type `Steps` |
 | Items | One per step: Title, Description, Date (date and time), Status (`Not Started`, `In Progress`, `Completed`); optionally a Content Document ID (with Downloadable) or an Item URL for that step; Hide. Also Stage (text, 80) and Owned By (`Seller`, `Buyer`, `Both`) |
 
-A step whose Date has passed and isn't Completed is marked past due. Buyers see the status but can't change it.
+A step whose Date has passed and isn't Completed is marked past due. Buyers see the status but can't change it; from the next package version they can tick off some steps (below).
 
 With the rebuilt Room page (SKILL.md, Package versions):
 
 - **Stage** groups the steps under a heading for each stage; a heading shows above a step whose Stage differs from the step before it, so keep a stage's steps together in Sort Order. **Owned By** shows on the step as a company name: the seller's organization for `Seller`, the Room's Account (or "Your team") for `Buyer`, "Both teams" for `Both`.
 - Buyers see the status as Not started, In progress or Done; a past-due step shows "late" after its date.
+- **Buyers tick off their own steps** (from the next package version). A step whose Owned By is `Buyer` or `Both` has a check box beside its title. Anyone signed in to the Room can tick it: the step becomes Completed, and the plan's progress and next step follow. A second click puts it back to Not Started, or to In Progress if that is what the buyer saw before ticking. A step marked `Seller`, or with no Owned By, has no check box. In Manage Room's Preview the boxes show but don't save.
 - The Section's heading shows the plan's progress as a percentage and a bar: a Completed step counts as one, In Progress as half. The first Steps Section buyers can see also gives the top of the Room the plan's progress and the next step.
 - In Manage Room, a new step starts Not Started, and the first step in a Section starts In Progress. Through the API, set Status yourself.
 - **Days After Publish** (0 to 365) sets the Date for you: the Room's Published Date plus that many days. Until the Room is first Published the Date is blank. Use it in templates (SKILL.md, Workflow 5).

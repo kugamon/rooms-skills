@@ -16,6 +16,7 @@ One Room Activity per visitor action, numbered `RA-0000000000`, on the Room and 
 | `Share` | The visitor, or the rep from Manage Room's Preview, shares the Room by email | `<name> (<email>) has shared the Room` | The invitees and the invitation text, including the Room's link: private (SKILL.md, rule 1) |
 | `Profile Update` | The visitor saves their profile | `<first> <last> (<email>) has made Profile changes` | "The following change(s) were made:", then each Previous and New value |
 | `Sign Out` | The visitor clicks Sign Out | `<name> (<email>) has signed out of the Room` | |
+| `Step Update` (from the next package version) | The visitor ticks off a step whose Owned By is Buyer or Both, or puts it back | `<name> (<email>) has completed "<title>"` / `<name> (<email>) has reopened "<title>"` | |
 
 - **Nothing is recorded in Manage Room.** Edit and Preview don't save activities, so a rep checking their Room leaves no trace, except a Share from Preview.
 - **Titles are saved text.** A Section or Item renamed later keeps its old name in the titles already saved. **Room Item Title** (`kuga_room__RoomItemTitle__c`) is a formula that reads the Item's current title.
@@ -55,6 +56,7 @@ These are roll-up summaries: read-only, and always in step with the activities. 
 | Which Sections draw attention? | `Navigate` activities by Section | Compare with the Room's Section order |
 | Who else has the link? | `Share` activities and new participants | Participants created since the last Share |
 | Which open deals have gone quiet? | Latest Last Visited Date per Room on open Opportunities | The Room's owner and Opportunity stage |
+| Is the buyer doing their steps? (from the next package version) | `Step Update` activities by Item | The step's Status now: a rep may have changed it since |
 | Did a buyer update their details? | `Profile Update` activities | The Description lists the changes |
 
 When summarizing for a user:
@@ -74,12 +76,13 @@ Kugamon Rooms tells the Room's owner about buyers through the custom notificatio
 | A buyer comes back: signs in again, or opens the Room while still signed in on that browser | `<name> came back to Room <Room Number>` | Only when that participant has no other Visit in the 12 hours before it |
 | A buyer opens or downloads an Item: a file, a link or a video | `<name> opened "<Item title>" in Room <Room Number>` | The first View or Download of that Item by that participant |
 | A buyer shares the Room | `<name> shared Room <Room Number>` | Every share; the body says with how many people |
+| A buyer completes or reopens a step (from the next package version) | `<name> completed "<Step title>" in Room <Room Number>` / `<name> reopened "<Step title>" in Room <Room Number>` | Every time |
 
 In the newest package version the owner is also notified when a Room stops accepting Passcodes for 15 minutes after too many wrong ones: `Passcode paused for 15 minutes on Room <Room Number>`.
 
 The body of each adds the visitor's email and, when the Room has an Account, ` for <Account>`. A first sign-in is always "has signed in", never "came back".
 
-**Turning them off.** **Buyer alerts** in Room Settings (Room Configuration tab, on by default, for the whole org) turns off the three buyer alerts; the first-sign-in notification and the Passcode pause notification stay.
+**Turning them off.** **Buyer alerts** in Room Settings (Room Configuration tab, on by default, for the whole org) turns off the buyer alerts; the first-sign-in notification and the Passcode pause notification stay.
 
 **Where they appear.** Where notifications appear, for everyone, is set in Setup › Notification Delivery Settings for Room Activity Notification.
 

@@ -69,7 +69,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Date | `kuga_room__Date__c` | Date/Time | A step's or milestone's date. Set by Kugamon Rooms when Days After Publish has a value |
 | Status | `kuga_room__Status__c` | Picklist, restricted | `Not Started`, `In Progress`, `Completed` (Steps and Timeline) |
 | Stage | `kuga_room__Stage__c` | Text(80) | Steps only: the stage the step belongs to, such as Evaluate or Pilot. Buyers see the steps grouped under a heading for each stage: a heading shows above a step whose Stage differs from the step before it. Blank: no heading |
-| Owned By | `kuga_room__OwnedBy__c` | Picklist, restricted | Steps only: who does the step. `Seller` shows the organization's name (Company Information), `Buyer` the Room's Account name ("Your team" when the Room has no Account), `Both` "Both teams". Blank: no owner shows |
+| Owned By | `kuga_room__OwnedBy__c` | Picklist, restricted | Steps only: who does the step. `Seller` shows the organization's name (Company Information), `Buyer` the Room's Account name ("Your team" when the Room has no Account), `Both` "Both teams". Blank: no owner shows. From the next package version buyers can tick off a step only when this is `Buyer` or `Both` |
 | Days After Publish | `kuga_room__DaysAfterPublish__c` | Number(3, 0) | Steps and Timeline Items: how many days after the Room's Published Date the Item is due, 0 to 365. When set, Kugamon Rooms sets Date to the Published Date plus these days on every save of the Item and when the Room is first Published; while the Room has never been Published, Date is blank. Blank: the Date is the one the rep picks |
 
 ## Room Participant (`kuga_room__RoomParticipant__c`)
@@ -104,7 +104,7 @@ Created by Kugamon Rooms for each visitor action. Don't create or edit activitie
 | Room Activity Number | `Name` | Auto-number `RA-0000000000` | Read-only |
 | Room Number | `kuga_room__Room__c` | Master-detail(Room) | |
 | Room Participant Name | `kuga_room__RoomParticipant__c` | Master-detail(Room Participant) | |
-| Type | `kuga_room__Type__c` | Picklist, restricted, required | `Navigate`, `Download`, `Profile Update`, `Share`, `Sign Out`, `View`, `Visit` |
+| Type | `kuga_room__Type__c` | Picklist, restricted, required | `Navigate`, `Download`, `Profile Update`, `Share`, `Sign Out`, `View`, `Visit`; from the next package version also `Step Update` |
 | Title | `kuga_room__Title__c` | Text(255), required | What happened, in words (`engagement-and-reports.md`) |
 | Description | `kuga_room__Description__c` | Long text (5,000) | Visit: the browser (User-Agent). Share: the invitees and the invitation text, including the Room's link, so treat it as private like the Room URL (SKILL.md, rule 1). Profile Update: each Previous and New value |
 | Room Section | `kuga_room__RoomSection__c` | Lookup(Room Section) | Set when the action concerned a Section; cleared when the Section is deleted |

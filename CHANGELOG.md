@@ -4,6 +4,16 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.6.3] — 2026-12-24
+
+### Changed
+
+From the next package version (not released yet).
+
+- `SKILL.md`, `references/section-types.md`, `references/fields.md`: buyers tick off their own steps, those whose Owned By is Buyer or Both.
+- `SKILL.md`, `references/engagement-and-reports.md`: the `Step Update` activity, and the buyer alert when a buyer completes or reopens a step.
+- `references/troubleshooting.md`: why a step has no check box, and the messages buyers and reps can see.
+
 ## [0.6.2] — 2026-12-23
 
 ### Changed
