@@ -4,6 +4,14 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.6.4] — 2026-12-25
+
+### Changed
+
+From the next package version (not released yet).
+
+- `SKILL.md`, `references/section-types.md`, `references/troubleshooting.md`: how steps look in the Room. The buyer's own steps have a round check box; every other step has a small dot, or a check once it is Completed.
+
 ## [0.6.3] — 2026-12-24
 
 ### Changed
