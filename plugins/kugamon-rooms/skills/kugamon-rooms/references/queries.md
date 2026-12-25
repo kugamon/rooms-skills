@@ -273,6 +273,34 @@ WHERE kuga_room__Room__r.kuga_room__Opportunity__c != null
 GROUP BY kuga_room__Room__r.kuga_room__Opportunity__c, kuga_room__Room__c
 ```
 
+## Chat
+
+From the next package version. `kuga_room__Message__c` is a long text field, so it can't be used in WHERE.
+
+```sql
+-- A Room's chat, oldest first
+SELECT Name, CreatedDate, kuga_room__SenderName__c, kuga_room__FromSeller__c, kuga_room__Message__c
+FROM kuga_room__RoomMessage__c
+WHERE kuga_room__Room__c = '<Room Id>'
+ORDER BY CreatedDate, Name
+```
+
+```sql
+-- The last message from a buyer and from the seller's team in each open Room:
+-- a Room whose latest message is a buyer's is waiting for an answer
+SELECT kuga_room__Room__c, kuga_room__FromSeller__c, MAX(CreatedDate) lastMessage
+FROM kuga_room__RoomMessage__c
+WHERE kuga_room__Room__r.kuga_room__Status__c = 'Published'
+GROUP BY kuga_room__Room__c, kuga_room__FromSeller__c
+```
+
+```sql
+-- How far each person has read a Room's chat
+SELECT kuga_room__ParticipantName__c, kuga_room__Type__c, kuga_room__ChatLastRead__c, kuga_room__ChatEmailSent__c
+FROM kuga_room__RoomParticipant__c
+WHERE kuga_room__Room__c = '<Room Id>'
+```
+
 ## Participants and Contacts
 
 ```sql

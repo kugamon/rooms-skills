@@ -6,16 +6,16 @@ A Claude Desktop / Cowork **plugin marketplace** that ships a single plugin (`ku
 
 This repo **does not install an MCP server**. It assumes you already have a Salesforce MCP server connected to an org with Kugamon Rooms. The plugin's job is to teach Claude the Kugamon Rooms object model, the Section types, the rules that keep a buyer's Room safe, and how to read buyer engagement, so it can build and run Rooms end to end.
 
-The plugin is in **beta** (version 0.6.4).
+The plugin is in **beta** (version 0.7.0).
 
 ## Why this plugin
 
 Out of the box, Claude can query and update Salesforce records, but it doesn't know:
 
-- **The Kugamon Rooms object model**: how Rooms, Room Sections, Room Items, Room Participants and Room Activities relate, and what deleting each one does
+- **The Kugamon Rooms object model**: how Rooms, Room Sections, Room Items, Room Participants, Room Activities and Room Messages relate, and what deleting each one does
 - **The Section types** (Welcome, Text, Single for a video, web page, booking page or file, Catalog, Buttons, Table, Steps for mutual action plans, and Timeline) and which Item fields each one reads
 - **What Kugamon Rooms does on save**: the Account following the Opportunity, branding defaults, passcodes, Sort Order, and the public links for files
-- **The rules for a live Room**: which fields to keep private, why to confirm before changing a Published Room, and why Room Participants and Room Activities are never written by hand
+- **The rules for a live Room**: which fields to keep private, why to confirm before changing a Published Room, and why Room Participants, Room Activities and Room Messages are never written by hand
 - **How to read engagement**: visits, views, downloads and shares per person, Section and Item, the notifications the Room's owner gets, and the Kugamon Rooms reports
 
 The plugin encodes this as a Cowork skill. It **checks first** that Kugamon Rooms is installed (by describing `kuga_room__Room__c`) and reads which Section types the org has before building anything.
@@ -102,6 +102,7 @@ Claude should describe `kuga_room__Room__c`, then read the Section Type picklist
 - "Copy the Room on the Globex opportunity as a template for the Initech deal."
 - "Which steps in the Acme Room's mutual action plan are past due?"
 - "Who has visited the Acme Room this week, and what did they open?"
+- "Which of my Rooms have a chat message from a buyer that nobody has answered?" (from the next package version)
 - "Which open opportunities have a Room nobody has visited in 14 days?"
 - "The Acme deal closed. End access to its Room but keep the history."
 

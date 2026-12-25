@@ -70,6 +70,29 @@ Rows describe the current package version. Where a message or place reads differ
 
 Manage Room confirms each change with a message such as `Section "<name>" added.`, `Item "<title>" moved up.` or "Status updated.", and a failure says "The change was not saved.", "It was not deleted." or "It was not cloned." with the reason. In earlier package versions the confirmations read like `Section "<name>" has been created.`, `Room Item "<title>" has been moved up.` or "Room Item status has been updated.", and a message that starts with "Error" means part of the change failed: read the record back before trying again. With changes not saved in its settings panel, Manage Room asks **Discard Changes** (Keep editing or Discard) before it opens something else or closes.
 
+## Chat
+
+From the next package version (SKILL.md, Chat).
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| The buyer has no **Chat** in the Room | Disable Chat is checked on the Room, or Chat is off in Room Settings | Uncheck Disable Chat, or an admin turns Chat on in Room Settings |
+| "Chat is turned off in Preview." | Chat was clicked in Manage Room's Preview | Expected. Read and answer in Room Chat on the Room's record page |
+| **Room Chat** isn't on the Room's record | The org uses its own Room record page, or the user is in Salesforce Classic | An admin adds Room Chat to the page in Lightning App Builder. In Classic, use the Room Messages related list to read |
+| "Buyers see this chat once the Room is Published." | The Room is a Draft | Expected. Publish the Room when it's ready |
+| "Publish the Room again to write here: it is Archived, so buyers can’t open it." | The Room is Archived | As the message says; the chat can still be read |
+| "Change the Expiration Date to write here again: the Room has expired, so buyers can’t open it." | The Expiration Date is past | Clear or move the date |
+| "Turn on the chat under Chat Information to write here again: it is turned off for this Room, so buyers don’t see it." | Disable Chat is checked on the Room | Turn it on under Chat Information, or uncheck Disable Chat |
+| "Ask your Salesforce admin to turn on Chat in Room Settings: it is turned off for every Room." | Chat is off for the org | An admin turns it on in Room Settings › Chat |
+| "Reload the page to see how this Room stands. Nobody can write in its chat now." | The Room was closed, or its chat turned off, while the page was open | Reload the page |
+| "Ask the Room's owner or your Salesforce admin for access to this Room: you can't open its chat without it." | The Room isn't shared with the user | Share the Room with them |
+| "Please contact Room Owner. Chat is turned off for this Room." | The chat was turned off while the buyer had it open | Expected; turn it on if buyers should write |
+| "You have sent a lot of messages in the last hour. Wait a little, then send this one again. Your text is kept." | The buyer sent 60 messages within an hour | Wait, then send again |
+| "Shorten the message to 4,000 characters or fewer: that is the most one message holds." | The message is too long | Send it in parts |
+| "Please try again. The message could not be saved." | One of the org's own validation rules or automations refused the message | An admin checks the rules on Room Message and Room Participant |
+| "Please check your connection and try again. The chat could not be opened." (buyer), "Please check your connection and try again. The chat could not be loaded." (rep) | The browser couldn't reach Salesforce | Try again |
+| A buyer got no email about a reply | They read it within two minutes; they were emailed before and haven't been back since; they have never signed in to the Room; their Contact has Email Opt Out; or the org's daily email limit was reached | Expected in the first four; Chat Email Sent on the participant shows the last one |
+
 ## Creating Rooms and using templates
 
 | Symptom | Likely cause | Fix |

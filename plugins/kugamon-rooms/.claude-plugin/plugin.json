@@ -1,6 +1,6 @@
 {
   "name": "kugamon-rooms",
-  "version": "0.6.4",
+  "version": "0.7.0",
   "description": "Cowork / Claude Desktop plugin for agentic deal rooms in Salesforce orgs running the Kugamon Rooms managed package (kuga_room): Rooms, Sections and Items, publishing and sharing, mutual action plans, and buyer engagement.",
   "author": {
     "name": "Kugamon"

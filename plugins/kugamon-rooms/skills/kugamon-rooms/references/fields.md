@@ -17,6 +17,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Passcode | `kuga_room__Passcode__c` | Text(8) | Generated when blank and Require Passcode is checked; cleared when Require Passcode is unchecked. The rep may change it. Keep it private |
 | Wrong Passcodes, Wrong Passcodes Since, Changed Before Wrong Passcode | `kuga_room__WrongPasscodes__c`, `kuga_room__WrongPasscodesSince__c`, `kuga_room__ChangedBeforeWrongPasscode__c` | Number(3,0), Date/Time, Date/Time | Newest package version. Set by Kugamon Rooms for the Passcode pause. Don't write them; to end a pause, save a new Passcode |
 | Disable Sharing | `kuga_room__DisableSharing__c` | Checkbox | Visitors aren't offered Share, so they can't invite colleagues from the Room |
+| Disable Chat | `kuga_room__DisableChat__c` | Checkbox, default unchecked | From the next package version. Buyers aren't offered Chat in the Room, and nobody can write in it. Earlier messages are kept |
 | Account Name | `kuga_room__Account__c` | Lookup(Account), delete restricted | Set from the Opportunity whenever an Opportunity is set |
 | Opportunity Name | `kuga_room__Opportunity__c` | Lookup(Opportunity), delete restricted | |
 | Opportunity Stage | `kuga_room__OpportunityStage__c` | Formula (Text) | Read-only. The Opportunity's Stage |
@@ -92,6 +93,8 @@ Created by Kugamon Rooms when someone signs in or shares from Preview. Don't cre
 | Download Count | `kuga_room__DownloadCount__c` | Count of Download activities | Read-only. How many times the participant has downloaded a file |
 | First Visited Date | `kuga_room__FirstVisitedDate__c` | Earliest Visit's Created Date | Read-only |
 | Last Visited Date | `kuga_room__LastVisitedDate__c` | Latest Visit's Created Date | Read-only |
+| Chat Last Read | `kuga_room__ChatLastRead__c` | Date/Time | From the next package version. How far the participant has read the Room's chat; blank means they haven't opened it. Set by Kugamon Rooms |
+| Chat Email Sent | `kuga_room__ChatEmailSent__c` | Date/Time | From the next package version. When the participant was last emailed about the chat; cleared when they read it. Set by Kugamon Rooms |
 
 Validation: "User or Contact is Required."
 
@@ -114,6 +117,19 @@ Created by Kugamon Rooms for each visitor action. Don't create or edit activitie
 | Participant Name | `kuga_room__ParticipantName__c` | Formula (Text) | Read-only |
 | Room Item Title | `kuga_room__RoomItemTitle__c` | Formula (Text) | Read-only |
 | Room Name | `kuga_room__RoomName__c` | Formula (Text) | Read-only. Link to the Room |
+
+## Room Message (`kuga_room__RoomMessage__c`)
+
+From the next package version. Created by Kugamon Rooms when someone writes in the Room's chat. Don't create or edit messages by hand.
+
+| Field | API name | Type | Notes |
+|---|---|---|---|
+| Room Message Number | `Name` | Auto-number `RMSG-0000000000` | Read-only |
+| Room Number | `kuga_room__Room__c` | Master-detail(Room) | The Room whose chat the message is in |
+| Room Participant Name | `kuga_room__RoomParticipant__c` | Lookup(Room Participant) | Who wrote it; cleared when the participant is deleted |
+| Message | `kuga_room__Message__c` | Long text (4,000) | Plain text. Everyone in the Room can read it |
+| Sender Name | `kuga_room__SenderName__c` | Text(80) | The writer's name when they sent it |
+| From Seller | `kuga_room__FromSeller__c` | Checkbox | Checked: someone on the seller's team wrote it. Unchecked: a buyer did |
 
 ## Account
 

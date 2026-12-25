@@ -4,6 +4,18 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.7.0] — 2026-12-25
+
+### Added
+
+From the next package version (not released yet).
+
+- `SKILL.md`: **Chat**, one conversation per Room shared by its buyers and the seller's team: who can write, who is emailed or notified, how to turn it off, and the rule never to write Room Messages by hand.
+- `references/object-model.md`, `references/fields.md`: the Room Message object, Disable Chat on Room, and Chat Last Read and Chat Email Sent on Room Participant.
+- `references/queries.md`: three chat queries.
+- `references/engagement-and-reports.md`: the buyer alert when a buyer writes.
+- `references/troubleshooting.md`: the messages buyers and reps can see in the chat.
+
 ## [0.6.4] — 2026-12-25
 
 ### Changed
