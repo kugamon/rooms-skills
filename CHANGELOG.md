@@ -4,6 +4,12 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.8.1] — 2026-12-26
+
+### Changed
+
+- `SKILL.md`, `references/troubleshooting.md`: the component on the Room's record page is called **Room Submissions**, not Files From Contact Participants (from the next package version, not released yet).
+
 ## [0.8.0] — 2026-12-26
 
 ### Added

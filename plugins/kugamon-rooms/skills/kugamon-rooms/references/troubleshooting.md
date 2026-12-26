@@ -104,7 +104,7 @@ From the next package version (SKILL.md, Submitted Files).
 |---|---|---|
 | A Contact Participant has no **Submit a File** button | The switch is off; the step's Owned By is Seller or blank; the step is already Completed; or the Section or step is hidden | Turn on Ask for a File on the step, or Let Contact Participants Submit Files on the Table Section; check Owned By and Status |
 | "Submitting a file is turned off in Preview." | Submit a File was clicked in Manage Room's Preview | Expected |
-| **Files From Contact Participants** isn't on the Room's record | Nothing in the Room asks for a file yet and nobody has submitted one; the org uses its own Room record page; or the user is in Salesforce Classic | Turn on a switch in Manage Room. An admin adds the component in Lightning App Builder. In Classic, use the Submitted Files related list on each Room Participant |
+| **Room Submissions** isn't on the Room's record | Nothing in the Room asks for a file yet and nobody has submitted one; the org uses its own Room record page; or the user is in Salesforce Classic | Turn on a switch in Manage Room. An admin adds the component in Lightning App Builder. In Classic, use the Submitted Files related list on each Room Participant |
 | A step stays In Progress after a file came in | It is Completed when the rep's team accepts the file | Accept the file on the Room's record page |
 | A user sees the files but no **Accept** or **Ask Again** | They can read the Room but not edit it | Give them edit access to the Room |
 | "Please choose a PDF, Word, Excel or PowerPoint file, or a picture. This Room takes only those kinds of files." | Another kind of file, or its content isn't the kind its name says | Save it as one of those and submit it again |
