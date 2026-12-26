@@ -11,6 +11,7 @@ All notable changes to this repository are documented here. This project loosely
 From the next package version (not released yet).
 
 - A Room Message belongs to the Room Participant who wrote it, not to the Room: `SKILL.md`, `references/object-model.md`, `references/fields.md`. Messages are rich text, with a plain Message Preview; Sender Name and From Seller are gone; Room Participant has Last Read Message.
+- The chat is open beside the Room when a buyer arrives, except on a phone or a small tablet, and doesn't count as read until they use it.
 - `references/queries.md`: the chat queries go through the participant.
 - `references/troubleshooting.md`: what Room Chat says when nobody can write, and why.
 

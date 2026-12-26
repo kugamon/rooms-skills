@@ -93,8 +93,8 @@ Created by Kugamon Rooms when someone signs in or shares from Preview. Don't cre
 | Download Count | `kuga_room__DownloadCount__c` | Count of Download activities | Read-only. How many times the participant has downloaded a file |
 | First Visited Date | `kuga_room__FirstVisitedDate__c` | Earliest Visit's Created Date | Read-only |
 | Last Visited Date | `kuga_room__LastVisitedDate__c` | Latest Visit's Created Date | Read-only |
-| Chat Last Read | `kuga_room__ChatLastRead__c` | Date/Time | From the next package version. How far the participant has read the Room's chat; blank means they haven't opened it. Set by Kugamon Rooms |
-| Last Read Message | `kuga_room__LastReadMessage__c` | Lookup(Room Message) | From the next package version. The latest message the participant has seen; blank when they haven't opened the chat or that message was deleted. Set by Kugamon Rooms |
+| Chat Last Read | `kuga_room__ChatLastRead__c` | Date/Time | From the next package version. How far the participant has read the Room's chat; blank means they haven't read it; having it open on arrival doesn't count. Set by Kugamon Rooms |
+| Last Read Message | `kuga_room__LastReadMessage__c` | Lookup(Room Message) | From the next package version. The latest message the participant has seen; blank when they haven't read the chat or that message was deleted. Set by Kugamon Rooms |
 | Chat Email Sent | `kuga_room__ChatEmailSent__c` | Date/Time | From the next package version. When the participant was last emailed about the chat; cleared when they read it. Set by Kugamon Rooms |
 
 Validation: "User or Contact is Required."
