@@ -1,7 +1,7 @@
 ---
 name: kugamon-rooms
 description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room or start one from a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares, the Room's chat, the alerts the Room's owner gets) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
-version: '0.7.0'
+version: '0.7.1'
 status: Beta
 ---
 
@@ -116,13 +116,13 @@ Kugamon Rooms has no API action of its own (no global Apex and no invocable acti
 | `kuga_room__RoomItem__c` | Room Item | Auto-number `RI-0000000` | Room Section (master-detail) | One entry in a Section: text, a link, a video, a file, a step or a milestone |
 | `kuga_room__RoomParticipant__c` | Room Participant | Text (the person's name) | Room (master-detail) | One person in one Room, linked to a Contact or a User |
 | `kuga_room__RoomActivity__c` | Room Activity | Auto-number `RA-0000000000` | Room and Room Participant (master-detail to both) | One thing a participant did: Visit, Navigate, View, Download, Share, Profile Update, Sign Out, and from the next package version Step Update |
-| `kuga_room__RoomMessage__c` (from the next package version) | Room Message | Auto-number `RMSG-0000000000` | Room (master-detail) | One message in the Room's chat, by one participant |
+| `kuga_room__RoomMessage__c` (from the next package version) | Room Message | Auto-number `RMSG-0000000000` | Room Participant (master-detail) | One message in the Room's chat, by one participant |
 
 Org-wide defaults live in **Room Settings**, a protected custom setting edited on the Room Configuration tab, and each Account can carry an **Account Logo URL** (`kuga_room__AccountLogoURL__c`).
 
 - **The Room owns everything.** Deleting a Room deletes its Sections, Items, Participants, Activities and Room Messages.
 - **Rooms link to standard records only**: Account, Opportunity, Contact and User. Nothing links a Room to a Quote, Order or Invoice.
-- **Subqueries**: from a Room, `kuga_room__Room_Sections__r`, `kuga_room__Room_Participants__r`, `kuga_room__RoomActivities__r` and, from the next package version, `kuga_room__RoomMessages__r`; from a Section, `kuga_room__Room_Items__r`; from an Account or Opportunity, `kuga_room__Rooms__r`; from a Contact or User, `kuga_room__Room_Participants__r`.
+- **Subqueries**: from a Room, `kuga_room__Room_Sections__r`, `kuga_room__Room_Participants__r`, `kuga_room__RoomActivities__r`; from a Room Participant, from the next package version, `kuga_room__RoomMessages__r`; from a Section, `kuga_room__Room_Items__r`; from an Account or Opportunity, `kuga_room__Rooms__r`; from a Contact or User, `kuga_room__Room_Participants__r`.
 
 Full relationship map and delete behaviour: `references/object-model.md`. Every field: `references/fields.md`.
 
@@ -241,11 +241,11 @@ The name shown in the Room and in activity titles is the CRM record's name, not 
 
 ## Chat
 
-From the next package version. Each Room has one conversation that all its buyers and the seller's team share. Every message is a **Room Message** (`kuga_room__RoomMessage__c`): plain text up to 4,000 characters, the sender's name as it was then, and whether it came **From Seller**.
+From the next package version. Each Room has one conversation that all its buyers and the seller's team share. Every message is a **Room Message** (`kuga_room__RoomMessage__c`): rich text of up to 4,000 characters without pictures, with a plain **Message Preview** for lists and reports. It belongs to the **Room Participant** who wrote it, so its Room is the participant's, and deleting the participant, their Contact or the Room deletes it.
 
 - **Buyers** open **Chat** at the top of the Room, once signed in. They see everyone's messages, also those written before they first came, and who has read their last one. A buyer can send up to 60 messages an hour.
-- **The seller's team** reads and answers in **Room Chat** on the Room's record page in Lightning Experience, without opening Manage Room. Any internal user who can open the Room can use it; their first message adds them to the Room as a participant. Its **Chat Information** page shows who has read how far and has the switch for this Room. The packaged Room record page has Room Chat; on an org's own Room record page, an admin adds it in Lightning App Builder. In Salesforce Classic, read the messages in the Room's **Room Messages** related list.
-- **Who can write.** Published: everyone. Draft: the seller's team, and buyers see it once the Room is Published. Archived, expired, or with chat turned off: nobody, and the team can still read. A template has no chat.
+- **The seller's team** reads and answers in **Room Chat** on the Room's record page in Lightning Experience, without opening Manage Room. Any internal user who can open the Room can use it; their first message adds them to the Room as a participant. Its **Chat Information** page counts the people and messages, with the times of the first and the latest one. The packaged Room record page has Room Chat; on an org's own Room record page, an admin adds it in Lightning App Builder. In Salesforce Classic, read the messages in each Room Participant's **Room Messages** related list.
+- **Who can write.** Published: everyone. Draft: the seller's team, and buyers see it once the Room is Published. Archived, expired, or with Disable Chat checked on the Room: nobody, and the team can still read; a badge on Room Chat says which. With chat off in Room Settings, or no Site URL there, Room Chat shows "Chat Not Enabled" until an admin changes that. A template has no chat.
 - **Emails.** When the seller's team writes in Room Chat, each buyer who has been in the Room and hasn't read the message two minutes later gets one email, without the message's text. They get no other until they have been back to the Room. A Contact with Email Opt Out gets none. A buyer's message sends no email.
 - **The owner** gets a buyer alert when a buyer writes, at most once per buyer in 30 minutes until the owner has read the chat.
 - **Turning it off.** **Disable Chat** on the Room, or for the whole org Room Settings › **Chat** (on by default). Earlier messages are kept.
@@ -304,7 +304,7 @@ An admin sets up Kugamon Rooms once per org. The **Room Configuration** tab walk
 
 - **Room Settings** (`kuga_room__RoomSetting__c`) is a protected custom setting. In a customer org it can't be read or changed through the API, only on the Room Configuration tab. To tell whether the Site URL is set, read the Room URL of a Published, unexpired Room: `Link Not Configured…` means it isn't.
 - **New orgs show Kugamon's logo and banner** until an admin sets their own in Room Settings › Logo and website and Banner (earlier package versions: steps 3 and 5).
-- **Upgrades.** When the Section Type picklist lacks Timeline or Steps, the Room Configuration tab shows "Release Update(s) required. Click Updates to view latest updates." An admin opens Room Settings › Updates and deploys the update (earlier package versions: "… Click Announcements …", and the update is under Announcements). An upgrade doesn't change page layouts: to show **Copy as Template** after one, an admin adds that button to the Room page layout. From the next package version, the same goes for the Disable Chat field and the Room Messages related list.
+- **Upgrades.** When the Section Type picklist lacks Timeline or Steps, the Room Configuration tab shows "Release Update(s) required. Click Updates to view latest updates." An admin opens Room Settings › Updates and deploys the update (earlier package versions: "… Click Announcements …", and the update is under Announcements). An upgrade doesn't change page layouts: to show **Copy as Template** after one, an admin adds that button to the Room page layout. From the next package version, the same goes for the Disable Chat field on the Room and the Room Messages related list on the Room Participant.
 - **Room Settings and the Room Guide.** The Room Configuration tab holds **Room Settings**, in parts (Site, Email address, Logo and website, Palette, Banner, Privacy policy, Room Style and Brand Colors in the newest package version, Buyer alerts, Chat from the next package version, Updates), each showing Done, Half done, To do or Optional and each with its own Save, and the **Room Guide**, the in-app guide for reps and admins. People with **Kugamon Rooms User** see the Room Guide; Room Settings needs **Kugamon Rooms Admin**.
 - **Notifications.** The Room's owner is notified through the custom notification type **Room Activity Notification**, on desktop and in the Salesforce mobile app. An admin chooses where it appears in Setup › Notification Delivery Settings. Room Settings › **Buyer alerts** (on by default, for the whole org) turns the buyer alerts off; the first-sign-in notification stays.
 - **Apps.** "Kugamon Rooms" in Lightning Experience and in Salesforce Classic; both are supported. Tabs: **Rooms** and **Room Configuration**.
@@ -427,7 +427,7 @@ The full list, with every message, is in `references/troubleshooting.md`. The on
 - **A branding field won't stay blank.** Blank branding fields are refilled from Room Settings on every save. Expected.
 - **Sections or Items out of order after a script or data load.** Only the first save in a transaction moves neighbours. Renumber Sort Order and read it back.
 - **The Room's owner got no notification.** A notification goes to the Room's owner only, and for a sign-in only the first time. Buyer alerts never cover the owner's own actions, "came back" needs 12 hours with no visit before it, "opened" comes once per buyer and Item, and Buyer alerts may be off in Room Settings. Check Setup › Notification Delivery Settings for Room Activity Notification.
-- **Chat isn't there, or nobody can write in it** (from the next package version). Disable Chat is checked on the Room, Chat is off in Room Settings, the Room is Archived or expired, or it is a template. For reps, Room Chat may be missing from the org's own record page.
+- **Chat isn't there, or nobody can write in it** (from the next package version). Disable Chat is checked on the Room, Chat is off or the Site URL is blank in Room Settings, the Room is Archived or expired, or it is a template: Room Chat says which (`references/troubleshooting.md`, Chat). For reps, Room Chat may be missing from the org's own record page.
 - **Unknown Contacts appear on an Account.** Visitors signed in with email addresses that weren't in Salesforce (Participants and Contacts). Expected.
 - **A Room's history disappeared.** A Contact was deleted (Workflow 8), or the Room was deleted.
 - **An Account or Opportunity can't be deleted.** It has Rooms. Delete them or move them to another record first.

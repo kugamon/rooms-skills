@@ -78,12 +78,15 @@ From the next package version (SKILL.md, Chat).
 |---|---|---|
 | The buyer has no **Chat** in the Room | Disable Chat is checked on the Room, or Chat is off in Room Settings | Uncheck Disable Chat, or an admin turns Chat on in Room Settings |
 | "Chat is turned off in Preview." | Chat was clicked in Manage Room's Preview | Expected. Read and answer in Room Chat on the Room's record page |
-| **Room Chat** isn't on the Room's record | The org uses its own Room record page, or the user is in Salesforce Classic | An admin adds Room Chat to the page in Lightning App Builder. In Classic, use the Room Messages related list to read |
-| "Buyers see this chat once the Room is Published." | The Room is a Draft | Expected. Publish the Room when it's ready |
-| "Publish the Room again to write here: it is Archived, so buyers can’t open it." | The Room is Archived | As the message says; the chat can still be read |
-| "Change the Expiration Date to write here again: the Room has expired, so buyers can’t open it." | The Expiration Date is past | Clear or move the date |
-| "Turn on the chat under Chat Information to write here again: it is turned off for this Room, so buyers don’t see it." | Disable Chat is checked on the Room | Turn it on under Chat Information, or uncheck Disable Chat |
-| "Ask your Salesforce admin to turn on Chat in Room Settings: it is turned off for every Room." | Chat is off for the org | An admin turns it on in Room Settings › Chat |
+| **Room Chat** isn't on the Room's record | The org uses its own Room record page, or the user is in Salesforce Classic | An admin adds Room Chat to the page in Lightning App Builder. In Classic, read the Room Messages related list on each Room Participant |
+| **Chat Not Enabled**, "Please contact your Administrator to enable Room Chat." | Chat is off for the org, or the Site URL is blank | An admin turns it on in Room Settings › Chat, or fills in Room Settings › Site. Earlier messages show again then |
+| **Chat Not Available**, "Chat not available for Rooms with Disable Chat checked.", or the badge **Off** | Disable Chat is checked on the Room | Uncheck it |
+| **Chat Not Available**, "Chat not available for Rooms with Archived status.", or the badge **Archived** ("This Room is closed. Chat is read-only.") | The Room is Archived | Publish it again to write; messages already there can be read |
+| **Chat Not Available**, "Chat not available for Expired Rooms.", or the badge **Expired** ("This Room has expired. Chat is read-only.") | The Expiration Date is past | Clear or move the date |
+| **Chat Not Available**, "Chat not available for Room Templates." | The Room is a template | Expected. Each Room made from it has its own chat |
+| **Unable to Initialize Chat**, "Page Link not Configured. Click [Edit] & [Save] to Configure." | The Room has no Key, so it has no link | Edit the Room and save it: Kugamon Rooms makes the Key |
+| A pop-up "Unable to load chat", "Unable to refresh chat information" or "Unable to send message" | The sentence under it says why; the usual ones are below | As that sentence says. A message that wasn't sent stays, with **Try again** |
+| Someone's messages are gone | Their Room Participant, or its Contact, was deleted: messages go with it | Restore it from the Recycle Bin (kept for 15 days) |
 | "Reload the page to see how this Room stands. Nobody can write in its chat now." | The Room was closed, or its chat turned off, while the page was open | Reload the page |
 | "Ask the Room's owner or your Salesforce admin for access to this Room: you can't open its chat without it." | The Room isn't shared with the user | Share the Room with them |
 | "Please contact Room Owner. Chat is turned off for this Room." | The chat was turned off while the buyer had it open | Expected; turn it on if buyers should write |

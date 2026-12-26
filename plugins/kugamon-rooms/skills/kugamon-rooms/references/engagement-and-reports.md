@@ -58,7 +58,7 @@ These are roll-up summaries: read-only, and always in step with the activities. 
 | Who else has the link? | `Share` activities and new participants | Participants created since the last Share |
 | Which open deals have gone quiet? | Latest Last Visited Date per Room on open Opportunities | The Room's owner and Opportunity stage |
 | Is the buyer doing their steps? (from the next package version) | `Step Update` activities by Item | The step's Status now: a rep may have changed it since |
-| Is a buyer waiting for an answer? (from the next package version) | The Room's latest Room Message (`queries.md`, Chat) | From Seller unchecked means a buyer wrote last |
+| Is a buyer waiting for an answer? (from the next package version) | The Room's latest Room Message (`queries.md`, Chat) | A participant Type other than `Internal User` means a buyer wrote last |
 | Did a buyer update their details? | `Profile Update` activities | The Description lists the changes |
 
 When summarizing for a user:

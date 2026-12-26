@@ -94,6 +94,7 @@ Created by Kugamon Rooms when someone signs in or shares from Preview. Don't cre
 | First Visited Date | `kuga_room__FirstVisitedDate__c` | Earliest Visit's Created Date | Read-only |
 | Last Visited Date | `kuga_room__LastVisitedDate__c` | Latest Visit's Created Date | Read-only |
 | Chat Last Read | `kuga_room__ChatLastRead__c` | Date/Time | From the next package version. How far the participant has read the Room's chat; blank means they haven't opened it. Set by Kugamon Rooms |
+| Last Read Message | `kuga_room__LastReadMessage__c` | Lookup(Room Message) | From the next package version. The latest message the participant has seen; blank when they haven't opened the chat or that message was deleted. Set by Kugamon Rooms |
 | Chat Email Sent | `kuga_room__ChatEmailSent__c` | Date/Time | From the next package version. When the participant was last emailed about the chat; cleared when they read it. Set by Kugamon Rooms |
 
 Validation: "User or Contact is Required."
@@ -124,12 +125,11 @@ From the next package version. Created by Kugamon Rooms when someone writes in t
 
 | Field | API name | Type | Notes |
 |---|---|---|---|
-| Room Message Number | `Name` | Auto-number `RMSG-0000000000` | Read-only |
-| Room Number | `kuga_room__Room__c` | Master-detail(Room) | The Room whose chat the message is in |
-| Room Participant Name | `kuga_room__RoomParticipant__c` | Lookup(Room Participant) | Who wrote it; cleared when the participant is deleted |
-| Message | `kuga_room__Message__c` | Long text (4,000) | Plain text. Everyone in the Room can read it |
-| Sender Name | `kuga_room__SenderName__c` | Text(80) | The writer's name when they sent it |
-| From Seller | `kuga_room__FromSeller__c` | Checkbox | Checked: someone on the seller's team wrote it. Unchecked: a buyer did |
+| Room Message Sequence | `Name` | Auto-number `RMSG-0000000000` | Read-only |
+| Room Participant | `kuga_room__RoomParticipant__c` | Master-detail(Room Participant) | Who wrote it, and through them the Room. The writer is the participant, not Created By. Their Type is `Internal User` for the seller's team. Deleting the participant deletes the message |
+| Participant Name | `kuga_room__ParticipantName__c` | Formula (Text) | Read-only. The writer's current name |
+| Message | `kuga_room__Message__c` | Rich text (32,768) | HTML, up to 4,000 characters of text, no pictures. Everyone in the Room can read it. Can't be used in WHERE |
+| Message Preview | `kuga_room__MessagePreview__c` | Text(255) | The first 252 characters as plain text, for lists, reports and WHERE. Set by Kugamon Rooms |
 
 ## Account
 

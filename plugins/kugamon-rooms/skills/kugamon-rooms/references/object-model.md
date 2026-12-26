@@ -11,7 +11,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | `kuga_room__RoomItem__c` | Room Item | Auto-number `RI-{0000000}` ("Room Item Number") | Controlled by the Room | "Kugamon - Related object to Room Section to store the individual components of the Room Layout." |
 | `kuga_room__RoomParticipant__c` | Room Participant | Text ("Room Participant Name", 80) | Controlled by the Room | "Kugamon - Related object to Room to capture Internal User and Contact visitors to the Room" |
 | `kuga_room__RoomActivity__c` | Room Activity | Auto-number `RA-{0000000000}` ("Room Activity Number") | Controlled by the Room | "Kugamon - Related object to Room to capture Room visits, downloads, and other behaviors from External Visitors" |
-| `kuga_room__RoomMessage__c` (from the next package version) | Room Message | Auto-number `RMSG-{0000000000}` ("Room Message Number") | Controlled by the Room | "Kugamon - Related object to Room to capture the messages buyers and the seller's team write in the Room's chat" |
+| `kuga_room__RoomMessage__c` (from the next package version) | Room Message | Auto-number `RMSG-{0000000000}` ("Room Message Sequence") | Controlled by the Room | "Kugamon - Related object to Room Participant to capture the messages the participant writes in the Room's chat" |
 
 **Settings.** `kuga_room__RoomSetting__c` (Room Settings) is a protected hierarchy custom setting holding the org's defaults: Site URL, Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color (default `#404965`; `#D9373A` in a new org from the next package version), Background Color (default `#F4F6F9`) and Privacy Policy URL. Only the org-wide values are used. In a customer org it is changed only on the Room Configuration tab, not through the API.
 
@@ -47,8 +47,8 @@ Account ◄────────┐                    ┌──────�
 | Room Activity → Room Participant | `kuga_room__RoomParticipant__c` | Master-detail (secondary) | `kuga_room__RoomActivities__r` |
 | Room Activity → Room Section | `kuga_room__RoomSection__c` | Lookup, cleared on delete | `kuga_room__Room_Activities__r` |
 | Room Activity → Room Item | `kuga_room__RoomItem__c` | Lookup, cleared on delete | `kuga_room__Room_Activities__r` |
-| Room Message → Room (from the next package version) | `kuga_room__Room__c` | Master-detail | `kuga_room__RoomMessages__r` |
-| Room Message → Room Participant (from the next package version) | `kuga_room__RoomParticipant__c` | Lookup, cleared on delete | `kuga_room__RoomMessages__r` |
+| Room Message → Room Participant (from the next package version) | `kuga_room__RoomParticipant__c` | Master-detail | `kuga_room__RoomMessages__r` |
+| Room Participant → Room Message, Last Read Message (from the next package version) | `kuga_room__LastReadMessage__c` | Lookup, cleared on delete | `kuga_room__RoomParticipants__r` |
 
 A file Item's public link is a standard `ContentDistribution` whose `RelatedRecordId` is the Room Item.
 

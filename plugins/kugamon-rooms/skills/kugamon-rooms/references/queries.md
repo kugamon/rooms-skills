@@ -275,28 +275,33 @@ GROUP BY kuga_room__Room__r.kuga_room__Opportunity__c, kuga_room__Room__c
 
 ## Chat
 
-From the next package version. `kuga_room__Message__c` is a long text field, so it can't be used in WHERE.
+From the next package version. A message belongs to a Room Participant, so its Room is `kuga_room__RoomParticipant__r.kuga_room__Room__c`. `kuga_room__Message__c` is rich text (HTML) and can't be used in WHERE; `kuga_room__MessagePreview__c` can.
 
 ```sql
 -- A Room's chat, oldest first
-SELECT Name, CreatedDate, kuga_room__SenderName__c, kuga_room__FromSeller__c, kuga_room__Message__c
+-- Type `Internal User` is the seller's team; the others are buyers
+SELECT Name, CreatedDate, kuga_room__ParticipantName__c, kuga_room__RoomParticipant__r.kuga_room__Type__c, kuga_room__Message__c
 FROM kuga_room__RoomMessage__c
-WHERE kuga_room__Room__c = '<Room Id>'
+WHERE kuga_room__RoomParticipant__r.kuga_room__Room__c = '<Room Id>'
 ORDER BY CreatedDate, Name
 ```
 
 ```sql
--- The last message from a buyer and from the seller's team in each open Room:
--- a Room whose latest message is a buyer's is waiting for an answer
-SELECT kuga_room__Room__c, kuga_room__FromSeller__c, MAX(CreatedDate) lastMessage
+-- Open Rooms waiting for an answer: keep the first row of each Room (its
+-- latest message); a Type other than `Internal User` means a buyer wrote last.
+-- Type can't be used in GROUP BY
+SELECT kuga_room__RoomParticipant__r.kuga_room__Room__c, kuga_room__RoomParticipant__r.kuga_room__Room__r.Name,
+       kuga_room__ParticipantName__c, kuga_room__RoomParticipant__r.kuga_room__Type__c, CreatedDate, kuga_room__MessagePreview__c
 FROM kuga_room__RoomMessage__c
-WHERE kuga_room__Room__r.kuga_room__Status__c = 'Published'
-GROUP BY kuga_room__Room__c, kuga_room__FromSeller__c
+WHERE kuga_room__RoomParticipant__r.kuga_room__Room__r.kuga_room__Status__c = 'Published'
+  AND CreatedDate = LAST_N_DAYS:30
+ORDER BY CreatedDate DESC
+LIMIT 2000
 ```
 
 ```sql
 -- How far each person has read a Room's chat
-SELECT kuga_room__ParticipantName__c, kuga_room__Type__c, kuga_room__ChatLastRead__c, kuga_room__ChatEmailSent__c
+SELECT kuga_room__ParticipantName__c, kuga_room__Type__c, kuga_room__ChatLastRead__c, kuga_room__LastReadMessage__r.Name, kuga_room__ChatEmailSent__c
 FROM kuga_room__RoomParticipant__c
 WHERE kuga_room__Room__c = '<Room Id>'
 ```
