@@ -125,7 +125,7 @@ From the next package version. Created by Kugamon Rooms when someone writes in t
 
 | Field | API name | Type | Notes |
 |---|---|---|---|
-| Room Message Sequence | `Name` | Auto-number `RMSG-0000000000` | Read-only |
+| Room Message Sequence | `Name` | Auto-number `000000000`, no prefix | Read-only |
 | Room Participant | `kuga_room__RoomParticipant__c` | Master-detail(Room Participant) | Who wrote it, and through them the Room. The writer is the participant, not Created By. Their Type is `Internal User` for the seller's team. Deleting the participant deletes the message |
 | Participant Name | `kuga_room__ParticipantName__c` | Formula (Text) | Read-only. The writer's current name |
 | Message | `kuga_room__Message__c` | Rich text (32,768) | HTML, up to 4,000 characters of text, no pictures. Everyone in the Room can read it. Can't be used in WHERE |

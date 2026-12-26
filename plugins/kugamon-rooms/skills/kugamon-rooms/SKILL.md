@@ -1,7 +1,7 @@
 ---
 name: kugamon-rooms
 description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room or start one from a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares, the Room's chat, the alerts the Room's owner gets) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
-version: '0.7.1'
+version: '0.7.2'
 status: Beta
 ---
 
@@ -116,7 +116,7 @@ Kugamon Rooms has no API action of its own (no global Apex and no invocable acti
 | `kuga_room__RoomItem__c` | Room Item | Auto-number `RI-0000000` | Room Section (master-detail) | One entry in a Section: text, a link, a video, a file, a step or a milestone |
 | `kuga_room__RoomParticipant__c` | Room Participant | Text (the person's name) | Room (master-detail) | One person in one Room, linked to a Contact or a User |
 | `kuga_room__RoomActivity__c` | Room Activity | Auto-number `RA-0000000000` | Room and Room Participant (master-detail to both) | One thing a participant did: Visit, Navigate, View, Download, Share, Profile Update, Sign Out, and from the next package version Step Update |
-| `kuga_room__RoomMessage__c` (from the next package version) | Room Message | Auto-number `RMSG-0000000000` | Room Participant (master-detail) | One message in the Room's chat, by one participant |
+| `kuga_room__RoomMessage__c` (from the next package version) | Room Message | Auto-number `000000000` | Room Participant (master-detail) | One message in the Room's chat, by one participant |
 
 Org-wide defaults live in **Room Settings**, a protected custom setting edited on the Room Configuration tab, and each Account can carry an **Account Logo URL** (`kuga_room__AccountLogoURL__c`).
 

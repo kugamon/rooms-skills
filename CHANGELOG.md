@@ -4,6 +4,12 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.7.2] — 2026-12-25
+
+### Changed
+
+- Room Message Sequence is a plain nine-digit number, without a prefix (from the next package version, not released yet): `SKILL.md`, `references/object-model.md`, `references/fields.md`.
+
 ## [0.7.1] — 2026-12-25
 
 ### Changed
