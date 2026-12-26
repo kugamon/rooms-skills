@@ -263,7 +263,7 @@ LIMIT 20
 ```
 
 ```sql
--- Open Opportunities' Rooms and their latest buyer visit
+-- Open Opportunities' Rooms and their latest Contact Participant visit
 SELECT kuga_room__Room__r.kuga_room__Opportunity__c, kuga_room__Room__c,
        MAX(kuga_room__LastVisitedDate__c) lastVisit, SUM(kuga_room__VisitCount__c) visits
 FROM kuga_room__RoomParticipant__c
@@ -279,7 +279,7 @@ From the next package version. A message belongs to a Room Participant, so its R
 
 ```sql
 -- A Room's chat, oldest first
--- Type `Internal User` is the seller's team; the others are buyers
+-- Type `Internal User` is the rep's team; the others are Contact Participants
 SELECT Name, CreatedDate, kuga_room__ParticipantName__c, kuga_room__RoomParticipant__r.kuga_room__Type__c, kuga_room__Message__c
 FROM kuga_room__RoomMessage__c
 WHERE kuga_room__RoomParticipant__r.kuga_room__Room__c = '<Room Id>'
@@ -288,7 +288,7 @@ ORDER BY CreatedDate, Name
 
 ```sql
 -- Open Rooms waiting for an answer: keep the first row of each Room (its
--- latest message); a Type other than `Internal User` means a buyer wrote last.
+-- latest message); a Type other than `Internal User` means a Contact Participant wrote last.
 -- Type can't be used in GROUP BY
 SELECT kuga_room__RoomParticipant__r.kuga_room__Room__c, kuga_room__RoomParticipant__r.kuga_room__Room__r.Name,
        kuga_room__ParticipantName__c, kuga_room__RoomParticipant__r.kuga_room__Type__c, CreatedDate, kuga_room__MessagePreview__c

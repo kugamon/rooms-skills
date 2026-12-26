@@ -4,7 +4,7 @@
 
 A Claude Desktop / Cowork **plugin marketplace** that ships a single plugin (`kugamon-rooms`) for agentic **deal rooms** in Salesforce orgs running **Kugamon Rooms**, Kugamon's deal room (digital sales room) app built natively in Salesforce.
 
-This repo **does not install an MCP server**. It assumes you already have a Salesforce MCP server connected to an org with Kugamon Rooms. The plugin's job is to teach Claude the Kugamon Rooms object model, the Section types, the rules that keep a buyer's Room safe, and how to read buyer engagement, so it can build and run Rooms end to end.
+This repo **does not install an MCP server**. It assumes you already have a Salesforce MCP server connected to an org with Kugamon Rooms. The plugin's job is to teach Claude the Kugamon Rooms object model, the Section types, the rules that keep a customer's Room safe, and how to read buyer engagement, so it can build and run Rooms end to end.
 
 The plugin is in **beta** (version 0.7.0).
 
@@ -24,11 +24,11 @@ The plugin encodes this as a Cowork skill. It **checks first** that Kugamon Room
 
 | Stage | Who | What happens |
 |------|------|------|
-| **Setup** | Admin | A Salesforce Site for buyers, permission sets, and the Room Configuration tab (once per org) |
+| **Setup** | Admin | A Salesforce Site for Contact Participants, permission sets, and the Room Configuration tab (once per org) |
 | **Create** | Rep | A Room on an Account or Opportunity |
 | **Build** | Rep | Sections and their Items, in Manage Room or through the API |
-| **Publish** | Rep | Status Published; the Room URL becomes the buyer's link |
-| **Sign in and browse** | Buyer | Opens the link, signs in, views, downloads and shares |
+| **Publish** | Rep | Status Published; the Room URL becomes the Contact Participant's link |
+| **Sign in and browse** | Contact Participant | Opens the link, signs in, views, downloads and shares |
 | **Engagement** | Rep, manager | Participant counts, record-page charts and the Kugamon Rooms Reports |
 
 ## Prerequisites
@@ -102,7 +102,7 @@ Claude should describe `kuga_room__Room__c`, then read the Section Type picklist
 - "Copy the Room on the Globex opportunity as a template for the Initech deal."
 - "Which steps in the Acme Room's mutual action plan are past due?"
 - "Who has visited the Acme Room this week, and what did they open?"
-- "Which of my Rooms have a chat message from a buyer that nobody has answered?" (from the next package version)
+- "Which of my Rooms have a chat message from a Contact Participant that nobody has answered?" (from the next package version)
 - "Which open opportunities have a Room nobody has visited in 14 days?"
 - "The Acme deal closed. End access to its Room but keep the history."
 

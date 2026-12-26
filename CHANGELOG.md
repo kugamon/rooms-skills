@@ -4,6 +4,13 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.7.3] — 2026-12-26
+
+### Changed
+
+- "Contact Participant" in place of "buyer", because Rooms also serve implementations and support: `README.md`, `SKILL.md` and every reference file.
+- `SKILL.md`, Words: from the next package version (not released yet) the app shows Contact Participant and Our Team in place of Buyer and Seller. The saved values and API names stay the same.
+
 ## [0.7.2] — 2026-12-25
 
 ### Changed

@@ -12,7 +12,7 @@ A Section's Type (`kuga_room__Type__c`) decides how it is drawn and which Items 
 - **Sort Order** numbers from 1 within the Room (Sections) and within the Section (Items).
 - **What Manage Room refuses to save,** don't save through the API either: a Welcome or Text Section without text, a File without a file, a Link or YouTube without a URL.
 - After saving, read the Room's Sections and Items back (`queries.md`, Building) and ask the user to check the Preview tab in Manage Room.
-- **Background Color**: a color too dark for the text shows on the buyer's page as a lighter shade of it; the saved value doesn't change.
+- **Background Color**: a color too dark for the text shows on the Room page as a lighter shade of it; the saved value doesn't change.
 
 ## Welcome
 
@@ -25,11 +25,11 @@ The Room's greeting: the welcome text beside a card for the Room's owner (name, 
 
 To change the contact details on the card, change the owner's User record or the Room's owner.
 
-**Merge fields** (Welcome and Text). Tags in the Description are filled in on the buyer's page:
+**Merge fields** (Welcome and Text). Tags in the Description are filled in on the Room page:
 
-| Tag | The buyer sees |
+| Tag | The Contact Participant sees |
 |---|---|
-| `{Buyer first name}` | The first name the buyer signed in with. Without one the tag is left out, so "Hi {Buyer first name}," reads "Hi," |
+| `{Buyer first name}` | The first name the Contact Participant signed in with. Without one the tag is left out, so "Hi {Buyer first name}," reads "Hi," |
 | `{Account}` | The Room's Account name (blank without an Account) |
 | `{Room name}` | The Room's name |
 | `{Room owner}` | The Room owner's full name |
@@ -55,7 +55,7 @@ Free rich text.
 
 One video, web page, booking page or document, full width.
 
-| Builder menu name | The one Item has | The buyer sees |
+| Builder menu name | The one Item has | The Contact Participant sees |
 |---|---|---|
 | YouTube | Item URL containing "yout" (for example a `youtube.com` or `youtu.be` link; a `youtube.com/watch`, Shorts or `youtu.be` link plays with or without a start time or playlist after it) | An embedded YouTube player |
 | Link | Item URL (a Calendly URL shows the booking page) | The page inside a frame. A site that doesn't allow framing shows an empty box: use Buttons or Catalog for it |
@@ -112,14 +112,14 @@ The steps both sides agree to, each with its status and date.
 | Section | Type `Steps` |
 | Items | One per step: Title, Description, Date (date and time), Status (`Not Started`, `In Progress`, `Completed`); optionally a Content Document ID (with Downloadable) or an Item URL for that step; Hide. Also Stage (text, 80) and Owned By (`Seller`, `Buyer`, `Both`) |
 
-A step whose Date has passed and isn't Completed is marked past due. Buyers see the status but can't change it; from the next package version they can tick off some steps (below).
+A step whose Date has passed and isn't Completed is marked past due. Contact Participants see the status but can't change it; from the next package version they can tick off some steps (below).
 
 With the rebuilt Room page (SKILL.md, Package versions):
 
-- **Stage** groups the steps under a heading for each stage; a heading shows above a step whose Stage differs from the step before it, so keep a stage's steps together in Sort Order. **Owned By** shows on the step as a company name: the seller's organization for `Seller`, the Room's Account (or "Your team") for `Buyer`, "Both teams" for `Both`.
-- Buyers see the status as Not started, In progress or Done; a past-due step shows "late" after its date.
-- **Buyers tick off their own steps** (from the next package version). A step whose Owned By is `Buyer` or `Both` has a round check box beside its title. Anyone signed in to the Room can tick it: the step becomes Completed, and the plan's progress and next step follow. A second click puts it back to Not Started, or to In Progress if that is what the buyer saw before ticking. A step marked `Seller`, or with no Owned By, has no check box: a small dot shows there instead, blue while the step is In Progress, and a green check once it is Completed. In Manage Room's Preview the boxes show but don't save.
-- The Section's heading shows the plan's progress as a percentage and a bar: a Completed step counts as one, In Progress as half. The first Steps Section buyers can see also gives the top of the Room the plan's progress and the next step.
+- **Stage** groups the steps under a heading for each stage; a heading shows above a step whose Stage differs from the step before it, so keep a stage's steps together in Sort Order. **Owned By** shows on the step as a company name: the organization's name for `Seller`, the Room's Account (or "Your team") for `Buyer`, "Both teams" for `Both`.
+- Contact Participants see the status as Not started, In progress or Done; a past-due step shows "late" after its date.
+- **Contact Participants tick off their own steps** (from the next package version). A step whose Owned By is `Buyer` or `Both` has a round check box beside its title. Anyone signed in to the Room can tick it: the step becomes Completed, and the plan's progress and next step follow. A second click puts it back to Not Started, or to In Progress if that is what the Contact Participant saw before ticking. A step marked `Seller`, or with no Owned By, has no check box: a small dot shows there instead, blue while the step is In Progress, and a green check once it is Completed. In Manage Room's Preview the boxes show but don't save.
+- The Section's heading shows the plan's progress as a percentage and a bar: a Completed step counts as one, In Progress as half. The first Steps Section Contact Participants can see also gives the top of the Room the plan's progress and the next step.
 - In Manage Room, a new step starts Not Started, and the first step in a Section starts In Progress. Through the API, set Status yourself.
 - **Days After Publish** (0 to 365) sets the Date for you: the Room's Published Date plus that many days. Until the Room is first Published the Date is blank. Use it in templates (SKILL.md, Workflow 5).
 - Leave out Stage, Owned By and Days After Publish in an org on an earlier package version: the fields don't exist there and the save fails.
@@ -146,7 +146,7 @@ A deal's or project's milestones on a dated timeline.
 | Section | Type `Timeline` |
 | Items | One per milestone: Title, Description, Date (date and time), Status; Hide |
 
-Keep the statuses in the pattern Manage Room uses: milestones before the current one `Completed`, the current one `In Progress`, later ones `Not Started`. A milestone whose Date has passed and isn't Completed is marked past due. Buyers see each milestone as Done, Current or Not started, and in Manage Room a milestone's settings have **Make this the current milestone** (and **Mark complete** once the last one is current). Days After Publish works on milestones as on steps.
+Keep the statuses in the pattern Manage Room uses: milestones before the current one `Completed`, the current one `In Progress`, later ones `Not Started`. A milestone whose Date has passed and isn't Completed is marked past due. Contact Participants see each milestone as Done, Current or Not started, and in Manage Room a milestone's settings have **Make this the current milestone** (and **Mark complete** once the last one is current). Days After Publish works on milestones as on steps.
 
 ## Copying a Section
 

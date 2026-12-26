@@ -30,7 +30,7 @@ A participant's **Type** tells you who it is:
 
 | Type | Who |
 |---|---|
-| `Contact` | A buyer, matched to a Contact or created as a new Contact on the Room's Account |
+| `Contact` | A Contact Participant, matched to a Contact or created as a new Contact on the Room's Account |
 | `Portal / Community User` | A User with a Contact, such as a partner or customer community user |
 | `Internal User` | Someone whose email matched an active User in the org: usually the rep or a colleague opening the Room's link to test it, or the rep after sharing from Preview |
 
@@ -52,14 +52,14 @@ These are roll-up summaries: read-only, and always in step with the activities. 
 
 | Question | Start with | Then |
 |---|---|---|
-| Is the buyer looking at the Room? | Participants of Type `Contact`, by Last Visited Date | Visit Count and View Count for depth |
+| Is the Contact Participant looking at the Room? | Participants of Type `Contact`, by Last Visited Date | Visit Count and View Count for depth |
 | What did they look at? | `View` and `Download` activities by Item | Room Item Title for current names |
 | Which Sections draw attention? | `Navigate` activities by Section | Compare with the Room's Section order |
 | Who else has the link? | `Share` activities and new participants | Participants created since the last Share |
 | Which open deals have gone quiet? | Latest Last Visited Date per Room on open Opportunities | The Room's owner and Opportunity stage |
-| Is the buyer doing their steps? (from the next package version) | `Step Update` activities by Item | The step's Status now: a rep may have changed it since |
-| Is a buyer waiting for an answer? (from the next package version) | The Room's latest Room Message (`queries.md`, Chat) | A participant Type other than `Internal User` means a buyer wrote last |
-| Did a buyer update their details? | `Profile Update` activities | The Description lists the changes |
+| Is the Contact Participant doing their steps? (from the next package version) | `Step Update` activities by Item | The step's Status now: a rep may have changed it since |
+| Is a Contact Participant waiting for an answer? (from the next package version) | The Room's latest Room Message (`queries.md`, Chat) | A participant Type other than `Internal User` means a Contact Participant wrote last |
+| Did a Contact Participant update their details? | `Profile Update` activities | The Description lists the changes |
 
 When summarizing for a user:
 
@@ -70,22 +70,22 @@ When summarizing for a user:
 
 ## Notifications to the Room's owner
 
-Kugamon Rooms tells the Room's owner about buyers through the custom notification type **Room Activity Notification** (the bell on desktop, and the Salesforce mobile app). Clicking one opens the Room. Notifications aren't records: they can't be read with SOQL, and the Room Activities above are what to count. A notification goes only to the Room's current owner. A buyer alert is never sent about the owner's own actions, and a failure to send one never stops the buyer's action.
+Kugamon Rooms tells the Room's owner about Contact Participants through the custom notification type **Room Activity Notification** (the bell on desktop, and the Salesforce mobile app). Clicking one opens the Room. Notifications aren't records: they can't be read with SOQL, and the Room Activities above are what to count. A notification goes only to the Room's current owner. A Contact Participant alert is never sent about the owner's own actions, and a failure to send one never stops the Contact Participant's action.
 
 | When | Title | How often |
 |---|---|---|
 | A visitor signs in to the Room for the first time | `<name> has signed in Room Number <Room Number>` | Once per participant. This includes a Contact added in Create Room who signs in for the first time |
-| A buyer comes back: signs in again, or opens the Room while still signed in on that browser | `<name> came back to Room <Room Number>` | Only when that participant has no other Visit in the 12 hours before it |
-| A buyer opens or downloads an Item: a file, a link or a video | `<name> opened "<Item title>" in Room <Room Number>` | The first View or Download of that Item by that participant |
-| A buyer shares the Room | `<name> shared Room <Room Number>` | Every share; the body says with how many people |
-| A buyer completes or reopens a step (from the next package version) | `<name> completed "<Step title>" in Room <Room Number>` / `<name> reopened "<Step title>" in Room <Room Number>` | Every time |
-| A buyer writes in the chat (from the next package version) | `<name> wrote in Room <Room Number>` | Once per buyer in 30 minutes, until the owner has read the chat |
+| A Contact Participant comes back: signs in again, or opens the Room while still signed in on that browser | `<name> came back to Room <Room Number>` | Only when that participant has no other Visit in the 12 hours before it |
+| A Contact Participant opens or downloads an Item: a file, a link or a video | `<name> opened "<Item title>" in Room <Room Number>` | The first View or Download of that Item by that participant |
+| A Contact Participant shares the Room | `<name> shared Room <Room Number>` | Every share; the body says with how many people |
+| A Contact Participant completes or reopens a step (from the next package version) | `<name> completed "<Step title>" in Room <Room Number>` / `<name> reopened "<Step title>" in Room <Room Number>` | Every time |
+| A Contact Participant writes in the chat (from the next package version) | `<name> wrote in Room <Room Number>` | Once per Contact Participant in 30 minutes, until the owner has read the chat |
 
 In the newest package version the owner is also notified when a Room stops accepting Passcodes for 15 minutes after too many wrong ones: `Passcode paused for 15 minutes on Room <Room Number>`.
 
 The body of each adds the visitor's email and, when the Room has an Account, ` for <Account>`. A first sign-in is always "has signed in", never "came back".
 
-**Turning them off.** **Buyer alerts** in Room Settings (Room Configuration tab, on by default, for the whole org) turns off the buyer alerts; the first-sign-in notification and the Passcode pause notification stay.
+**Turning them off.** **Buyer alerts** in Room Settings (Room Configuration tab, on by default, for the whole org) turns off the Contact Participant alerts; the first-sign-in notification and the Passcode pause notification stay.
 
 **Where they appear.** Where notifications appear, for everyone, is set in Setup › Notification Delivery Settings for Room Activity Notification.
 
