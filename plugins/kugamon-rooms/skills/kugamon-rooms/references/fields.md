@@ -17,7 +17,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Passcode | `kuga_room__Passcode__c` | Text(8) | Generated when blank and Require Passcode is checked; cleared when Require Passcode is unchecked. The rep may change it. Keep it private |
 | Wrong Passcodes, Wrong Passcodes Since, Changed Before Wrong Passcode | `kuga_room__WrongPasscodes__c`, `kuga_room__WrongPasscodesSince__c`, `kuga_room__ChangedBeforeWrongPasscode__c` | Number(3,0), Date/Time, Date/Time | Newest package version. Set by Kugamon Rooms for the Passcode pause. Don't write them; to end a pause, save a new Passcode |
 | Disable Sharing | `kuga_room__DisableSharing__c` | Checkbox | Visitors aren't offered Share, so they can't invite colleagues from the Room |
-| Disable Chat | `kuga_room__DisableChat__c` | Checkbox, default unchecked | From the next package version. Contact Participants aren't offered Chat in the Room, and nobody can write in it. Earlier messages are kept |
+| Disable Chat | `kuga_room__DisableChat__c` | Checkbox, default unchecked | Newest package version only. Contact Participants aren't offered Chat in the Room, and nobody can write in it. Earlier messages are kept |
 | Account Name | `kuga_room__Account__c` | Lookup(Account), delete restricted | Set from the Opportunity whenever an Opportunity is set |
 | Opportunity Name | `kuga_room__Opportunity__c` | Lookup(Opportunity), delete restricted | |
 | Opportunity Stage | `kuga_room__OpportunityStage__c` | Formula (Text) | Read-only. The Opportunity's Stage |
@@ -25,7 +25,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Organization Website URL | `kuga_room__OrganizationWebsiteURL__c` | URL | Blank → Room Settings' default, on every save |
 | Account Logo URL | `kuga_room__AccountLogoURL__c` | URL | From the Account's Account Logo URL on insert (when blank) and when the Account changes |
 | Banner Image URL | `kuga_room__BannerImageURL__c` | URL | Blank → Room Settings' default, on every save |
-| Theme Color (Hex) | `kuga_room__ThemeColor__c` | Text(7) | `#` + 3 or 6 hex digits. Blank → Room Settings' default (`#404965` unless changed; from the next package version a new org starts with `#D9373A`) |
+| Theme Color (Hex) | `kuga_room__ThemeColor__c` | Text(7) | `#` + 3 or 6 hex digits. Blank → Room Settings' default (`#D9373A` in an org that installed the newest package version new, `#404965` in others, unless changed) |
 | Background Color (Hex) | `kuga_room__BackgroundColor__c` | Text(7) | `#` + 3 or 6 hex digits. Blank → Room Settings' default (`#F4F6F9` unless changed) |
 | Card Style | `kuga_room__CardStyle__c` | Picklist (restricted): `Outline`, `Shadow`, `Flat` | Newest package version. How the Room's cards are drawn. Blank → Room Settings' Room Style default when the Room is shown (not filled in on save), else `Outline` |
 | Corners | `kuga_room__Corners__c` | Picklist (restricted): `Square`, `Soft`, `Rounded` | Newest package version. How round the cards' corners are. Blank → the Room Settings default, else `Soft` |
@@ -50,7 +50,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Background Color (Hex) | `kuga_room__BackgroundColor__c` | Text(7) | `#` + 3 or 6 hex digits, or blank |
 | Add to Navigation Menu | `kuga_room__AddtoNavigationMenu__c` | Checkbox, default checked | Listed in the Room's navigation menu (the Section menu) |
 | Hide | `kuga_room__Hide__c` | Checkbox | Contact Participants don't see the Section |
-| Let Contact Participants Submit Files | `kuga_room__LetParticipantsSubmitFiles__c` | Checkbox | From the next package version, Table Sections only: Contact Participants get a **Submit a File** button under the Section's files |
+| Let Contact Participants Submit Files | `kuga_room__LetParticipantsSubmitFiles__c` | Checkbox | Newest package version only, on Table Sections: Contact Participants get a **Submit a File** button under the Section's files |
 | Room Name | `kuga_room__RoomName__c` | Formula (Text) | Read-only. Link to the Room |
 
 ## Room Item (`kuga_room__RoomItem__c`)
@@ -71,8 +71,8 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Date | `kuga_room__Date__c` | Date/Time | A step's or milestone's date. Set by Kugamon Rooms when Days After Publish has a value |
 | Status | `kuga_room__Status__c` | Picklist, restricted | `Not Started`, `In Progress`, `Completed` (Steps and Timeline) |
 | Stage | `kuga_room__Stage__c` | Text(80) | Steps only: the stage the step belongs to, such as Evaluate or Pilot. Contact Participants see the steps grouped under a heading for each stage: a heading shows above a step whose Stage differs from the step before it. Blank: no heading |
-| Owned By | `kuga_room__OwnedBy__c` | Picklist, restricted | Steps only: who does the step. `Seller` shows the organization's name (Company Information), `Buyer` the Room's Account name ("Your team" when the Room has no Account), `Both` "Both teams". Blank: no owner shows. From the next package version Contact Participants can tick off a step only when this is `Buyer` or `Both` |
-| Ask for a File | `kuga_room__AskForFile__c` | Checkbox | From the next package version, Steps only, with Owned By `Buyer` or `Both`: Contact Participants get a **Submit a File** button on the step, and it is Completed when the rep's team accepts the file |
+| Owned By | `kuga_room__OwnedBy__c` | Picklist, restricted | Steps only: who does the step. `Seller` shows the organization's name (Company Information), `Buyer` the Room's Account name ("Your team" when the Room has no Account), `Both` "Both teams". Blank: no owner shows. In the newest package version Contact Participants can tick off a step only when this is `Buyer` or `Both` |
+| Ask for a File | `kuga_room__AskForFile__c` | Checkbox | Newest package version only, on Steps, with Owned By `Buyer` or `Both`: Contact Participants get a **Submit a File** button on the step, and it is Completed when the rep's team accepts the file |
 | Days After Publish | `kuga_room__DaysAfterPublish__c` | Number(3, 0) | Steps and Timeline Items: how many days after the Room's Published Date the Item is due, 0 to 365. When set, Kugamon Rooms sets Date to the Published Date plus these days on every save of the Item and when the Room is first Published; while the Room has never been Published, Date is blank. Blank: the Date is the one the rep picks |
 
 ## Room Participant (`kuga_room__RoomParticipant__c`)
@@ -95,9 +95,9 @@ Created by Kugamon Rooms when someone signs in or shares from Preview. Don't cre
 | Download Count | `kuga_room__DownloadCount__c` | Count of Download activities | Read-only. How many times the participant has downloaded a file |
 | First Visited Date | `kuga_room__FirstVisitedDate__c` | Earliest Visit's Created Date | Read-only |
 | Last Visited Date | `kuga_room__LastVisitedDate__c` | Latest Visit's Created Date | Read-only |
-| Chat Last Read | `kuga_room__ChatLastRead__c` | Date/Time | From the next package version. How far the participant has read the Room's chat; blank means they haven't read it; having it open on arrival doesn't count. Set by Kugamon Rooms |
-| Last Read Message | `kuga_room__LastReadMessage__c` | Lookup(Room Message) | From the next package version. The latest message the participant has seen; blank when they haven't read the chat or that message was deleted. Set by Kugamon Rooms |
-| Chat Email Sent | `kuga_room__ChatEmailSent__c` | Date/Time | From the next package version. When the participant was last emailed about the chat; cleared when they read it. Set by Kugamon Rooms |
+| Chat Last Read | `kuga_room__ChatLastRead__c` | Date/Time | Newest package version only. How far the participant has read the Room's chat; blank means they haven't read it; having it open on arrival doesn't count. Set by Kugamon Rooms |
+| Last Read Message | `kuga_room__LastReadMessage__c` | Lookup(Room Message) | Newest package version only. The latest message the participant has seen; blank when they haven't read the chat or that message was deleted. Set by Kugamon Rooms |
+| Chat Email Sent | `kuga_room__ChatEmailSent__c` | Date/Time | Newest package version only. When the participant was last emailed about the chat; cleared when they read it. Set by Kugamon Rooms |
 
 Validation: "User or Contact is Required."
 
@@ -110,7 +110,7 @@ Created by Kugamon Rooms for each visitor action. Don't create or edit activitie
 | Room Activity Number | `Name` | Auto-number `RA-0000000000` | Read-only |
 | Room Number | `kuga_room__Room__c` | Master-detail(Room) | |
 | Room Participant Name | `kuga_room__RoomParticipant__c` | Master-detail(Room Participant) | |
-| Type | `kuga_room__Type__c` | Picklist, restricted, required | `Navigate`, `Download`, `Profile Update`, `Share`, `Sign Out`, `View`, `Visit`; from the next package version also `Step Update` and `File Submission` |
+| Type | `kuga_room__Type__c` | Picklist, restricted, required | `Navigate`, `Download`, `Profile Update`, `Share`, `Sign Out`, `View`, `Visit`; in the newest package version also `Step Update` and `File Submission`. An org that upgraded lacks those two until an admin adds them, and saves such activities as `Navigate`: tell them by the Title |
 | Title | `kuga_room__Title__c` | Text(255), required | What happened, in words (`engagement-and-reports.md`) |
 | Description | `kuga_room__Description__c` | Long text (5,000) | Visit: the browser (User-Agent). Share: the invitees and the invitation text, including the Room's link, so treat it as private like the Room URL (SKILL.md, rule 1). Profile Update: each Previous and New value |
 | Room Section | `kuga_room__RoomSection__c` | Lookup(Room Section) | Set when the action concerned a Section; cleared when the Section is deleted |
@@ -123,7 +123,7 @@ Created by Kugamon Rooms for each visitor action. Don't create or edit activitie
 
 ## Room Message (`kuga_room__RoomMessage__c`)
 
-From the next package version. Created by Kugamon Rooms when someone writes in the Room's chat. Don't create or edit messages by hand.
+Newest package version only. Created by Kugamon Rooms when someone writes in the Room's chat. Don't create or edit messages by hand.
 
 | Field | API name | Type | Notes |
 |---|---|---|---|
@@ -135,7 +135,7 @@ From the next package version. Created by Kugamon Rooms when someone writes in t
 
 ## Submitted File (`kuga_room__RoomSubmittedFile__c`)
 
-From the next package version. Created by Kugamon Rooms when a Contact Participant submits a file. Every field is set by Kugamon Rooms: don't create or edit these records by hand.
+Newest package version only. Created by Kugamon Rooms when a Contact Participant submits a file. Every field is set by Kugamon Rooms: don't create or edit these records by hand.
 
 | Field | API name | Type | Notes |
 |---|---|---|---|
@@ -166,7 +166,7 @@ From the next package version. Created by Kugamon Rooms when a Contact Participa
 | Room | Background Color or Theme Color isn't blank and isn't `#` followed by 3 or 6 hex digits (0–9, a–f, A–F) | "Hexadecimal Color code must satisfy the following conditions: (a) Start from ‘#’ symbol, (b) Followed by the letters from a-f, A-F and/or digits from 0-9, (c) Length of the hexadecimal color code should be either 6 or 3, excluding ‘#’ symbol" (a line break follows "conditions:") |
 | Room Section | Background Color, the same way | The same |
 | Room Participant | Neither User nor Contact | "User or Contact is Required." |
-| Room | Template is checked and Status isn't `Draft` | "Set Status to Draft: a template must stay a Draft because buyers never open it. To Publish this Room, clear Template first." |
+| Room | Template is checked and Status isn't `Draft` | "Set Status to Draft: a template must stay a Draft because Contact Participants never open it. To Publish this Room, clear Template first." |
 | Room Item | Days After Publish is below 0 or above 365 | "Days After Publish must be from 0 to 365." |
 
 The rule accepts 3 or 6 digits, and the color fields' help text says so, except in an org that upgraded from an earlier package version: there it keeps the older help text, which speaks of 6 digits only. Manage Room also checks a color before saving and says "Enter a color such as #0E7C66."

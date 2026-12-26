@@ -275,7 +275,7 @@ GROUP BY kuga_room__Room__r.kuga_room__Opportunity__c, kuga_room__Room__c
 
 ## Chat
 
-From the next package version. A message belongs to a Room Participant, so its Room is `kuga_room__RoomParticipant__r.kuga_room__Room__c`. `kuga_room__Message__c` is rich text (HTML) and can't be used in WHERE; `kuga_room__MessagePreview__c` can.
+Newest package version only. A message belongs to a Room Participant, so its Room is `kuga_room__RoomParticipant__r.kuga_room__Room__c`. `kuga_room__Message__c` is rich text (HTML) and can't be used in WHERE; `kuga_room__MessagePreview__c` can.
 
 ```sql
 -- A Room's chat, oldest first
@@ -308,7 +308,7 @@ WHERE kuga_room__Room__c = '<Room Id>'
 
 ## Submitted Files
 
-From the next package version. A submitted file belongs to a Room Participant, so its Room is `kuga_room__RoomParticipant__r.kuga_room__Room__c`. `kuga_room__ReviewNote__c` can't be used in WHERE.
+Newest package version only. A submitted file belongs to a Room Participant, so its Room is `kuga_room__RoomParticipant__r.kuga_room__Room__c`. `kuga_room__ReviewNote__c` can't be used in WHERE.
 
 ```sql
 -- Files waiting for review in the Rooms a user owns, oldest first

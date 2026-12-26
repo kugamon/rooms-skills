@@ -16,11 +16,11 @@ One Room Activity per visitor action, numbered `RA-0000000000`, on the Room and 
 | `Share` | The visitor, or the rep from Manage Room's Preview, shares the Room by email | `<name> (<email>) has shared the Room` | The invitees and the invitation text, including the Room's link: private (SKILL.md, rule 1) |
 | `Profile Update` | The visitor saves their profile | `<first> <last> (<email>) has made Profile changes` | "The following change(s) were made:", then each Previous and New value |
 | `Sign Out` | The visitor clicks Sign Out | `<name> (<email>) has signed out of the Room` | |
-| `Step Update` (from the next package version) | The visitor ticks off a step whose Owned By is Buyer or Both, or puts it back | `<name> (<email>) has completed "<title>"` / `<name> (<email>) has reopened "<title>"` | |
-| `File Submission` (from the next package version) | The visitor submits a file for review, or removes one they submitted | `<name> (<email>) has submitted "<file name>" for review` / `<name> (<email>) has removed "<file name>"` | |
+| `Step Update` (newest package version) | The visitor ticks off a step whose Owned By is Contact Participant or Both, or puts it back | `<name> (<email>) has completed "<title>"` / `<name> (<email>) has reopened "<title>"` | |
+| `File Submission` (newest package version) | The visitor submits a file for review, or removes one they submitted | `<name> (<email>) has submitted "<file name>" for review` / `<name> (<email>) has removed "<file name>"` | |
 
 - **Nothing is recorded in Manage Room.** Edit and Preview don't save activities, so a rep checking their Room leaves no trace, except a Share from Preview.
-- **Chat messages aren't activities** (from the next package version). They are Room Messages, and add nothing to the counts below (SKILL.md, Chat).
+- **Chat messages aren't activities** (newest package version). They are Room Messages, and add nothing to the counts below (SKILL.md, Chat).
 - **Titles are saved text.** A Section or Item renamed later keeps its old name in the titles already saved. **Room Item Title** (`kuga_room__RoomItemTitle__c`) is a formula that reads the Item's current title.
 - **Deleting a Section or Item keeps its activities.** Their Room Section and Room Item lookups are cleared; the activities stay on the Room and the participant.
 - **Activities go only when their Room or participant is deleted.** Deleting a Contact deletes its participants, and with them their activities (SKILL.md, Workflow 8). Expiring or archiving a Room keeps everything.
@@ -58,9 +58,9 @@ These are roll-up summaries: read-only, and always in step with the activities. 
 | Which Sections draw attention? | `Navigate` activities by Section | Compare with the Room's Section order |
 | Who else has the link? | `Share` activities and new participants | Participants created since the last Share |
 | Which open opportunities have gone quiet? | Latest Last Visited Date per Room on open Opportunities | The Room's owner and Opportunity stage |
-| Is the Contact Participant doing their steps? (from the next package version) | `Step Update` activities by Item | The step's Status now: a rep may have changed it since |
-| Is a Contact Participant waiting for an answer? (from the next package version) | The Room's latest Room Message (`queries.md`, Chat) | A participant Type other than `Internal User` means a Contact Participant wrote last |
-| Is a submitted file waiting for the team? (from the next package version) | Submitted Files with Status `Submitted` (`queries.md`, Submitted Files) | Who sent it, for which step or Section, and since when |
+| Is the Contact Participant doing their steps? (newest package version) | `Step Update` activities by Item | The step's Status now: a rep may have changed it since |
+| Is a Contact Participant waiting for an answer? (newest package version) | The Room's latest Room Message (`queries.md`, Chat) | A participant Type other than `Internal User` means a Contact Participant wrote last |
+| Is a submitted file waiting for the team? (newest package version) | Submitted Files with Status `Submitted` (`queries.md`, Submitted Files) | Who sent it, for which step or Section, and since when |
 | Did a Contact Participant update their details? | `Profile Update` activities | The Description lists the changes |
 
 When summarizing for a user:
@@ -80,15 +80,15 @@ Kugamon Rooms tells the Room's owner about Contact Participants through the cust
 | A Contact Participant comes back: signs in again, or opens the Room while still signed in on that browser | `<name> came back to Room <Room Number>` | Only when that participant has no other Visit in the 12 hours before it |
 | A Contact Participant opens or downloads an Item: a file, a link or a video | `<name> opened "<Item title>" in Room <Room Number>` | The first View or Download of that Item by that participant |
 | A Contact Participant shares the Room | `<name> shared Room <Room Number>` | Every share; the body says with how many people |
-| A Contact Participant completes or reopens a step (from the next package version) | `<name> completed "<Step title>" in Room <Room Number>` / `<name> reopened "<Step title>" in Room <Room Number>` | Every time |
-| A Contact Participant writes in the chat (from the next package version) | `<name> wrote in Room <Room Number>` | Once per Contact Participant in 30 minutes, until the owner has read the chat |
-| A Contact Participant submits a file (from the next package version) | `<name> submitted a file for review in Room <Room Number>` | Every file. The owner also gets an email (SKILL.md, Emails) |
+| A Contact Participant completes or reopens a step (newest package version) | `<name> completed "<Step title>" in Room <Room Number>` / `<name> reopened "<Step title>" in Room <Room Number>` | Every time |
+| A Contact Participant writes in the chat (newest package version) | `<name> wrote in Room <Room Number>` | Once per Contact Participant in 30 minutes, until the owner has read the chat |
+| A Contact Participant submits a file (newest package version) | `<name> submitted a file for review in Room <Room Number>` | Every file. The owner also gets an email (SKILL.md, Emails) |
 
-In the newest package version the owner is also notified when a Room stops accepting Passcodes for 15 minutes after too many wrong ones: `Passcode paused for 15 minutes on Room <Room Number>`.
+In the two newest package versions the owner is also notified when a Room stops accepting Passcodes for 15 minutes after too many wrong ones: `Passcode paused for 15 minutes on Room <Room Number>`.
 
 The body of each adds the visitor's email and, when the Room has an Account, ` for <Account>`. A first sign-in is always "has signed in", never "came back".
 
-**Turning them off.** **Buyer alerts** in Room Settings (Room Configuration tab, on by default, for the whole org) turns off the Contact Participant alerts; the first-sign-in notification and the Passcode pause notification stay, and so does the email about a submitted file.
+**Turning them off.** **Contact Participant alerts** in Room Settings (Room Configuration tab, on by default, for the whole org) turns off the Contact Participant alerts; the first-sign-in notification and the Passcode pause notification stay, and so does the email about a submitted file.
 
 **Where they appear.** Where notifications appear, for everyone, is set in Setup › Notification Delivery Settings for Room Activity Notification.
 

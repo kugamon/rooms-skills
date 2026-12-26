@@ -4,6 +4,19 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.9.0] — 2026-12-26
+
+### Changed
+
+Kugamon Rooms package version 0.9 is released. Everything the skill marked "from the next package version" is in it.
+
+- `SKILL.md`, Package versions: the "Next version (not released yet)" row is now the `kuga_room` 0.9+ row. "Newest package version" now marks what only 0.9 has, and "two newest package versions" what came with 0.8.
+- Every file: the words on screen are those of 0.9: Contact Participant alerts, Hide from Contact Participants, Our Team, {Contact Participant first name}. `SKILL.md`, Words, gives the earlier ones.
+
+### Added
+
+- `SKILL.md`, `references/troubleshooting.md`, `references/fields.md`: what an upgrade leaves for an admin to do once: two values of Room Activity's Type, two labels of Owned By, and the app's logo.
+
 ## [0.8.2] — 2026-12-26
 
 ### Changed

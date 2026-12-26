@@ -11,11 +11,11 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | `kuga_room__RoomItem__c` | Room Item | Auto-number `RI-{0000000}` ("Room Item Number") | Controlled by the Room | "Kugamon - Related object to Room Section to store the individual components of the Room Layout." |
 | `kuga_room__RoomParticipant__c` | Room Participant | Text ("Room Participant Name", 80) | Controlled by the Room | "Kugamon - Related object to Room to capture Internal User and Contact visitors to the Room" |
 | `kuga_room__RoomActivity__c` | Room Activity | Auto-number `RA-{0000000000}` ("Room Activity Number") | Controlled by the Room | "Kugamon - Related object to Room to capture Room visits, downloads, and other behaviors from External Visitors" |
-| `kuga_room__RoomMessage__c` (from the next package version) | Room Message | Auto-number `{000000000}` ("Room Message Sequence") | Controlled by the Room | "Kugamon - Related object to Room Participant to capture the messages the participant writes in the Room's chat" |
+| `kuga_room__RoomMessage__c` (newest package version) | Room Message | Auto-number `{000000000}` ("Room Message Sequence") | Controlled by the Room | "Kugamon - Related object to Room Participant to capture the messages the participant writes in the Room's chat" |
 
-**Submitted File** (`kuga_room__RoomSubmittedFile__c`, from the next package version): auto-number `{000000000}` ("Submitted File Sequence"), controlled by the Room, "Kugamon - Related object to Room Participant to capture the files the participant submits for review and what the team decided".
+**Submitted File** (`kuga_room__RoomSubmittedFile__c`, newest package version): auto-number `{000000000}` ("Submitted File Sequence"), controlled by the Room, "Kugamon - Related object to Room Participant to capture the files the participant submits for review and what the team decided".
 
-**Settings.** `kuga_room__RoomSetting__c` (Room Settings) is a protected hierarchy custom setting holding the org's defaults: Site URL, Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color (default `#404965`; `#D9373A` in a new org from the next package version), Background Color (default `#F4F6F9`) and Privacy Policy URL. Only the org-wide values are used. In a customer org it is changed only on the Room Configuration tab, not through the API.
+**Settings.** `kuga_room__RoomSetting__c` (Room Settings) is a protected hierarchy custom setting holding the org's defaults: Site URL, Organization Logo URL, Organization Website URL, Banner Image URL, Theme Color (default `#D9373A` in an org that installed the newest package version new, `#404965` in others), Background Color (default `#F4F6F9`) and Privacy Policy URL. Only the org-wide values are used. In a customer org it is changed only on the Room Configuration tab, not through the API.
 
 **On Account.** One field: Account Logo URL (`kuga_room__AccountLogoURL__c`), "Default Account Logo to support Room functionality." A new Room on the Account takes it as the Room's Account Logo URL.
 
@@ -49,11 +49,11 @@ Account ◄────────┐                    ┌──────�
 | Room Activity → Room Participant | `kuga_room__RoomParticipant__c` | Master-detail (secondary) | `kuga_room__RoomActivities__r` |
 | Room Activity → Room Section | `kuga_room__RoomSection__c` | Lookup, cleared on delete | `kuga_room__Room_Activities__r` |
 | Room Activity → Room Item | `kuga_room__RoomItem__c` | Lookup, cleared on delete | `kuga_room__Room_Activities__r` |
-| Room Message → Room Participant (from the next package version) | `kuga_room__RoomParticipant__c` | Master-detail | `kuga_room__RoomMessages__r` |
-| Room Participant → Room Message, Last Read Message (from the next package version) | `kuga_room__LastReadMessage__c` | Lookup, cleared on delete | `kuga_room__RoomParticipants__r` |
-| Submitted File → Room Participant (from the next package version) | `kuga_room__RoomParticipant__c` | Master-detail, not reparentable | `kuga_room__RoomSubmittedFiles__r` |
-| Submitted File → Room Item, Room Section (from the next package version) | `kuga_room__RoomItem__c`, `kuga_room__RoomSection__c` | Lookups, cleared on delete | `kuga_room__RoomSubmittedFiles__r` |
-| Submitted File → User, Reviewed By (from the next package version) | `kuga_room__ReviewedBy__c` | Lookup, cleared on delete | `kuga_room__ReviewedRoomSubmittedFiles__r` (from User) |
+| Room Message → Room Participant (newest package version) | `kuga_room__RoomParticipant__c` | Master-detail | `kuga_room__RoomMessages__r` |
+| Room Participant → Room Message, Last Read Message (newest package version) | `kuga_room__LastReadMessage__c` | Lookup, cleared on delete | `kuga_room__RoomParticipants__r` |
+| Submitted File → Room Participant (newest package version) | `kuga_room__RoomParticipant__c` | Master-detail, not reparentable | `kuga_room__RoomSubmittedFiles__r` |
+| Submitted File → Room Item, Room Section (newest package version) | `kuga_room__RoomItem__c`, `kuga_room__RoomSection__c` | Lookups, cleared on delete | `kuga_room__RoomSubmittedFiles__r` |
+| Submitted File → User, Reviewed By (newest package version) | `kuga_room__ReviewedBy__c` | Lookup, cleared on delete | `kuga_room__ReviewedRoomSubmittedFiles__r` (from User) |
 
 A file Item's public link is a standard `ContentDistribution` whose `RelatedRecordId` is the Room Item.
 
@@ -64,7 +64,7 @@ A file Item's public link is a standard `ContentDistribution` whose `RelatedReco
 | A Room | Its Sections, Items, Participants and Activities (and Room Messages and Submitted Files) are deleted with it. Submitted files themselves stay in Salesforce Files |
 | A Room Section | Its Items are deleted with it. Activities that pointed at it or its Items stay on the Room, with that link cleared. Later Sections move up by one |
 | A Room Item | Its file's public link (Content Delivery) is deleted with it. Activities that pointed at it stay, with that link cleared. Later Items in the Section move up by one |
-| A Room Participant | Its Activities are deleted with it, and from the next package version its Room Messages and Submitted Files. Submitted files themselves stay in Salesforce Files |
+| A Room Participant | Its Activities are deleted with it, and in the newest package version its Room Messages and Submitted Files. Submitted files themselves stay in Salesforce Files |
 | A Contact | Kugamon Rooms deletes the Contact's Room Participants first, and with them their Activities, in every Room |
 | An Account or Opportunity | Refused while Rooms point to it. Delete the Rooms or move them to another record first |
 | A User | Users are deactivated rather than deleted, so their participants stay |

@@ -6,7 +6,7 @@ A Claude Desktop / Cowork **plugin marketplace** that ships a single plugin (`ku
 
 This repo **does not install an MCP server**. It assumes you already have a Salesforce MCP server connected to an org with Kugamon Rooms. The plugin's job is to teach Claude the Kugamon Rooms object model, the Section types, the rules that keep a customer's Room safe, and how to read buyer engagement, so it can build and run Rooms end to end.
 
-The plugin is in **beta** (version 0.8.2).
+The plugin is in **beta** (version 0.9.0).
 
 ## Why this plugin
 
@@ -102,8 +102,8 @@ Claude should describe `kuga_room__Room__c`, then read the Section Type picklist
 - "Copy the Room on the Globex opportunity as a template for the Initech implementation."
 - "Which steps in the Acme Room's mutual action plan are past due?"
 - "Who has visited the Acme Room this week, and what did they open?"
-- "Which of my Rooms have a chat message from a Contact Participant that nobody has answered?" (from the next package version)
-- "Which files from Contact Participants are waiting for my review?" (from the next package version)
+- "Which of my Rooms have a chat message from a Contact Participant that nobody has answered?" (newest package version)
+- "Which files from Contact Participants are waiting for my review?" (newest package version)
 - "Which open opportunities have a Room nobody has visited in 14 days?"
 - "The Acme project is finished. End access to its Room but keep the history."
 
