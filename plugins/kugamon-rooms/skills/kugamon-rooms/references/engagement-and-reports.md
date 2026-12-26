@@ -57,7 +57,7 @@ These are roll-up summaries: read-only, and always in step with the activities. 
 | What did they look at? | `View` and `Download` activities by Item | Room Item Title for current names |
 | Which Sections draw attention? | `Navigate` activities by Section | Compare with the Room's Section order |
 | Who else has the link? | `Share` activities and new participants | Participants created since the last Share |
-| Which open deals have gone quiet? | Latest Last Visited Date per Room on open Opportunities | The Room's owner and Opportunity stage |
+| Which open opportunities have gone quiet? | Latest Last Visited Date per Room on open Opportunities | The Room's owner and Opportunity stage |
 | Is the Contact Participant doing their steps? (from the next package version) | `Step Update` activities by Item | The step's Status now: a rep may have changed it since |
 | Is a Contact Participant waiting for an answer? (from the next package version) | The Room's latest Room Message (`queries.md`, Chat) | A participant Type other than `Internal User` means a Contact Participant wrote last |
 | Is a submitted file waiting for the team? (from the next package version) | Submitted Files with Status `Submitted` (`queries.md`, Submitted Files) | Who sent it, for which step or Section, and since when |

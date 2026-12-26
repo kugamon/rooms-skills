@@ -142,7 +142,7 @@ A template's step, dated 10 days after the Room's first Publish:
 
 ## Timeline
 
-A deal's or project's milestones on a dated timeline.
+A sale's or project's milestones on a dated timeline.
 
 | Record | Fields |
 |---|---|

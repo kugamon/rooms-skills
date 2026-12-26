@@ -4,6 +4,13 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.8.2] — 2026-12-26
+
+### Changed
+
+- "Sale", "project", "opportunity" or "customer" in place of "deal" where a Room's purpose is described, because Rooms also serve implementations and support: `README.md`, `SKILL.md`, `references/section-types.md`, `references/engagement-and-reports.md`. "Deal room" stays as the name of the product category.
+- "Contact Participant engagement" in place of "buyer engagement" in the plugin's and marketplace's descriptions.
+
 ## [0.8.1] — 2026-12-26
 
 ### Changed

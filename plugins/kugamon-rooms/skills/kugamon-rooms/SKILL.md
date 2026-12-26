@@ -1,13 +1,13 @@
 ---
 name: kugamon-rooms
 description: Work with Kugamon Rooms, the deal room (digital sales room) app built natively in Salesforce (namespace kuga_room). Create Rooms on Accounts and Opportunities, build them from Sections (Welcome, Text, YouTube, Link, File, Catalog, Buttons, Table, Steps for mutual action plans, Timeline) and their Items, publish a Room and get its link, copy a Room or start one from a template, end access to a Room, and read buyer engagement (participants, visits, views, downloads, shares, the Room's chat, submitted files, the alerts the Room's owner gets) and the Kugamon Rooms reports. Use when users ask about Rooms, deal rooms, digital sales rooms, mutual action plans or buyer engagement in a Salesforce org with Kugamon Rooms installed.
-version: '0.8.1'
+version: '0.8.2'
 status: Beta
 ---
 
 # Kugamon Rooms
 
-Kugamon Rooms is a Salesforce managed package (namespace `kuga_room`) for deal rooms, also called digital sales rooms. A rep builds a branded web page for a deal (a **Room**) inside Salesforce, sends the customer its link, and sees what they open, download and share. Rooms, their content and the Contact Participants' activity are all Salesforce records. Contact Participants open a Room on a public Salesforce Site page and need no Salesforce login. Kugamon Rooms doesn't need Kugamon Quote to Cash.
+Kugamon Rooms is a Salesforce managed package (namespace `kuga_room`) for customer rooms, also called deal rooms or digital sales rooms. A rep builds a branded web page (a **Room**) inside Salesforce for a sale, an implementation or support, sends the customer its link, and sees what they open, download and share. Rooms, their content and the Contact Participants' activity are all Salesforce records. Contact Participants open a Room on a public Salesforce Site page and need no Salesforce login. Kugamon Rooms doesn't need Kugamon Quote to Cash.
 
 | Stage | Who | What happens | Records |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Kugamon Rooms has no API action of its own (no global Apex and no invocable acti
 
 | Object (API name) | Label | Record name | Parent | Holds |
 |---|---|---|---|---|
-| `kuga_room__Room__c` | Room | Auto-number `RM-0000000` | (lookups to Account and Opportunity) | One deal's page: name, status, link, passcode, branding |
+| `kuga_room__Room__c` | Room | Auto-number `RM-0000000` | (lookups to Account and Opportunity) | One customer page: name, status, link, passcode, branding |
 | `kuga_room__RoomSection__c` | Room Section | Text (the Section's heading) | Room (master-detail) | One block of the page, of one Section type |
 | `kuga_room__RoomItem__c` | Room Item | Auto-number `RI-0000000` | Room Section (master-detail) | One entry in a Section: text, a link, a video, a file, a step or a milestone |
 | `kuga_room__RoomParticipant__c` | Room Participant | Text (the person's name) | Room (master-detail) | One person in one Room, linked to a Contact or a User |
@@ -342,7 +342,7 @@ Kugamon Rooms and Kugamon Quote to Cash (`kugo2p`) are separate packages; neithe
 
 ## Workflow 1: Create a Room
 
-1. **Find the deal.** Get the Opportunity (or, for a Room without one, the Account). Check for Rooms it already has (`references/queries.md`, Rooms): the user may want to reuse or copy one (Workflow 5).
+1. **Find the record.** Get the Opportunity (or, for a Room without one, the Account). Check for Rooms it already has (`references/queries.md`, Rooms): the user may want to reuse or copy one (Workflow 5).
 2. **Insert the Room** with Room Name, the Opportunity (the Account fills in from it) or the Account, and Status `Draft`. Add an Expiration Date, Require Passcode or Disable Sharing only if the user asks. Leave Key, Passcode and the branding fields blank unless the user gives values: Kugamon Rooms fills them.
 3. **Read it back**: Room Number, Account, Status and Room URL (`Link Not Available` is expected for a Draft). Give the user the Room Number and the record link, not the Room URL.
 
