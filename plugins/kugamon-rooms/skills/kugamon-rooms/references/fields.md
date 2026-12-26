@@ -50,6 +50,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Background Color (Hex) | `kuga_room__BackgroundColor__c` | Text(7) | `#` + 3 or 6 hex digits, or blank |
 | Add to Navigation Menu | `kuga_room__AddtoNavigationMenu__c` | Checkbox, default checked | Listed in the Room's navigation menu (the Section menu) |
 | Hide | `kuga_room__Hide__c` | Checkbox | Contact Participants don't see the Section |
+| Let Contact Participants Submit Files | `kuga_room__LetParticipantsSubmitFiles__c` | Checkbox | From the next package version, Table Sections only: Contact Participants get a **Submit a File** button under the Section's files |
 | Room Name | `kuga_room__RoomName__c` | Formula (Text) | Read-only. Link to the Room |
 
 ## Room Item (`kuga_room__RoomItem__c`)
@@ -71,6 +72,7 @@ Reference for the `kugamon-rooms` skill. Package versions are listed only in SKI
 | Status | `kuga_room__Status__c` | Picklist, restricted | `Not Started`, `In Progress`, `Completed` (Steps and Timeline) |
 | Stage | `kuga_room__Stage__c` | Text(80) | Steps only: the stage the step belongs to, such as Evaluate or Pilot. Contact Participants see the steps grouped under a heading for each stage: a heading shows above a step whose Stage differs from the step before it. Blank: no heading |
 | Owned By | `kuga_room__OwnedBy__c` | Picklist, restricted | Steps only: who does the step. `Seller` shows the organization's name (Company Information), `Buyer` the Room's Account name ("Your team" when the Room has no Account), `Both` "Both teams". Blank: no owner shows. From the next package version Contact Participants can tick off a step only when this is `Buyer` or `Both` |
+| Ask for a File | `kuga_room__AskForFile__c` | Checkbox | From the next package version, Steps only, with Owned By `Buyer` or `Both`: Contact Participants get a **Submit a File** button on the step, and it is Completed when the rep's team accepts the file |
 | Days After Publish | `kuga_room__DaysAfterPublish__c` | Number(3, 0) | Steps and Timeline Items: how many days after the Room's Published Date the Item is due, 0 to 365. When set, Kugamon Rooms sets Date to the Published Date plus these days on every save of the Item and when the Room is first Published; while the Room has never been Published, Date is blank. Blank: the Date is the one the rep picks |
 
 ## Room Participant (`kuga_room__RoomParticipant__c`)
@@ -108,7 +110,7 @@ Created by Kugamon Rooms for each visitor action. Don't create or edit activitie
 | Room Activity Number | `Name` | Auto-number `RA-0000000000` | Read-only |
 | Room Number | `kuga_room__Room__c` | Master-detail(Room) | |
 | Room Participant Name | `kuga_room__RoomParticipant__c` | Master-detail(Room Participant) | |
-| Type | `kuga_room__Type__c` | Picklist, restricted, required | `Navigate`, `Download`, `Profile Update`, `Share`, `Sign Out`, `View`, `Visit`; from the next package version also `Step Update` |
+| Type | `kuga_room__Type__c` | Picklist, restricted, required | `Navigate`, `Download`, `Profile Update`, `Share`, `Sign Out`, `View`, `Visit`; from the next package version also `Step Update` and `File Submission` |
 | Title | `kuga_room__Title__c` | Text(255), required | What happened, in words (`engagement-and-reports.md`) |
 | Description | `kuga_room__Description__c` | Long text (5,000) | Visit: the browser (User-Agent). Share: the invitees and the invitation text, including the Room's link, so treat it as private like the Room URL (SKILL.md, rule 1). Profile Update: each Previous and New value |
 | Room Section | `kuga_room__RoomSection__c` | Lookup(Room Section) | Set when the action concerned a Section; cleared when the Section is deleted |
@@ -130,6 +132,26 @@ From the next package version. Created by Kugamon Rooms when someone writes in t
 | Participant Name | `kuga_room__ParticipantName__c` | Formula (Text) | Read-only. The writer's current name |
 | Message | `kuga_room__Message__c` | Rich text (32,768) | HTML, up to 4,000 characters of text, no pictures. Everyone in the Room can read it. Can't be used in WHERE |
 | Message Preview | `kuga_room__MessagePreview__c` | Text(255) | The first 252 characters as plain text, for lists, reports and WHERE. Set by Kugamon Rooms |
+
+## Submitted File (`kuga_room__RoomSubmittedFile__c`)
+
+From the next package version. Created by Kugamon Rooms when a Contact Participant submits a file. Every field is set by Kugamon Rooms: don't create or edit these records by hand.
+
+| Field | API name | Type | Notes |
+|---|---|---|---|
+| Submitted File Sequence | `Name` | Auto-number `000000000`, no prefix | Read-only |
+| Room Participant | `kuga_room__RoomParticipant__c` | Master-detail(Room Participant) | Who submitted it, and through them the Room. It is the participant, not Created By |
+| Participant Name | `kuga_room__ParticipantName__c` | Formula (Text) | Read-only. The person's current name |
+| Room Section | `kuga_room__RoomSection__c` | Lookup(Room Section) | The Section it was submitted in; cleared when the Section is deleted |
+| Room Item | `kuga_room__RoomItem__c` | Lookup(Room Item) | The step it was submitted on; blank when it was submitted under a Table Section's files, or the step was deleted |
+| Submitted For | `kuga_room__SubmittedFor__c` | Text(255) | The step's or Section's name as it was then |
+| File Name | `kuga_room__FileName__c` | Text(255) | The file's name as submitted, with its extension. Stays after the file is removed |
+| File Size | `kuga_room__FileSize__c` | Number(18, 0) | In bytes; at most 10,485,760 (10 MB) |
+| Content Document ID | `kuga_room__ContentDocumentID__c` | Text(18) | The file in Salesforce Files (`069…`). Blank once the person removed it |
+| Status | `kuga_room__Status__c` | Picklist, restricted | `Submitted` (waiting for the rep's team), `Accepted`, `Asked Again`, `Removed` (taken back by the person before it was accepted) |
+| Review Note | `kuga_room__ReviewNote__c` | Long text (1,000) | What the team asked for instead. Can't be used in WHERE |
+| Reviewed By | `kuga_room__ReviewedBy__c` | Lookup(User) | Who accepted it or asked for another. The Contact Participant sees this name |
+| Reviewed Date | `kuga_room__ReviewedDate__c` | Date/Time | When that was |
 
 ## Account
 

@@ -103,6 +103,8 @@ A list of files with their type, preview, and Download for Downloadable Items.
 | Section | Type `Table` |
 | Items | Each: Title and Content Document ID; Downloadable; Hide |
 
+From the next package version **Let Contact Participants Submit Files** on the Section puts a **Submit a File** button under the list (SKILL.md, Submitted Files). A submitted file isn't added to the list.
+
 ## Steps (mutual action plan)
 
 The steps both sides agree to, each with its status and date.
@@ -119,10 +121,11 @@ With the rebuilt Room page (SKILL.md, Package versions):
 - **Stage** groups the steps under a heading for each stage; a heading shows above a step whose Stage differs from the step before it, so keep a stage's steps together in Sort Order. **Owned By** shows on the step as a company name: the organization's name for `Seller`, the Room's Account (or "Your team") for `Buyer`, "Both teams" for `Both`.
 - Contact Participants see the status as Not started, In progress or Done; a past-due step shows "late" after its date.
 - **Contact Participants tick off their own steps** (from the next package version). A step whose Owned By is `Buyer` or `Both` has a round check box beside its title. Anyone signed in to the Room can tick it: the step becomes Completed, and the plan's progress and next step follow. A second click puts it back to Not Started, or to In Progress if that is what the Contact Participant saw before ticking. A step marked `Seller`, or with no Owned By, has no check box: a small dot shows there instead, blue while the step is In Progress, and a green check once it is Completed. In Manage Room's Preview the boxes show but don't save.
+- **A step that needs a file from them** (from the next package version). Check **Ask for a File** on a step whose Owned By is `Buyer` or `Both`: a **Submit a File** button takes the place of the check box, a submitted file moves the step to In Progress, and it is Completed when the rep's team accepts the file (SKILL.md, Submitted Files).
 - The Section's heading shows the plan's progress as a percentage and a bar: a Completed step counts as one, In Progress as half. The first Steps Section Contact Participants can see also gives the top of the Room the plan's progress and the next step.
 - In Manage Room, a new step starts Not Started, and the first step in a Section starts In Progress. Through the API, set Status yourself.
 - **Days After Publish** (0 to 365) sets the Date for you: the Room's Published Date plus that many days. Until the Room is first Published the Date is blank. Use it in templates (SKILL.md, Workflow 5).
-- Leave out Stage, Owned By and Days After Publish in an org on an earlier package version: the fields don't exist there and the save fails.
+- Leave out Stage, Owned By, Days After Publish and Ask for a File in an org on an earlier package version: the fields don't exist there and the save fails.
 
 ```json
 { "kuga_room__RoomSection__c": "<Section Id>", "kuga_room__SortOrder__c": 3,

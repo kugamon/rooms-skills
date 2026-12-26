@@ -96,6 +96,34 @@ From the next package version (SKILL.md, Chat).
 | "Please check your connection and try again. The chat could not be opened." (Contact Participant), "Please check your connection and try again. The chat could not be loaded." (rep) | The browser couldn't reach Salesforce | Try again |
 | A Contact Participant got no email about a reply | They read it within two minutes; they were emailed before and haven't been back since; they have never signed in to the Room; their Contact has Email Opt Out; or the org's daily email limit was reached | Expected in the first four; Chat Email Sent on the participant shows the last one |
 
+## Submitted Files
+
+From the next package version (SKILL.md, Submitted Files).
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| A Contact Participant has no **Submit a File** button | The switch is off; the step's Owned By is Seller or blank; the step is already Completed; or the Section or step is hidden | Turn on Ask for a File on the step, or Let Contact Participants Submit Files on the Table Section; check Owned By and Status |
+| "Submitting a file is turned off in Preview." | Submit a File was clicked in Manage Room's Preview | Expected |
+| **Files From Contact Participants** isn't on the Room's record | Nothing in the Room asks for a file yet and nobody has submitted one; the org uses its own Room record page; or the user is in Salesforce Classic | Turn on a switch in Manage Room. An admin adds the component in Lightning App Builder. In Classic, use the Submitted Files related list on each Room Participant |
+| A step stays In Progress after a file came in | It is Completed when the rep's team accepts the file | Accept the file on the Room's record page |
+| A user sees the files but no **Accept** or **Ask Again** | They can read the Room but not edit it | Give them edit access to the Room |
+| "Please choose a PDF, Word, Excel or PowerPoint file, or a picture. This Room takes only those kinds of files." | Another kind of file, or its content isn't the kind its name says | Save it as one of those and submit it again |
+| "Please choose a smaller file. This one is 24 MB, and a file can be up to 10 MB." (with the file's own size) | The file is over 10 MB | Make it smaller, or send it another way |
+| "Please choose another file. This one is empty." | The file has no content | Choose another file |
+| "Please save the file as .docx and submit it again. This Room takes only the newer kind of Word file." (or .xlsx, .pptx) | An older .doc, .xls or .ppt file | Save it as the newer kind |
+| "Please save the file without macros and submit it again. This Room doesn't take files with macros." | A file with macros | Save it without macros |
+| "Please check that the file opens and has no password, then submit it again. It could not be read as a Word file." (or Excel, PowerPoint) | A password, or a damaged file | Remove the password or save the file again |
+| "Please submit one file at a time. More than one was dropped here." | Several files were dropped together | Submit them one by one |
+| "Please try again in an hour. You have submitted 10 files, the most a person can submit in an hour." | 10 files within an hour, removed ones included | Wait |
+| "Please try again. The connection was lost, so the file was not submitted." | No connection | Try again; the chosen file is kept |
+| "Please reload the Room to see whether the file arrived. The connection was lost while it was being saved." | The connection dropped at the end | Reload the Room before submitting again |
+| "Please reload the Room to see what is asked for now. A file can't be submitted here any more." | The switch was turned off, or the step or Section was hidden or completed, while the Room was open | Reload the Room |
+| "Please contact Room Owner. The file could not be saved." | One of the org's own validation rules or automations refused it, or the org has no file storage left | An admin checks the rules on Submitted File, Room Item and files, and the org's file storage |
+| "Reload the page to see how this file stands. It was reviewed or removed after you opened the page." | Someone else reviewed it, or the person removed it | Reload the page |
+| "Publish the Room and check its Expiration Date, then ask again. \<first name> can't open the Room to submit another file now." | Ask Again in a Room that isn't Published or has expired | Publish it, or move the Expiration Date |
+| "In Manage Room, let Contact Participants submit a file here, then ask again. \<first name> has no place to submit another file now." | Ask Again where nothing asks for a file any more | Turn the switch on again, then ask |
+| The person got no email about another file | Their Contact has Email Opt Out checked, or the org's daily email limit was reached | Tell them; the note also shows in the Room |
+
 ## Creating Rooms and using templates
 
 | Symptom | Likely cause | Fix |

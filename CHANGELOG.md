@@ -4,6 +4,23 @@ All notable changes to this repository are documented here. This project loosely
 
 ## [Released]
 
+## [0.8.0] — 2026-12-26
+
+### Added
+
+From the next package version (not released yet).
+
+- `SKILL.md`: **Submitted Files**, the files Contact Participants submit for review: where a Room asks for one, which files it takes, how the rep's team accepts one or asks for another, who is told, and the rule never to write these records by hand.
+- `references/object-model.md`, `references/fields.md`: the Submitted File object, Ask for a File on Room Item and Let Contact Participants Submit Files on Room Section.
+- `references/queries.md`: three queries for submitted files.
+- `references/engagement-and-reports.md`: the `File Submission` activity and the Contact Participant alert.
+- `references/troubleshooting.md`: Submitted Files, with every message.
+- `references/section-types.md`: files on Steps and Table Sections.
+
+### Fixed
+
+- `references/object-model.md`: deleting a Room Participant also deletes its Room Messages.
+
 ## [0.7.3] — 2026-12-26
 
 ### Changed

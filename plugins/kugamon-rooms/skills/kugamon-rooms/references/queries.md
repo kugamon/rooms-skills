@@ -306,6 +306,38 @@ FROM kuga_room__RoomParticipant__c
 WHERE kuga_room__Room__c = '<Room Id>'
 ```
 
+## Submitted Files
+
+From the next package version. A submitted file belongs to a Room Participant, so its Room is `kuga_room__RoomParticipant__r.kuga_room__Room__c`. `kuga_room__ReviewNote__c` can't be used in WHERE.
+
+```sql
+-- Files waiting for review in the Rooms a user owns, oldest first
+SELECT Name, CreatedDate, kuga_room__FileName__c, kuga_room__SubmittedFor__c, kuga_room__ParticipantName__c,
+       kuga_room__RoomParticipant__r.kuga_room__Room__r.Name
+FROM kuga_room__RoomSubmittedFile__c
+WHERE kuga_room__Status__c = 'Submitted'
+  AND kuga_room__RoomParticipant__r.kuga_room__Room__r.OwnerId = '<User Id>'
+ORDER BY CreatedDate
+```
+
+```sql
+-- Every file submitted in a Room, newest first, with what the team decided
+SELECT Name, CreatedDate, kuga_room__FileName__c, kuga_room__FileSize__c, kuga_room__SubmittedFor__c, kuga_room__ParticipantName__c,
+       kuga_room__Status__c, kuga_room__ReviewNote__c, kuga_room__ReviewedBy__r.Name, kuga_room__ReviewedDate__c
+FROM kuga_room__RoomSubmittedFile__c
+WHERE kuga_room__RoomParticipant__r.kuga_room__Room__c = '<Room Id>'
+ORDER BY CreatedDate DESC
+```
+
+```sql
+-- The steps in a Room that ask for a file and aren't done yet
+SELECT Name, kuga_room__Title__c, kuga_room__OwnedBy__c, kuga_room__Status__c, kuga_room__Date__c
+FROM kuga_room__RoomItem__c
+WHERE kuga_room__RoomSection__r.kuga_room__Room__c = '<Room Id>'
+  AND kuga_room__AskForFile__c = TRUE AND kuga_room__Status__c != 'Completed'
+ORDER BY kuga_room__RoomSection__r.kuga_room__SortOrder__c, kuga_room__SortOrder__c
+```
+
 ## Participants and Contacts
 
 ```sql
